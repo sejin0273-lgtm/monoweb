@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>모르 오브젝트 | 일상의 공기를 바꾸는 미니멀 향 오브제</title>
+  <meta name="description" content="군더더기 없는 디자인과 깊고 잔잔한 잔향. 공간에 머무는 취향을 담은 미니멀 향·리빙 브랜드 모르 오브젝트. 50,000원 이상 무료배송, 전 제품 선물 포장 기본 제공." />
+  <meta property="og:title" content="모르 오브젝트 | 미니멀 향 오브제" />
+  <meta property="og:description" content="일상의 공기를 바꾸는 미니멀 향 오브제. 핸드&바디 워시, 크림, 시그니처 디퓨저, 기프트 세트." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#F3F2EE" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231D201D'/%3E%3Crect x='20' y='14' width='24' height='36' rx='2' fill='%23F3F2EE'/%3E%3Crect x='27' y='8' width='10' height='8' fill='%236B6D5B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/korean-400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/korean-600.css" />
+  <style>
+    :root {
+      --stone: #F3F2EE;
+      --stone-deep: #E9E7E0;
+      --stone-dark: #DFDCD2;
+      --paper: #FAF9F6;
+      --olive-black: #1D201D;
+      --olive-soft: #2A2E2A;
+      --sand: #6B6D5B;
+      --sand-light: #C9C8B8;
+      --muted: #6C6D66;
+      --line: rgba(29, 32, 29, 0.16);
+      --line-strong: rgba(29, 32, 29, 0.4);
+      --serif: "Noto Serif KR", Georgia, "Nanum Myeongjo", serif;
+      --sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body { margin: 0; font-family: var(--sans); background: var(--stone); color: var(--olive-black); line-height: 1.68; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-x: hidden; }
+    body.no-scroll { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; font-size: 100%; }
+    img { max-width: 100%; display: block; }
+    :focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 30px; }
+
+    /* Announcement */
+    .announce { background: var(--olive-black); color: rgba(243, 242, 238, 0.92); text-align: center; padding: 11px 16px; font-size: 0.78rem; letter-spacing: 0.06em; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 90; background: rgba(243, 242, 238, 0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--olive-black); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
+    .brand { display: flex; align-items: baseline; gap: 9px; white-space: nowrap; }
+    .brand-name { font-family: var(--serif); font-weight: 600; font-size: 1.34rem; letter-spacing: 0.14em; }
+    .brand-sub { font-size: 0.64rem; letter-spacing: 0.24em; color: var(--muted); }
+    .nav-desktop { display: flex; align-items: center; gap: 30px; }
+    .nav-desktop a, .nav-desktop button.cart-link { font-size: 0.88rem; letter-spacing: 0.04em; color: var(--olive-black); opacity: 0.82; transition: opacity 0.2s, color 0.2s; background: none; border: 0; padding: 0; cursor: pointer; }
+    .nav-desktop a:hover, .nav-desktop button.cart-link:hover { opacity: 1; color: var(--sand); }
+    .nav-desktop .cart-link { font-weight: 600; opacity: 1; border-bottom: 1px solid var(--olive-black); padding-bottom: 2px; }
+    .nav-desktop .cart-link:hover { border-color: var(--sand); }
+    .menu-area { display: none; align-items: center; gap: 10px; }
+    .menu-cart { background: none; border: 1px solid var(--line-strong); padding: 8px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .menu-toggle { width: 42px; height: 42px; border: 1px solid var(--olive-black); background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; padding: 0; }
+    .menu-toggle span { display: block; width: 17px; height: 1.5px; background: var(--olive-black); transition: transform 0.25s, opacity 0.2s; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-nav { display: none; position: fixed; left: 0; right: 0; top: 74px; bottom: 0; z-index: 85; background: var(--stone); padding: 18px 30px 40px; flex-direction: column; border-top: 1px solid var(--line); overflow-y: auto; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-family: var(--serif); font-size: 1.3rem; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .mobile-nav .mobile-cta { margin-top: 20px; background: var(--olive-black); color: var(--stone); text-align: center; font-family: var(--sans); font-size: 0.95rem; font-weight: 600; border: 0; padding: 15px; letter-spacing: 0.04em; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 28px; font-weight: 600; font-size: 0.92rem; letter-spacing: 0.04em; border: 1px solid transparent; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; text-align: center; border-radius: 0; }
+    .btn-primary { background: var(--olive-black); color: var(--stone); border-color: var(--olive-black); }
+    .btn-primary:hover { background: var(--sand); border-color: var(--sand); color: #fff; }
+    .btn-ghost { background: transparent; border-color: var(--olive-black); color: var(--olive-black); }
+    .btn-ghost:hover { background: var(--olive-black); color: var(--stone); }
+    .btn-block { width: 100%; }
+
+    /* Shared */
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.22em; color: var(--sand); font-weight: 600; margin: 0 0 18px; }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--sand); display: inline-block; }
+    .section-pad { padding: 104px 0; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 42px; }
+    .section-title { font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.34; margin: 0; letter-spacing: -0.005em; }
+    .section-lead { color: var(--muted); font-size: 0.95rem; margin: 14px 0 0; max-width: 32em; }
+
+    /* Hero */
+    .hero { border-bottom: 1px solid var(--olive-black); }
+    .hero-inner { width: 100%; max-width: 1400px; margin: 0 auto; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.02fr; min-height: 640px; }
+    .hero-copy { padding: 88px 64px 72px max(30px, calc((100vw - 1240px) / 2 + 30px)); display: flex; flex-direction: column; justify-content: center; }
+    .hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.4rem, 4.7vw, 4rem); line-height: 1.27; margin: 0 0 26px; letter-spacing: -0.01em; }
+    .hero h1 em { font-style: normal; color: var(--sand); }
+    .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 27em; margin: 0 0 36px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); letter-spacing: 0.02em; }
+    .hero-facts span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-facts span::before { content: ""; width: 4px; height: 4px; background: var(--sand); flex: none; }
+    .hero-visual { position: relative; border-left: 1px solid var(--olive-black); background: var(--stone-dark); min-height: 480px; }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .hero-caption { position: absolute; left: 24px; bottom: 24px; background: rgba(243, 242, 238, 0.94); border: 1px solid var(--olive-black); padding: 14px 18px; display: flex; align-items: center; gap: 16px; }
+    .hero-caption .idx { font-family: var(--serif); font-size: 0.8rem; color: var(--sand); letter-spacing: 0.1em; }
+    .hero-caption strong { display: block; font-size: 0.88rem; font-weight: 600; }
+    .hero-caption span { font-size: 0.76rem; color: var(--muted); }
+    .hero-vertical { position: absolute; right: 18px; top: 22px; writing-mode: vertical-rl; font-size: 0.68rem; letter-spacing: 0.28em; color: rgba(243, 242, 238, 0.92); }
+
+    /* Collection */
+    .collection-head { border-top: 1px solid var(--olive-black); padding-top: 30px; }
+    .prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .prod-card { background: var(--stone); display: flex; flex-direction: column; }
+    .prod-media { position: relative; aspect-ratio: 1 / 1.06; overflow: hidden; background: var(--stone-dark); border-bottom: 1px solid var(--line); }
+    .prod-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .prod-media.p1 img { transform: scale(1.72); transform-origin: 26% 30%; }
+    .prod-media.p2 img { transform: scale(1.72); transform-origin: 80% 72%; }
+    .prod-media.p3 img { transform: scale(1.55); transform-origin: 74% 42%; }
+    .prod-media.p4 img { transform: scale(1.58); transform-origin: 28% 46%; }
+    .prod-card:hover .prod-media.p1 img { transform: scale(1.82); transform-origin: 26% 30%; }
+    .prod-card:hover .prod-media.p2 img { transform: scale(1.82); transform-origin: 80% 72%; }
+    .prod-card:hover .prod-media.p3 img { transform: scale(1.64); transform-origin: 74% 42%; }
+    .prod-card:hover .prod-media.p4 img { transform: scale(1.67); transform-origin: 28% 46%; }
+    .prod-index { position: absolute; top: 12px; left: 12px; background: var(--stone); border: 1px solid var(--olive-black); font-family: var(--serif); font-size: 0.72rem; padding: 3px 8px; letter-spacing: 0.08em; }
+    .prod-flag { position: absolute; top: 12px; right: 12px; background: var(--olive-black); color: var(--stone); font-size: 0.68rem; padding: 4px 9px; letter-spacing: 0.08em; }
+    .prod-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+    .prod-vol { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--sand); font-weight: 600; margin-bottom: 8px; }
+    .prod-body h3 { font-family: var(--serif); font-weight: 600; font-size: 1.14rem; margin: 0 0 8px; line-height: 1.45; }
+    .prod-body p { font-size: 0.84rem; color: var(--muted); margin: 0 0 22px; flex: 1; }
+    .prod-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .prod-price { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; white-space: nowrap; }
+    .add-btn { background: transparent; border: 1px solid var(--olive-black); padding: 9px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; transition: background 0.2s, color 0.2s; white-space: nowrap; }
+    .add-btn:hover { background: var(--olive-black); color: var(--stone); }
+    .add-btn.added { background: var(--sand); border-color: var(--sand); color: #fff; }
+
+    /* Story */
+    .story { background: var(--paper); border-top: 1px solid var(--olive-black); border-bottom: 1px solid var(--olive-black); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .story-copy .eyebrow { margin-bottom: 18px; }
+    .story-copy h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.42; margin: 0 0 24px; }
+    .story-copy p { color: var(--muted); font-size: 0.98rem; margin: 0 0 16px; }
+    .story-principles { margin-top: 34px; }
+    .story-row { display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+    .story-row:last-child { border-bottom: 1px solid var(--line); }
+    .story-row .n { font-family: var(--serif); color: var(--sand); font-size: 0.94rem; letter-spacing: 0.08em; padding-top: 3px; }
+    .story-row h3 { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; margin: 0 0 5px; }
+    .story-row p { font-size: 0.86rem; color: var(--muted); margin: 0; }
+    .story-media { position: relative; border: 1px solid var(--olive-black); background: var(--stone-dark); }
+    .story-media img { width: 100%; aspect-ratio: 1 / 1.04; object-fit: cover; }
+    .story-media figcaption { position: absolute; left: 0; bottom: 0; right: 0; background: rgba(243, 242, 238, 0.94); border-top: 1px solid var(--olive-black); padding: 14px 18px; font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .story-media figcaption strong { color: var(--olive-black); font-weight: 600; }
+
+    /* Gift */
+    .gift { background: var(--stone); }
+    .gift-wrap { display: grid; grid-template-columns: 1.02fr 0.98fr; border: 1px solid var(--olive-black); }
+    .gift-copy { padding: 56px 52px; }
+    .gift-copy h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.8rem, 3.1vw, 2.5rem); line-height: 1.42; margin: 0 0 20px; }
+    .gift-copy > p { color: var(--muted); font-size: 0.96rem; margin: 0 0 30px; max-width: 30em; }
+    .gift-list { list-style: none; padding: 0; margin: 0 0 32px; }
+    .gift-list li { display: grid; grid-template-columns: 120px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 0.88rem; }
+    .gift-list li:last-child { border-bottom: 1px solid var(--line); }
+    .gift-list strong { font-weight: 600; font-size: 0.86rem; }
+    .gift-list span { color: var(--muted); }
+    .gift-visual { background: var(--olive-black); color: var(--stone); padding: 46px 42px; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; position: relative; overflow: hidden; }
+    .gift-visual::after { content: ""; position: absolute; width: 280px; height: 280px; border: 1px solid rgba(243, 242, 238, 0.18); right: -90px; bottom: -90px; border-radius: 50%; }
+    .gift-visual .eyebrow { color: var(--sand-light); margin: 0; }
+    .gift-visual .eyebrow::before { background: var(--sand-light); }
+    .gift-quote { font-family: var(--serif); font-size: clamp(1.4rem, 2.5vw, 1.95rem); line-height: 1.6; margin: 0; position: relative; z-index: 1; }
+    .gift-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; border-top: 1px solid rgba(243, 242, 238, 0.22); padding-top: 22px; position: relative; z-index: 1; }
+    .gift-meta span { display: block; font-size: 0.7rem; letter-spacing: 0.16em; color: var(--sand-light); margin-bottom: 5px; }
+    .gift-meta strong { font-size: 0.9rem; font-weight: 500; }
+
+    /* FAQ */
+    .faq-wrap { max-width: 880px; margin: 0 auto; }
+    .faq-list { border-top: 1px solid var(--olive-black); }
+    .faq-item { border-bottom: 1px solid var(--line); transition: background 0.2s; }
+    .faq-item.open { background: var(--paper); }
+    .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 24px 8px; background: transparent; border: 0; cursor: pointer; text-align: left; font-weight: 600; font-size: 0.99rem; line-height: 1.5; }
+    .faq-q .q-mark { font-family: var(--serif); color: var(--sand); margin-right: 12px; font-weight: 600; }
+    .faq-icon { width: 22px; height: 22px; position: relative; flex: none; }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; background: var(--olive-black); top: 50%; left: 50%; transition: transform 0.3s; }
+    .faq-icon::before { width: 14px; height: 1.5px; transform: translate(-50%, -50%); }
+    .faq-icon::after { width: 1.5px; height: 14px; transform: translate(-50%, -50%); }
+    .faq-item.open .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+    .faq-a > div { overflow: hidden; }
+    .faq-a p { margin: 0; padding: 0 44px 24px 44px; color: var(--muted); font-size: 0.91rem; line-height: 1.8; }
+
+    /* Footer */
+    .site-footer { background: var(--olive-black); color: rgba(243, 242, 238, 0.68); padding: 60px 0 100px; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 34px; flex-wrap: wrap; padding-bottom: 34px; border-bottom: 1px solid rgba(243, 242, 238, 0.16); }
+    .footer-brand-name { font-family: var(--serif); font-weight: 600; font-size: 1.32rem; color: var(--stone); margin: 0 0 8px; letter-spacing: 0.14em; }
+    .footer-tagline { font-size: 0.85rem; margin: 0; }
+    .footer-info { display: flex; flex-wrap: wrap; gap: 10px 30px; font-size: 0.82rem; margin-top: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 0.86rem; }
+    .footer-links a:hover { color: var(--stone); }
+    .footer-note { padding-top: 26px; font-size: 0.78rem; display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; line-height: 1.7; }
+    .footer-demo { color: rgba(243, 242, 238, 0.85); font-weight: 500; }
+
+    /* Floating pill */
+    .back-pill { position: fixed; left: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 80; display: inline-flex; align-items: center; gap: 8px; padding: 12px 19px; border-radius: 999px; background: var(--olive-black); color: var(--stone); font-size: 0.86rem; font-weight: 600; box-shadow: 0 12px 30px -10px rgba(29, 32, 29, 0.55); border: 1px solid rgba(243, 242, 238, 0.16); transition: transform 0.2s, background 0.2s; }
+    .back-pill:hover { transform: translateY(-2px); background: var(--olive-soft); }
+
+    /* Toast */
+    .toast { position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 20px); background: var(--olive-black); color: var(--stone); padding: 13px 22px; font-size: 0.84rem; z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; border: 1px solid rgba(243, 242, 238, 0.2); white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Cart drawer */
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 180; background: rgba(29, 32, 29, 0.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+    .drawer-backdrop.open { opacity: 1; visibility: visible; }
+    .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 430px; max-width: 100vw; z-index: 190; background: var(--paper); border-left: 1px solid var(--olive-black); display: flex; flex-direction: column; transform: translateX(102%); transition: transform 0.32s ease; }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; padding: 22px 24px; border-bottom: 1px solid var(--olive-black); }
+    .cart-head h2 { font-family: var(--serif); font-weight: 600; font-size: 1.18rem; margin: 0; letter-spacing: 0.04em; }
+    .cart-close { width: 36px; height: 36px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; font-size: 1rem; line-height: 1; display: grid; place-items: center; }
+    .cart-close:hover { background: var(--olive-black); color: var(--stone); }
+    .ship-box { padding: 18px 24px; border-bottom: 1px solid var(--line); background: var(--stone); }
+    .ship-text { font-size: 0.82rem; margin: 0 0 10px; color: var(--olive-black); }
+    .ship-text strong { color: var(--sand); }
+    .ship-bar { height: 4px; background: var(--stone-dark); overflow: hidden; }
+    .ship-bar i { display: block; height: 100%; width: 0%; background: var(--sand); transition: width 0.35s ease; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 8px 24px; }
+    .cart-empty { padding: 54px 10px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    .cart-empty strong { display: block; font-family: var(--serif); font-size: 1.05rem; color: var(--olive-black); margin-bottom: 8px; font-weight: 600; }
+    .cart-item { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .cart-thumb { width: 72px; height: 78px; border: 1px solid var(--line); overflow: hidden; background: var(--stone-dark); }
+    .cart-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cart-thumb.t1 img { transform: scale(1.72); transform-origin: 26% 30%; }
+    .cart-thumb.t2 img { transform: scale(1.72); transform-origin: 80% 72%; }
+    .cart-thumb.t3 img { transform: scale(1.55); transform-origin: 74% 42%; }
+    .cart-thumb.t4 img { transform: scale(1.58); transform-origin: 28% 46%; }
+    .cart-item-info h3 { font-family: var(--serif); font-size: 0.94rem; font-weight: 600; margin: 0 0 3px; line-height: 1.45; }
+    .cart-item-info .ci-price { font-size: 0.82rem; color: var(--muted); display: block; margin-bottom: 10px; }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--line-strong); }
+    .qty button { width: 28px; height: 28px; background: transparent; border: 0; cursor: pointer; font-size: 0.95rem; line-height: 1; }
+    .qty button:hover { background: var(--olive-black); color: var(--stone); }
+    .qty span { min-width: 26px; text-align: center; font-size: 0.82rem; font-weight: 600; }
+    .ci-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .ci-total { font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+    .ci-remove { background: none; border: 0; padding: 0; font-size: 0.74rem; color: var(--muted); text-decoration: underline; cursor: pointer; }
+    .cart-foot { border-top: 1px solid var(--olive-black); padding: 20px 24px calc(22px + env(safe-area-inset-bottom)); background: var(--paper); }
+    .sum-row { display: flex; justify-content: space-between; gap: 12px; font-size: 0.86rem; color: var(--muted); padding: 4px 0; }
+    .sum-row.total { font-size: 1rem; color: var(--olive-black); font-weight: 700; padding-top: 12px; margin-top: 8px; border-top: 1px solid var(--line); }
+    .sum-row.total strong { font-family: var(--serif); font-size: 1.2rem; }
+    .cart-foot .btn { margin-top: 16px; }
+    .cart-demo-msg { display: none; margin-top: 12px; font-size: 0.78rem; background: var(--stone); border: 1px solid var(--line); padding: 10px 12px; color: var(--olive-black); text-align: center; line-height: 1.55; }
+    .cart-demo-msg.show { display: block; }
+    .cart-note { font-size: 0.72rem; color: var(--muted); text-align: center; margin: 12px 0 0; line-height: 1.55; }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-grid { min-height: 560px; }
+      .hero-copy { padding: 70px 44px 60px 30px; }
+      .prod-grid { grid-template-columns: repeat(2, 1fr); }
+      .story-grid { gap: 44px; }
+      .gift-copy { padding: 44px 38px; }
+    }
+    @media (max-width: 860px) {
+      .nav-desktop { display: none; }
+      .menu-area { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; min-height: 0; }
+      .hero-copy { padding: 52px 30px 44px; }
+      .hero-visual { border-left: 0; border-top: 1px solid var(--olive-black); min-height: 0; aspect-ratio: 1 / 1.02; }
+      .section-pad { padding: 76px 0; }
+      .section-head { margin-bottom: 32px; }
+      .story-grid { grid-template-columns: 1fr; }
+      .gift-wrap { grid-template-columns: 1fr; }
+      .gift-visual { padding: 38px 30px; }
+      .mobile-nav { top: 74px; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 20px; }
+      .announce { font-size: 0.7rem; padding: 9px 12px; letter-spacing: 0.02em; }
+      .brand-name { font-size: 1.14rem; letter-spacing: 0.1em; }
+      .brand-sub { display: none; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero-copy { padding: 42px 20px 36px; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .hero-caption { left: 12px; right: 12px; bottom: 12px; padding: 12px 14px; }
+      .hero-vertical { display: none; }
+      .prod-grid { grid-template-columns: 1fr; }
+      .prod-body { padding: 20px 18px 22px; }
+      .story-media figcaption { position: static; }
+      .gift-copy { padding: 34px 24px; }
+      .gift-list li { grid-template-columns: 1fr; gap: 4px; }
+      .gift-visual { padding: 32px 24px; }
+      .faq-q { padding: 20px 4px; font-size: 0.94rem; }
+      .faq-a p { padding: 0 12px 20px 34px; }
+      .site-footer { padding-bottom: 86px; }
+      .back-pill { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 11px 16px; font-size: 0.82rem; }
+      .cart-drawer { width: 100vw; border-left: 0; }
+      .toast { bottom: 74px; font-size: 0.8rem; max-width: calc(100vw - 28px); white-space: normal; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="announce">50,000원 이상 무료배송 · 전 제품 선물 포장 기본 제공</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="모르 오브젝트 처음으로">
+        <span class="brand-name">모르 오브젝트</span>
+        <span class="brand-sub">향 · 리빙</span>
+      </a>
+      <nav class="nav-desktop" aria-label="주요 메뉴">
+        <a href="#collection">컬렉션</a>
+        <a href="#story">브랜드 스토리</a>
+        <a href="#gift">선물 안내</a>
+        <a href="#faq">FAQ</a>
+        <button type="button" class="cart-link js-open-cart">장바구니(<span class="cart-count">0</span>)</button>
+      </nav>
+      <div class="menu-area">
+        <button type="button" class="menu-cart js-open-cart" aria-label="장바구니 열기">장바구니(<span class="cart-count">0</span>)</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+    <a href="#collection">컬렉션</a>
+    <a href="#story">브랜드 스토리</a>
+    <a href="#gift">선물 안내</a>
+    <a href="#faq">FAQ</a>
+    <button type="button" class="mobile-cta js-open-cart">장바구니(<span class="cart-count">0</span>) 열기</button>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">모르 오브젝트 · 시그니처 컬렉션</p>
+            <h1>일상의 공기를 바꾸는<br /><em>미니멀 향 오브제</em></h1>
+            <p class="hero-sub">군더더기 없는 디자인과 깊고 잔잔한 잔향. 공간에 머무는 취향을 담았습니다.</p>
+            <div class="hero-actions">
+              <a href="#collection" class="btn btn-primary">컬렉션 둘러보기</a>
+              <a href="#story" class="btn btn-ghost">브랜드 스토리</a>
+            </div>
+            <div class="hero-facts">
+              <span>온라인 자사몰</span>
+              <span>50,000원 이상 무료배송</span>
+              <span>선물 포장 기본 제공</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="../assets/brand-hero.webp" width="960" height="960" alt="트래버틴 석판 위에 놓인 무광 세라믹 보틀과 앰버 글라스 디퓨저가 있는 미니멀 향 오브제 정물" fetchpriority="high" />
+            <span class="hero-vertical" aria-hidden="true">모르 오브젝트 · 2026</span>
+            <div class="hero-caption">
+              <span class="idx">시그니처</span>
+              <div>
+                <strong>시그니처 디퓨저 200ml</strong>
+                <span>42,000원 · 세이지 우디 아로마</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection -->
+    <section class="section-pad" id="collection">
+      <div class="container">
+        <div class="section-head collection-head" style="border-top: 0; padding-top: 0;">
+          <div>
+            <p class="eyebrow">컬렉션</p>
+            <h2 class="section-title">매일 쓰는 네 가지 오브제</h2>
+            <p class="section-lead">손을 씻고, 바르고, 공간에 두는 일. 가장 가까운 곳에서 향을 경험하도록 만들었습니다.</p>
+          </div>
+          <span style="font-size: 0.78rem; letter-spacing: 0.14em; color: var(--muted);">전 4종 · 선물 포장 기본</span>
+        </div>
+
+        <div class="prod-grid">
+          <article class="prod-card">
+            <div class="prod-media p1">
+              <img src="../assets/brand-detail.webp" width="960" height="960" alt="무광 세이지빛 핸드&바디 워시 보틀" loading="lazy" />
+              <span class="prod-index">01</span>
+            </div>
+            <div class="prod-body">
+              <span class="prod-vol">300ml · 핸드 &amp; 바디</span>
+              <h3>핸드&amp;바디 워시</h3>
+              <p>세이지와 무화과 잎의 은은한 향. 부드러운 거품으로 씻고 난 뒤에도 피부가 당기지 않습니다.</p>
+              <div class="prod-foot">
+                <span class="prod-price">28,000원</span>
+                <button type="button" class="add-btn" data-id="wash">+ 담기</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="prod-card">
+            <div class="prod-media p2">
+              <img src="../assets/brand-detail.webp" width="960" height="960" alt="크림빛 무광 핸드&바디 크림 튜브" loading="lazy" />
+              <span class="prod-index">02</span>
+            </div>
+            <div class="prod-body">
+              <span class="prod-vol">200ml · 핸드 &amp; 바디</span>
+              <h3>핸드&amp;바디 크림</h3>
+              <p>묵직하지 않게 스며드는 보습 크림. 손끝과 바디를 매끄럽게 마무리해 주고 은은하게 향을 남깁니다.</p>
+              <div class="prod-foot">
+                <span class="prod-price">32,000원</span>
+                <button type="button" class="add-btn" data-id="cream">+ 담기</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="prod-card">
+            <div class="prod-media p3">
+              <img src="../assets/brand-hero.webp" width="960" height="960" alt="리드 스틱이 꽂힌 앰버 글라스 시그니처 디퓨저" loading="lazy" />
+              <span class="prod-index">03</span>
+              <span class="prod-flag">대표 향</span>
+            </div>
+            <div class="prod-body">
+              <span class="prod-vol">200ml · 디퓨저</span>
+              <h3>시그니처 디퓨저</h3>
+              <p>깊고 잔잔한 우디 아로마. 대나무 스틱의 개수로 향의 세기를 조절할 수 있어 공간에 맞게 사용합니다.</p>
+              <div class="prod-foot">
+                <span class="prod-price">42,000원</span>
+                <button type="button" class="add-btn" data-id="diffuser">+ 담기</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="prod-card">
+            <div class="prod-media p4">
+              <img src="../assets/brand-hero.webp" width="960" height="960" alt="무광 세라믹 보틀과 디퓨저가 함께 놓인 시그니처 기프트 세트" loading="lazy" />
+              <span class="prod-index">04</span>
+              <span class="prod-flag">선물 추천</span>
+            </div>
+            <div class="prod-body">
+              <span class="prod-vol">워시 300ml + 디퓨저 200ml</span>
+              <h3>시그니처 기프트 세트</h3>
+              <p>핸드&amp;바디 워시와 시그니처 디퓨저를 선물 포장 상자에 담아 보내드립니다. 메시지 카드도 함께 넣어 드려요.</p>
+              <div class="prod-foot">
+                <span class="prod-price">59,000원</span>
+                <button type="button" class="add-btn" data-id="gift">+ 담기</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section-pad story" id="story">
+      <div class="container story-grid">
+        <div class="story-copy">
+          <p class="eyebrow">브랜드 스토리</p>
+          <h2>하루에 한 번,<br />공간의 공기를 바꾸는 일</h2>
+          <p>모르 오브젝트는 향을 ‘쓰는 것’이 아니라 ‘머무는 것’으로 봅니다. 들어오는 순간 코끝을 스치고, 몇 시간이 지난 뒤에도 잔잔하게 남아 있는 향을 만듭니다.</p>
+          <p>병과 캡, 라벨의 선 하나까지 덜어내어 어떤 공간에 두어도 방해되지 않는 형태로 다듬었습니다. 매일 보아도 질리지 않는 물성을 골랐습니다.</p>
+          <div class="story-principles">
+            <div class="story-row">
+              <span class="n">01</span>
+              <div>
+                <h3>덜어내는 디자인</h3>
+                <p>장식을 줄이고 비율과 질감으로 말합니다. 거실에도, 욕실에도 자연스럽게 놓입니다.</p>
+              </div>
+            </div>
+            <div class="story-row">
+              <span class="n">02</span>
+              <div>
+                <h3>오래 남는 잔향</h3>
+                <p>처음의 강한 향보다 시간이 지난 뒤의 은은함을 중요하게 생각합니다.</p>
+              </div>
+            </div>
+            <div class="story-row">
+              <span class="n">03</span>
+              <div>
+                <h3>매일 쓰는 물성</h3>
+                <p>손에 닿는 곳일수록 좋은 재질을 씁니다. 피부에 부담 없는 성분과 단단한 유리를 고집합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure class="story-media">
+          <img src="../assets/brand-detail.webp" width="960" height="960" alt="돌 위에 놓인 모르 오브젝트 핸드&바디 워시와 크림, 마른 풀 한 줄기" loading="lazy" />
+          <figcaption>
+            <span><strong>무광 세라믹 · 앰버 글라스</strong> 일상의 질감을 담은 용기</span>
+            <span>오브제 컬렉션 2026</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Gift -->
+    <section class="section-pad gift" id="gift">
+      <div class="container">
+        <div class="gift-wrap">
+          <div class="gift-copy">
+            <p class="eyebrow">선물 안내</p>
+            <h2>받는 분의 공간을 상상하며<br />포장합니다</h2>
+            <p>모르 오브젝트의 모든 주문에는 선물 포장이 기본으로 제공됩니다. 상자를 열었을 때 향이 가장 먼저 떠오를 수 있도록, 종이와 리본까지 차분하게 맞췄습니다.</p>
+            <ul class="gift-list">
+              <li>
+                <strong>선물 포장</strong>
+                <span>모든 주문에 기본 제공. 오브제 전용 종이 상자와 완충재로 안전하게 담아 보냅니다.</span>
+              </li>
+              <li>
+                <strong>메시지 카드</strong>
+                <span>주문 시 요청 사항에 전하고 싶은 말을 남겨주시면 카드에 손글씨로 적어 드립니다.</span>
+              </li>
+              <li>
+                <strong>쇼핑백 동봉</strong>
+                <span>직접 건네실 수 있도록 브랜드 쇼핑백을 함께 넣어 보내드립니다.</span>
+              </li>
+            </ul>
+            <a href="#collection" class="btn btn-primary">선물 세트 보기</a>
+          </div>
+          <div class="gift-visual">
+            <p class="eyebrow">포장 구성</p>
+            <p class="gift-quote">“필요한 것만,<br />정성껏 담아<br />보내드립니다.”</p>
+            <div class="gift-meta">
+              <div>
+                <span>무료배송 기준</span>
+                <strong>50,000원 이상</strong>
+              </div>
+              <div>
+                <span>기본 배송비</span>
+                <strong>50,000원 미만 3,500원</strong>
+              </div>
+              <div>
+                <span>선물 포장</span>
+                <strong>전 제품 기본 제공</strong>
+              </div>
+              <div>
+                <span>배송 기간</span>
+                <strong>2~3 영업일 내 출고</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-pad" id="faq" style="padding-top: 0;">
+      <div class="container faq-wrap">
+        <div class="section-head" style="justify-content: center; text-align: center; flex-direction: column; align-items: center;">
+          <p class="eyebrow" style="justify-content: center;">FAQ</p>
+          <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>배송은 얼마나 걸리나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>평일 오후 2시 이전에 주문하신 상품은 2~3 영업일 안에 출고됩니다. 주말과 공휴일에 주문하신 경우 다음 영업일부터 순차적으로 준비합니다. 배송이 시작되면 안내 연락처로 송장 정보를 보내드립니다.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>50,000원 미만으로 주문하면 배송비가 있나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>네. 50,000원 이상 주문하시면 무료배송이며, 50,000원 미만 주문에는 배송비 3,500원이 적용됩니다. 상품 금액이 50,000원을 넘으면 자동으로 무료배송이 적용됩니다.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>선물 포장과 메시지 카드는 어떻게 신청하나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>선물 포장과 쇼핑백은 모든 주문에 기본으로 제공되며 별도 신청이 필요 없습니다. 메시지 카드에 적을 내용은 주문 전에 남겨주신 요청 사항이나 상담 시 말씀해 주시면 정성껏 적어 드립니다.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>교환·환불은 어떻게 하나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>상품을 받으신 날로부터 7일 이내에 미개봉 상태인 경우에 한해 교환·환불이 가능합니다. 오배송이나 제품에 문제가 있는 경우에는 배송비 없이 도와드립니다. 개봉한 화장품류는 위생상 교환·환불이 어려워요.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>디퓨저 향은 얼마나 오래가나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>스틱을 모두 꽂은 경우 약 2~3개월 정도 향이 유지됩니다. 향이 너무 강하다고 느껴지시면 스틱 개수를 2~3개로 줄여 주세요. 창문을 자주 열거나 바람이 잘 통하는 곳이라면 조금 더 빨리 줄어들 수 있습니다.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand-name">모르 오브젝트</p>
+          <p class="footer-tagline">일상의 공기를 바꾸는 미니멀 향 오브제</p>
+          <div class="footer-info">
+            <span>온라인 자사몰 운영</span>
+            <span>50,000원 이상 무료배송</span>
+            <span>전 제품 선물 포장 기본 제공</span>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="하단 메뉴">
+          <a href="#collection">컬렉션</a>
+          <a href="#story">브랜드 스토리</a>
+          <a href="#gift">선물 안내</a>
+          <a href="#faq">FAQ</a>
+          <a href="../../">MONOWEB 홈페이지</a>
+        </nav>
+      </div>
+      <div class="footer-note">
+        <span class="footer-demo">MONOWEB 포트폴리오 예시 페이지 · 실제 예약/결제되지 않는 데모입니다</span>
+        <span>© 2026 모르 오브젝트 (가상 브랜드) · 제작 MONOWEB</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="../../" class="back-pill" aria-label="MONOWEB 홈페이지로 돌아가기">← MONOWEB 돌아가기</a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Cart drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cart-head">
+      <h2 id="cartTitle">장바구니 (<span class="cart-count">0</span>)</h2>
+      <button type="button" class="cart-close" id="cartClose" aria-label="장바구니 닫기">✕</button>
+    </div>
+    <div class="ship-box">
+      <p class="ship-text" id="shipText">50,000원 이상 주문하면 무료배송입니다.</p>
+      <div class="ship-bar" aria-hidden="true"><i id="shipBar"></i></div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="sum-row"><span>상품 합계</span><span id="sumProducts">0원</span></div>
+      <div class="sum-row"><span>배송비</span><span id="sumShipping">0원</span></div>
+      <div class="sum-row total"><span>총 결제 금액</span><strong id="sumTotal">0원</strong></div>
+      <button type="button" class="btn btn-primary btn-block" id="orderBtn">주문하기 (데모)</button>
+      <div class="cart-demo-msg" id="cartDemoMsg">데모 페이지입니다. 실제 결제와 주문은 진행되지 않습니다.</div>
+      <p class="cart-note">전 제품 선물 포장 기본 제공 · 50,000원 이상 무료배송</p>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Mobile menu */
+      var toggle = document.getElementById("menuToggle");
+      var mobileNav = document.getElementById("mobileNav");
+      function closeMenu() {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "메뉴 열기");
+        mobileNav.classList.remove("open");
+        if (!drawer.classList.contains("open")) document.body.classList.remove("no-scroll");
+      }
+      function openMenu() {
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-label", "메뉴 닫기");
+        mobileNav.classList.add("open");
+        document.body.classList.add("no-scroll");
+      }
+      toggle.addEventListener("click", function () {
+        if (mobileNav.classList.contains("open")) closeMenu(); else openMenu();
+      });
+      mobileNav.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", closeMenu);
+      });
+
+      /* FAQ accordion */
+      var faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach(function (item) {
+        var btn = item.querySelector(".faq-q");
+        btn.addEventListener("click", function () {
+          var isOpen = item.classList.contains("open");
+          faqItems.forEach(function (other) {
+            other.classList.remove("open");
+            other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      /* Cart */
+      var PRODUCTS = {
+        wash:     { id: "wash",     name: "핸드&바디 워시 300ml",      price: 28000, img: "../assets/brand-detail.webp", cls: "t1" },
+        cream:    { id: "cream",    name: "핸드&바디 크림 200ml",      price: 32000, img: "../assets/brand-detail.webp", cls: "t2" },
+        diffuser: { id: "diffuser", name: "시그니처 디퓨저 200ml",     price: 42000, img: "../assets/brand-hero.webp",   cls: "t3" },
+        gift:     { id: "gift",     name: "시그니처 기프트 세트",      price: 59000, img: "../assets/brand-hero.webp",   cls: "t4" }
+      };
+      var FREE_SHIP = 50000;
+      var SHIP_FEE = 3500;
+      var cart = {}; /* id -> qty */
+
+      var drawer = document.getElementById("cartDrawer");
+      var backdrop = document.getElementById("drawerBackdrop");
+      var cartClose = document.getElementById("cartClose");
+      var cartItemsEl = document.getElementById("cartItems");
+      var shipText = document.getElementById("shipText");
+      var shipBar = document.getElementById("shipBar");
+      var sumProducts = document.getElementById("sumProducts");
+      var sumShipping = document.getElementById("sumShipping");
+      var sumTotal = document.getElementById("sumTotal");
+      var orderBtn = document.getElementById("orderBtn");
+      var cartDemoMsg = document.getElementById("cartDemoMsg");
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+
+      function won(n) { return n.toLocaleString("ko-KR") + "원"; }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      }
+
+      function totals() {
+        var count = 0, subtotal = 0;
+        Object.keys(cart).forEach(function (id) {
+          count += cart[id];
+          subtotal += PRODUCTS[id].price * cart[id];
+        });
+        var shipping = 0;
+        if (count > 0 && subtotal < FREE_SHIP) shipping = SHIP_FEE;
+        return { count: count, subtotal: subtotal, shipping: shipping, total: subtotal + shipping };
+      }
+
+      function render() {
+        var t = totals();
+        document.querySelectorAll(".cart-count").forEach(function (el) { el.textContent = t.count; });
+
+        /* free shipping bar */
+        if (t.count === 0) {
+          shipText.innerHTML = "50,000원 이상 주문하면 <strong>무료배송</strong>입니다.";
+          shipBar.style.width = "0%";
+        } else if (t.subtotal < FREE_SHIP) {
+          shipText.innerHTML = "무료배송까지 <strong>" + won(FREE_SHIP - t.subtotal) + "</strong> 남았습니다.";
+          shipBar.style.width = Math.min(100, Math.round((t.subtotal / FREE_SHIP) * 100)) + "%";
+        } else {
+          shipText.innerHTML = "<strong>무료배송</strong>이 적용됩니다. 선물 포장도 기본 제공됩니다.";
+          shipBar.style.width = "100%";
+        }
+
+        /* items */
+        var ids = Object.keys(cart);
+        if (ids.length === 0) {
+          cartItemsEl.innerHTML = '<div class="cart-empty"><strong>장바구니가 비어 있습니다</strong>컬렉션에서 마음에 드는 오브제를 담아보세요.</div>';
+        } else {
+          var html = "";
+          ids.forEach(function (id) {
+            var p = PRODUCTS[id];
+            var qty = cart[id];
+            html +=
+              '<div class="cart-item">' +
+                '<div class="cart-thumb ' + p.cls + '"><img src="' + p.img + '" alt="' + p.name + '" /></div>' +
+                '<div class="cart-item-info">' +
+                  '<h3>' + p.name + '</h3>' +
+                  '<span class="ci-price">' + won(p.price) + '</span>' +
+                  '<div class="qty">' +
+                    '<button type="button" data-act="dec" data-id="' + id + '" aria-label="' + p.name + ' 수량 줄이기">−</button>' +
+                    '<span>' + qty + '</span>' +
+                    '<button type="button" data-act="inc" data-id="' + id + '" aria-label="' + p.name + ' 수량 늘리기">+</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="ci-right">' +
+                  '<span class="ci-total">' + won(p.price * qty) + '</span>' +
+                  '<button type="button" class="ci-remove" data-act="remove" data-id="' + id + '">삭제</button>' +
+                '</div>' +
+              '</div>';
+          });
+          cartItemsEl.innerHTML = html;
+        }
+
+        sumProducts.textContent = won(t.subtotal);
+        sumShipping.textContent = t.count === 0 ? "0원" : (t.shipping === 0 ? "무료" : won(t.shipping));
+        sumTotal.textContent = won(t.total);
+        orderBtn.disabled = t.count === 0;
+        orderBtn.style.opacity = t.count === 0 ? "0.45" : "1";
+        orderBtn.style.cursor = t.count === 0 ? "not-allowed" : "pointer";
+        if (t.count === 0) cartDemoMsg.classList.remove("show");
+      }
+
+      function openCart() {
+        closeMenu();
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+      }
+      function closeCart() {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("no-scroll");
+        cartDemoMsg.classList.remove("show");
+      }
+
+      document.querySelectorAll(".js-open-cart").forEach(function (btn) {
+        btn.addEventListener("click", openCart);
+      });
+      cartClose.addEventListener("click", closeCart);
+      backdrop.addEventListener("click", closeCart);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (drawer.classList.contains("open")) closeCart();
+          else if (mobileNav.classList.contains("open")) closeMenu();
+        }
+      });
+
+      /* Add to cart */
+      document.querySelectorAll(".add-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-id");
+          cart[id] = (cart[id] || 0) + 1;
+          render();
+          var original = "+ 담기";
+          btn.textContent = "담았어요 ✓";
+          btn.classList.add("added");
+          setTimeout(function () {
+            btn.textContent = original;
+            btn.classList.remove("added");
+          }, 1200);
+          showToast(PRODUCTS[id].name + "을(를) 장바구니에 담았습니다.");
+        });
+      });
+
+      /* Quantity / remove */
+      cartItemsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-act]");
+        if (!btn) return;
+        var act = btn.getAttribute("data-act");
+        var id = btn.getAttribute("data-id");
+        if (act === "inc") {
+          cart[id] = (cart[id] || 0) + 1;
+        } else if (act === "dec") {
+          if (cart[id] > 1) cart[id] -= 1; else delete cart[id];
+        } else if (act === "remove") {
+          delete cart[id];
+        }
+        render();
+      });
+
+      /* Demo order */
+      orderBtn.addEventListener("click", function () {
+        if (totals().count === 0) return;
+        cartDemoMsg.classList.add("show");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

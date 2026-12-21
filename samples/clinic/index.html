@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>솔빛 의원 | 서초 피부클리닉 · 과잉 없는 피부 진료</title>
+  <meta name="description" content="과잉 없이, 피부에 꼭 필요한 진료만. 정밀 진단부터 맞춤 케어까지 투명한 비용으로 안내하는 솔빛 피부클리닉. 서울 서초구." />
+  <meta property="og:title" content="솔빛 의원 | 서초 피부클리닉" />
+  <meta property="og:description" content="정밀 진단부터 맞춤 케어까지. 과잉진료 없이 투명한 정찰제로 안내하는 솔빛 피부클리닉." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FAFBF9" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234D6B5F'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23FAFBF9' stroke-width='4'/%3E%3Cpath d='M32 18v28M18 32h28' stroke='%23FAFBF9' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/korean-400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/korean-600.css" />
+  <style>
+    :root {
+      --ivory: #FAFBF9;
+      --white: #FFFFFF;
+      --sage: #4D6B5F;
+      --sage-dark: #3B5549;
+      --sage-soft: #E8EEE9;
+      --sage-tint: #F1F5F1;
+      --charcoal: #1F2623;
+      --muted: #5E6B66;
+      --line: rgba(31, 38, 35, 0.11);
+      --line-strong: rgba(31, 38, 35, 0.22);
+      --sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --serif: "Noto Serif KR", Georgia, "Nanum Myeongjo", serif;
+      --radius-lg: 26px;
+      --radius-md: 16px;
+      --pill: 999px;
+      --shadow: 0 24px 60px -34px rgba(31, 38, 35, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; font-family: var(--sans); background: var(--ivory); color: var(--charcoal);
+      line-height: 1.7; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; font-size: 100%; }
+    img { max-width: 100%; display: block; }
+    :focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; border-radius: 4px; }
+
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(250, 251, 249, 0.9);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 50%; background: var(--sage); color: var(--ivory); display: grid; place-items: center; flex: none; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-name { font-weight: 700; font-size: 1.2rem; letter-spacing: 0.02em; }
+    .brand-sub { font-size: 0.68rem; letter-spacing: 0.14em; color: var(--muted); }
+    .nav-desktop { display: flex; align-items: center; gap: 32px; }
+    .nav-desktop a { font-size: 0.95rem; color: var(--charcoal); opacity: 0.78; transition: opacity 0.2s, color 0.2s; }
+    .nav-desktop a:hover { opacity: 1; color: var(--sage); }
+    .nav-desktop .nav-cta { background: var(--sage); color: #fff; padding: 11px 22px; border-radius: var(--pill); font-weight: 600; opacity: 1; transition: background 0.2s; border: 0; cursor: pointer; }
+    .nav-desktop .nav-cta:hover { background: var(--sage-dark); }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line-strong); background: transparent; border-radius: 12px; cursor: pointer; align-items: center; justify-content: center; flex-direction: column; gap: 5px; padding: 0; }
+    .menu-toggle span { display: block; width: 18px; height: 1.5px; background: var(--charcoal); transition: transform 0.25s, opacity 0.2s; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-nav { display: none; position: fixed; left: 0; right: 0; top: 76px; bottom: 0; z-index: 85; background: var(--ivory); padding: 24px 28px 40px; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); overflow-y: auto; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-size: 1.18rem; font-weight: 600; padding: 17px 2px; border-bottom: 1px solid var(--line); }
+    .mobile-nav .mobile-cta { margin-top: 22px; background: var(--sage); color: #fff; text-align: center; border-radius: var(--pill); font-size: 1rem; font-weight: 600; border: 0; padding: 15px; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 28px; border-radius: var(--pill); font-weight: 600; font-size: 1rem; border: 1px solid transparent; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; text-align: center; }
+    .btn-primary { background: var(--sage); color: #fff; }
+    .btn-primary:hover { background: var(--sage-dark); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--charcoal); }
+    .btn-ghost:hover { border-color: var(--charcoal); background: rgba(31, 38, 35, 0.03); }
+    .btn-block { width: 100%; }
+
+    /* Shared section bits */
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8rem; letter-spacing: 0.14em; color: var(--sage); font-weight: 600; margin: 0 0 16px; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--sage); display: inline-block; }
+    .section-pad { padding: 108px 0; }
+    .section-head { max-width: 620px; margin-bottom: 52px; }
+    .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .section-head.center .eyebrow { justify-content: center; }
+    .section-title { font-size: clamp(1.85rem, 3.3vw, 2.7rem); font-weight: 700; line-height: 1.34; letter-spacing: -0.025em; margin: 0; }
+    .section-lead { color: var(--muted); font-size: 1.02rem; margin: 16px 0 0; }
+
+    /* Hero */
+    .hero { padding: 72px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 72px; align-items: center; }
+    .hero h1 { font-size: clamp(2.3rem, 4.6vw, 3.7rem); font-weight: 700; line-height: 1.28; letter-spacing: -0.03em; margin: 0 0 24px; }
+    .hero h1 em { font-style: normal; color: var(--sage); }
+    .hero-sub { font-size: 1.08rem; color: var(--muted); max-width: 30em; margin: 0 0 36px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .hero-checks { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.88rem; color: var(--charcoal); }
+    .hero-checks span { display: inline-flex; align-items: center; gap: 7px; }
+    .check-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--sage-soft); color: var(--sage); display: inline-grid; place-items: center; flex: none; }
+    .hero-visual { position: relative; }
+    .hero-figure { margin: 0; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow); background: var(--sage-soft); aspect-ratio: 1 / 1.06; }
+    .hero-figure img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-card { position: absolute; left: -26px; bottom: 30px; background: rgba(255, 255, 255, 0.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); display: flex; gap: 14px; align-items: center; max-width: 280px; }
+    .hero-card-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--sage-soft); color: var(--sage); display: grid; place-items: center; flex: none; }
+    .hero-card strong { display: block; font-size: 0.95rem; line-height: 1.4; }
+    .hero-card span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Info bar */
+    .infobar { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--white); }
+    .infobar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; padding: 20px 0; font-size: 0.9rem; color: var(--muted); }
+    .infobar-inner span { display: inline-flex; align-items: center; gap: 9px; }
+    .infobar-inner svg { width: 16px; height: 16px; color: var(--sage); flex: none; }
+    .infobar-inner strong { color: var(--charcoal); font-weight: 600; }
+
+    /* Care / principles */
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .principle { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 34px 30px; }
+    .principle-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--sage-soft); color: var(--sage); display: grid; place-items: center; margin-bottom: 24px; }
+    .principle-num { font-size: 0.76rem; letter-spacing: 0.14em; color: var(--sage); font-weight: 700; }
+    .principle h3 { font-size: 1.24rem; font-weight: 700; margin: 8px 0 12px; letter-spacing: -0.01em; }
+    .principle p { font-size: 0.93rem; color: var(--muted); margin: 0; }
+    .flow { margin-top: 28px; background: var(--sage-tint); border-radius: var(--radius-lg); padding: 32px 34px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .flow-step .n { font-size: 0.76rem; font-weight: 700; color: var(--sage); letter-spacing: 0.1em; display: block; margin-bottom: 10px; }
+    .flow-step h4 { font-size: 1.02rem; font-weight: 700; margin: 0 0 6px; }
+    .flow-step p { font-size: 0.84rem; color: var(--muted); margin: 0; line-height: 1.6; }
+
+    /* Pricing */
+    .pricing { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .price-table { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--white); }
+    .price-row { display: grid; grid-template-columns: 1.25fr 1.1fr auto; gap: 20px; align-items: center; padding: 24px 30px; border-bottom: 1px solid var(--line); }
+    .price-row:last-child { border-bottom: 0; }
+    .price-row.head { background: var(--sage-tint); padding-top: 18px; padding-bottom: 18px; font-size: 0.8rem; color: var(--muted); font-weight: 600; letter-spacing: 0.05em; }
+    .price-name { font-weight: 600; font-size: 1.02rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .price-name small { font-weight: 500; color: var(--muted); font-size: 0.88rem; }
+    .price-desc { font-size: 0.9rem; color: var(--muted); }
+    .price-amount { text-align: right; font-weight: 700; font-size: 1.14rem; white-space: nowrap; letter-spacing: -0.01em; }
+    .price-amount small { display: block; font-weight: 500; font-size: 0.78rem; color: var(--sage); margin-top: 2px; }
+    .price-badge { font-size: 0.7rem; font-weight: 600; color: var(--sage-dark); background: var(--sage-soft); padding: 4px 9px; border-radius: var(--pill); }
+    .price-note { font-size: 0.86rem; color: var(--muted); margin: 20px 0 0; display: flex; justify-content: space-between; gap: 12px 30px; flex-wrap: wrap; }
+
+    /* Doctor */
+    .doctor-card { background: var(--charcoal); color: var(--ivory); border-radius: 32px; padding: 56px; display: grid; grid-template-columns: 300px 1fr; gap: 54px; align-items: center; position: relative; overflow: hidden; }
+    .doctor-card::after { content: ""; position: absolute; right: -120px; top: -120px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(77, 107, 95, 0.42), transparent 68%); pointer-events: none; }
+    .doctor-visual { position: relative; z-index: 1; }
+    .doctor-monogram { aspect-ratio: 1 / 1; border-radius: 24px; background: linear-gradient(150deg, #5B7B6E 0%, #3B5549 55%, #2A3B34 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 1px solid rgba(250, 251, 249, 0.16); }
+    .doctor-monogram svg { width: 52px; height: 52px; opacity: 0.9; }
+    .doctor-monogram strong { font-family: var(--serif); font-weight: 600; font-size: 2rem; letter-spacing: 0.16em; }
+    .doctor-monogram span { font-size: 0.78rem; letter-spacing: 0.14em; color: rgba(250, 251, 249, 0.7); }
+    .doctor-body { position: relative; z-index: 1; }
+    .doctor-body .eyebrow { color: #AFC7BA; }
+    .doctor-body .eyebrow::before { background: #AFC7BA; }
+    .doctor-body h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .doctor-role { font-size: 0.95rem; color: #AFC7BA; margin: 0 0 24px; font-weight: 500; }
+    .doctor-quote { font-family: var(--serif); font-size: 1.12rem; line-height: 1.8; margin: 0 0 26px; color: rgba(250, 251, 249, 0.94); padding-left: 20px; border-left: 2px solid #7E9C8D; }
+    .doctor-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+    .doctor-list li { font-size: 0.88rem; color: rgba(250, 251, 249, 0.76); display: flex; gap: 9px; align-items: flex-start; }
+    .doctor-list li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #AFC7BA; margin-top: 9px; flex: none; }
+
+    /* FAQ */
+    .faq-wrap { max-width: 840px; margin: 0 auto; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; transition: border-color 0.2s; }
+    .faq-item.open { border-color: var(--sage); }
+    .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 24px; background: transparent; border: 0; cursor: pointer; text-align: left; font-weight: 600; font-size: 1rem; line-height: 1.5; }
+    .faq-q .q-mark { color: var(--sage); font-weight: 700; margin-right: 10px; }
+    .faq-icon { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; flex: none; position: relative; transition: background 0.2s, border-color 0.2s; }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; background: var(--sage); transition: transform 0.3s; }
+    .faq-icon::before { width: 11px; height: 1.5px; }
+    .faq-icon::after { width: 1.5px; height: 11px; }
+    .faq-item.open .faq-icon { background: var(--sage); border-color: var(--sage); }
+    .faq-item.open .faq-icon::before, .faq-item.open .faq-icon::after { background: #fff; }
+    .faq-item.open .faq-icon::after { transform: rotate(90deg); }
+    .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+    .faq-a > div { overflow: hidden; }
+    .faq-a p { margin: 0; padding: 0 24px 24px 24px; color: var(--muted); font-size: 0.93rem; line-height: 1.78; }
+
+    /* Visit */
+    .visit { background: var(--white); border-top: 1px solid var(--line); }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .visit-info { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 40px 36px; display: flex; flex-direction: column; }
+    .visit-info h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin: 0 0 8px; font-weight: 700; letter-spacing: -0.02em; }
+    .visit-sub { color: var(--muted); font-size: 0.94rem; margin: 0 0 26px; }
+    .info-rows { list-style: none; margin: 0 0 30px; padding: 0; }
+    .info-rows li { display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 0.94rem; }
+    .info-rows li:last-child { border-bottom: 1px solid var(--line); }
+    .info-rows .k { width: 88px; flex: none; color: var(--muted); font-size: 0.86rem; }
+    .info-rows .v { font-weight: 500; }
+    .visit-info .btn { margin-top: auto; align-self: flex-start; }
+    .map-card { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); position: relative; background: var(--sage-tint); min-height: 380px; display: flex; flex-direction: column; }
+    .map-card svg.map { width: 100%; flex: 1; display: block; min-height: 280px; }
+    .map-caption { padding: 18px 24px; font-size: 0.84rem; color: var(--muted); background: var(--white); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    /* Footer */
+    .site-footer { background: var(--ivory); padding: 48px 0 96px; border-top: 1px solid var(--line); }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    .footer-brand-name { font-weight: 700; font-size: 1.16rem; margin: 0 0 6px; }
+    .footer-tagline { font-size: 0.86rem; color: var(--muted); margin: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.88rem; color: var(--muted); }
+    .footer-links a:hover { color: var(--sage); }
+    .footer-note { padding-top: 24px; font-size: 0.79rem; color: var(--muted); display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; line-height: 1.7; }
+    .footer-demo { color: var(--charcoal); font-weight: 500; }
+
+    /* Floating pill */
+    .back-pill { position: fixed; left: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 80; display: inline-flex; align-items: center; gap: 8px; padding: 12px 19px; border-radius: var(--pill); background: var(--charcoal); color: var(--ivory); font-size: 0.86rem; font-weight: 600; box-shadow: 0 12px 30px -10px rgba(31, 38, 35, 0.5); border: 1px solid rgba(250, 251, 249, 0.14); transition: transform 0.2s, background 0.2s; }
+    .back-pill:hover { transform: translateY(-2px); background: #2C3632; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(31, 38, 35, 0.5); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--white); border-radius: 26px; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; padding: 36px 34px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.35); position: relative; animation: modal-in 0.25s ease; }
+    @keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 1.1rem; line-height: 1; display: grid; place-items: center; color: var(--muted); }
+    .modal-close:hover { border-color: var(--charcoal); color: var(--charcoal); }
+    .modal .eyebrow { margin-bottom: 8px; }
+    .modal h2 { font-size: 1.6rem; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.02em; }
+    .modal-desc { font-size: 0.9rem; color: var(--muted); margin: 0 0 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 600; }
+    .field label .req { color: var(--sage); margin-left: 3px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; font-size: 0.94rem; transition: border-color 0.2s, box-shadow 0.2s; appearance: none; }
+    .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%235E6B66' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px rgba(77, 107, 95, 0.15); }
+    .form-foot { margin-top: 22px; }
+    .form-notice { font-size: 0.78rem; color: var(--muted); text-align: center; margin: 14px 0 0; line-height: 1.55; }
+    .success { display: none; text-align: center; padding: 10px 0 4px; }
+    .success.show { display: block; }
+    .success-icon { width: 62px; height: 62px; border-radius: 50%; background: var(--sage-soft); color: var(--sage); display: grid; place-items: center; margin: 0 auto 20px; font-size: 1.6rem; }
+    .success h3 { font-size: 1.36rem; margin: 0 0 10px; font-weight: 700; }
+    .success p { font-size: 0.92rem; color: var(--muted); margin: 0 0 20px; }
+    .summary-box { background: var(--sage-tint); border-radius: 14px; padding: 16px 20px; text-align: left; margin: 0 0 20px; }
+    .summary-box dl { margin: 0; }
+    .summary-box dl div { display: flex; justify-content: space-between; gap: 14px; font-size: 0.88rem; padding: 6px 0; }
+    .summary-box dt { color: var(--muted); }
+    .summary-box dd { margin: 0; font-weight: 600; text-align: right; }
+    .demo-pill { display: inline-block; font-size: 0.76rem; background: var(--sage-soft); color: var(--sage-dark); padding: 6px 12px; border-radius: var(--pill); margin-bottom: 14px; font-weight: 600; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid { gap: 44px; }
+      .hero-card { left: -10px; }
+      .flow { grid-template-columns: repeat(2, 1fr); gap: 26px 22px; }
+      .doctor-card { grid-template-columns: 240px 1fr; gap: 38px; padding: 44px; }
+    }
+    @media (max-width: 860px) {
+      .nav-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero { padding: 44px 0 56px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { max-width: 560px; width: 100%; margin: 0 auto; }
+      .hero-card { left: 12px; bottom: 14px; }
+      .section-pad { padding: 76px 0; }
+      .section-head { margin-bottom: 36px; }
+      .principles { grid-template-columns: 1fr; }
+      .price-row { grid-template-columns: 1fr auto; gap: 6px 18px; padding: 20px 22px; }
+      .price-row.head { display: none; }
+      .price-desc { grid-column: 1 / -1; order: 3; }
+      .price-amount { grid-column: 2; grid-row: 1; text-align: right; }
+      .price-name { grid-column: 1; grid-row: 1; }
+      .doctor-card { grid-template-columns: 1fr; gap: 30px; padding: 34px 28px; border-radius: 26px; }
+      .doctor-monogram { max-width: 220px; }
+      .visit-grid { grid-template-columns: 1fr; }
+      .map-card { min-height: 300px; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 20px; }
+      .hero h1 { font-size: 2.1rem; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .hero-card { left: 10px; right: 10px; max-width: none; bottom: 10px; padding: 14px 16px; }
+      .infobar-inner { gap: 8px 20px; padding: 16px 0; font-size: 0.84rem; }
+      .flow { grid-template-columns: 1fr; padding: 26px 22px; }
+      .doctor-list { grid-template-columns: 1fr; }
+      .visit-info { padding: 30px 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .modal { padding: 28px 20px 24px; border-radius: 20px; }
+      .faq-q { padding: 18px 16px; font-size: 0.95rem; }
+      .faq-a p { padding: 0 16px 20px 16px; }
+      .site-footer { padding-bottom: 84px; }
+      .back-pill { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 11px 16px; font-size: 0.82rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="솔빛 의원 처음으로">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">솔빛 의원</span>
+          <span class="brand-sub">피부 클리닉</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="주요 메뉴">
+        <a href="#care">진료 안내</a>
+        <a href="#pricing">비용표</a>
+        <a href="#doctor">의료진</a>
+        <a href="#faq">FAQ</a>
+        <a href="#visit">오시는 길</a>
+        <button type="button" class="nav-cta js-open-modal">예약하기</button>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+    <a href="#care">진료 안내</a>
+    <a href="#pricing">비용표</a>
+    <a href="#doctor">의료진</a>
+    <a href="#faq">FAQ</a>
+    <a href="#visit">오시는 길</a>
+    <button type="button" class="mobile-cta js-open-modal">진료 예약하기</button>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">솔빛 피부클리닉 · 서울 서초</p>
+          <h1>과잉 없이,<br />피부에 꼭 필요한 <em>진료만</em></h1>
+          <p class="hero-sub">정밀 진단부터 맞춤 케어까지 투명한 비용으로 안내하는 솔빛 피부클리닉.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary js-open-modal">진료 예약하기</button>
+            <a href="#pricing" class="btn btn-ghost">비용표 확인</a>
+          </div>
+          <div class="hero-checks">
+            <span><span class="check-dot" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>과잉진료 없음</span>
+            <span><span class="check-dot" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>정밀진단 우선</span>
+            <span><span class="check-dot" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>투명한 정찰제</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <figure class="hero-figure">
+            <img src="../assets/clinic-hero.webp" width="960" height="960" alt="밝은 자연광이 들어오는 아늑하고 정돈된 솔빛 의원 피부클리닉 내부" fetchpriority="high" />
+          </figure>
+          <div class="hero-card">
+            <span class="hero-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            </span>
+            <div>
+              <strong>서울 서초구 · 예약제 진료</strong>
+              <span>충분한 시간을 두고 진료합니다</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="infobar">
+      <div class="container infobar-inner">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <strong>서울 서초구</strong>
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+          평일 10:00–20:00 · 토 10:00–16:00 · 일/공휴일 휴진
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3.5v3M16 3.5v3M4 10h16"/></svg>
+          모든 진료 예약제 운영
+        </span>
+      </div>
+    </div>
+
+    <!-- Care -->
+    <section class="section-pad" id="care">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">진료 안내</p>
+          <h2 class="section-title">피부가 회복할 시간을 먼저 생각합니다</h2>
+          <p class="section-lead">빠른 효과보다 지금 내 피부에 꼭 맞는 진료를 우선합니다. 세 가지 원칙을 지키며 진료합니다.</p>
+        </div>
+        <div class="principles">
+          <article class="principle">
+            <div class="principle-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg>
+            </div>
+            <span class="principle-num">원칙 01</span>
+            <h3>과잉진료 없음</h3>
+            <p>지금 피부에 필요하지 않은 시술은 권하지 않습니다. 시술보다 생활 속 관리가 먼저일 때는 그렇게 안내드립니다.</p>
+          </article>
+          <article class="principle">
+            <div class="principle-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            </div>
+            <span class="principle-num">원칙 02</span>
+            <h3>정밀진단 우선</h3>
+            <p>피부 상태와 민감도, 생활 습관을 함께 살펴 원인부터 확인합니다. 진단 없이 시술을 정하지 않습니다.</p>
+          </article>
+          <article class="principle">
+            <div class="principle-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+            </div>
+            <span class="principle-num">원칙 03</span>
+            <h3>투명한 정찰제</h3>
+            <p>상담 전에 모든 비용을 안내드립니다. 현장에서 추가 비용을 붙이지 않으며, 비용표는 홈페이지에 그대로 공개합니다.</p>
+          </article>
+        </div>
+
+        <div class="flow" aria-label="진료 과정">
+          <div class="flow-step">
+            <span class="n">01</span>
+            <h4>상담과 진단</h4>
+            <p>피부 상태를 정밀하게 확인하고 고민을 충분히 듣습니다.</p>
+          </div>
+          <div class="flow-step">
+            <span class="n">02</span>
+            <h4>맞춤 플랜</h4>
+            <p>필요한 진료만 골라 우선순위와 일정을 함께 정합니다.</p>
+          </div>
+          <div class="flow-step">
+            <span class="n">03</span>
+            <h4>최소 부담 시술</h4>
+            <p>피부 장벽을 지키는 저자극 장비와 약한 강도부터 시작합니다.</p>
+          </div>
+          <div class="flow-step">
+            <span class="n">04</span>
+            <h4>경과 확인</h4>
+            <p>회복 과정을 확인하고 다음 진료가 필요할 때만 안내드립니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section-pad pricing" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">비용표</p>
+          <h2 class="section-title">보이지 않는 비용은 없습니다</h2>
+          <p class="section-lead">모든 비용은 부가세 별도 예시 금액입니다. 진단 상담 후 꼭 필요한 진료만 안내드립니다.</p>
+        </div>
+        <div class="price-table" role="table" aria-label="솔빛 의원 진료 비용표">
+          <div class="price-row head" role="row">
+            <span role="columnheader">진료 항목</span>
+            <span role="columnheader">안내</span>
+            <span role="columnheader" style="text-align: right;">비용</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-name" role="cell">피부 정밀 진단 상담 <span class="price-badge">첫 방문 추천</span></span>
+            <span class="price-desc" role="cell">피부 상태와 고민을 정밀하게 확인하는 1:1 진단 상담</span>
+            <span class="price-amount" role="cell">10,000원</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-name" role="cell">기본 수분·진정 관리 <small>소노/LED</small></span>
+            <span class="price-desc" role="cell">민감해지거나 건조해진 피부를 차분히 진정시키는 관리</span>
+            <span class="price-amount" role="cell">70,000원</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-name" role="cell">저자극 필링 관리 <small>라라필</small></span>
+            <span class="price-desc" role="cell">각질과 모공을 자극 없이 정돈하는 저자극 필링</span>
+            <span class="price-amount" role="cell">70,000원 <small>3회 180,000원</small></span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-name" role="cell">스케일링 + 재생관리</span>
+            <span class="price-desc" role="cell">피지와 묵은 각질을 정돈하고 재생을 돕는 관리</span>
+            <span class="price-amount" role="cell">100,000원</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-name" role="cell">LDM 프리미엄 풀관리 <small>24분</small></span>
+            <span class="price-desc" role="cell">초음파로 수분과 탄력을 케어하는 프리미엄 진정 관리</span>
+            <span class="price-amount" role="cell">120,000원</span>
+          </div>
+        </div>
+        <div class="price-note">
+          <span>※ 부가세 별도 예시 금액입니다. 상담 후 필요한 진료만 안내드립니다.</span>
+          <span>※ 모든 시술은 정밀 진단 상담 후 진행됩니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctor -->
+    <section class="section-pad" id="doctor">
+      <div class="container">
+        <div class="doctor-card">
+          <div class="doctor-visual">
+            <div class="doctor-monogram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3c-3.4 3.6-5 6.4-5 9.2a5 5 0 0010 0c0-2.8-1.6-5.6-5-9.2z"/><path d="M5 21h14"/></svg>
+              <strong>김서윤</strong>
+              <span>대표원장</span>
+            </div>
+          </div>
+          <div class="doctor-body">
+            <p class="eyebrow">의료진</p>
+            <h2>김서윤 대표원장</h2>
+            <p class="doctor-role">피부과 전문의 · 솔빛 의원 대표원장</p>
+            <p class="doctor-quote">“좋은 진료는 무엇을 하지 않아도 되는지 정직하게 말씀드리는 데서 시작한다고 생각합니다.”</p>
+            <ul class="doctor-list">
+              <li>피부과 전문의</li>
+              <li>레이저·피부 재생 클리닉 12년</li>
+              <li>민감성 피부·장벽 손상 진료 다수</li>
+              <li>솔빛 의원 대표원장</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-pad" id="faq" style="padding-top: 0;">
+      <div class="container faq-wrap">
+        <div class="section-head center">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>진단 상담 비용은 진료비에 포함되나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>피부 정밀 진단 상담은 10,000원으로, 상담 후 같은 날 시술을 진행하시면 총 진료비에서 차감해 드립니다. 상담만 받고 귀가하셔도 추가 비용은 없습니다.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>시술 전 상담을 꼭 받아야 하나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>네. 솔빛 의원은 모든 시술 전 정밀 진단 상담을 먼저 진행합니다. 피부 상태를 확인하지 않고 시술을 정하지 않는 것이 원칙입니다.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>피부가 예민한 편인데 받아도 될까요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>예민한 피부를 위해 저자극 장비인 소노/LED 관리와 LDM 진정 관리를 운영하고 있습니다. 첫 방문 시 현재 피부 상태와 장벽을 확인한 뒤, 가장 순한 단계부터 시작합니다.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>한 번에 여러 시술을 받을 수 있나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>피부 장벽 상태에 따라 병행 여부를 결정합니다. 대부분은 회복 시간을 두고 주 1회 간격으로 진행하며, 꼭 필요한 경우에만 같은 날 함께 진행합니다.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>예약 변경이나 취소는 어떻게 하나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>진료 1일 전까지 예약을 자유롭게 변경하실 수 있습니다. 첫 방문이거나 민감한 피부인 경우 예약 시간을 여유 있게 잡아드립니다. 이 페이지는 데모이므로 실제 예약은 진행되지 않습니다.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="section-pad visit" id="visit">
+      <div class="container">
+        <div class="visit-grid">
+          <div class="visit-info">
+            <p class="eyebrow">오시는 길</p>
+            <h2>솔빛 의원</h2>
+            <p class="visit-sub">서울 서초구 · 예약제 운영</p>
+            <ul class="info-rows">
+              <li><span class="k">위치</span><span class="v">서울 서초구</span></li>
+              <li><span class="k">평일</span><span class="v">10:00–20:00</span></li>
+              <li><span class="k">토요일</span><span class="v">10:00–16:00</span></li>
+              <li><span class="k">휴진</span><span class="v">일요일 · 공휴일 휴진</span></li>
+              <li><span class="k">진료 방식</span><span class="v">예약제 1:1 진료</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary js-open-modal">진료 예약하기</button>
+          </div>
+          <div class="map-card">
+            <svg class="map" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="서초구 의원 주변을 단순하게 표현한 지도 일러스트">
+              <rect width="600" height="400" fill="#EDF2ED"/>
+              <path d="M0 280 C130 260 220 300 350 270 S520 230 600 248 L600 400 L0 400 Z" fill="#D8E4DA"/>
+              <path d="M-20 130 L620 82" stroke="#FFFFFF" stroke-width="24"/>
+              <path d="M-20 130 L620 82" stroke="#C7D3CB" stroke-width="1.5" stroke-dasharray="10 10"/>
+              <path d="M150 -20 L226 420" stroke="#FFFFFF" stroke-width="18"/>
+              <path d="M400 -20 L372 420" stroke="#FFFFFF" stroke-width="14"/>
+              <path d="M-20 232 L620 198" stroke="#FFFFFF" stroke-width="14"/>
+              <rect x="42" y="164" width="72" height="42" rx="3" fill="#DDE4DC"/>
+              <rect x="262" y="128" width="70" height="40" rx="3" fill="#DDE4DC"/>
+              <rect x="432" y="116" width="86" height="52" rx="3" fill="#DDE4DC"/>
+              <rect x="54" y="300" width="72" height="42" rx="3" fill="#DDE4DC"/>
+              <rect x="420" y="300" width="92" height="46" rx="3" fill="#DDE4DC"/>
+              <circle cx="300" cy="240" r="44" fill="#4D6B5F" opacity="0.12"/>
+              <circle cx="300" cy="240" r="25" fill="#4D6B5F" opacity="0.24"/>
+              <path d="M300 214c-9 0-16 7-16 16 0 12 16 27 16 27s16-15 16-27c0-9-7-16-16-16z" fill="#4D6B5F"/>
+              <circle cx="300" cy="230" r="5.5" fill="#FAFBF9"/>
+              <text x="324" y="228" font-family="Pretendard Variable, sans-serif" font-size="17" font-weight="700" fill="#1F2623">솔빛 의원</text>
+              <text x="324" y="248" font-family="Pretendard Variable, sans-serif" font-size="12" fill="#5E6B66">서초 피부클리닉</text>
+              <text x="36" y="52" font-family="Pretendard Variable, sans-serif" font-size="12" fill="#7A8882">서초역 방면</text>
+              <text x="432" y="380" font-family="Pretendard Variable, sans-serif" font-size="12" fill="#7A8882">교대역 방면</text>
+            </svg>
+            <div class="map-caption">
+              <span>정확한 위치는 예약 확정 시 안내드립니다.</span>
+              <span>건물 내 주차 가능</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand-name">솔빛 의원</p>
+          <p class="footer-tagline">과잉 없이, 피부에 꼭 필요한 진료만 · 서울 서초구</p>
+        </div>
+        <nav class="footer-links" aria-label="하단 메뉴">
+          <a href="#care">진료 안내</a>
+          <a href="#pricing">비용표</a>
+          <a href="#doctor">의료진</a>
+          <a href="#faq">FAQ</a>
+          <a href="#visit">오시는 길</a>
+          <a href="../../">MONOWEB 홈페이지</a>
+        </nav>
+      </div>
+      <div class="footer-note">
+        <span class="footer-demo">MONOWEB 포트폴리오 예시 페이지 · 실제 예약/결제되지 않는 데모입니다</span>
+        <span>© 2026 솔빛 의원 (가상 브랜드) · 제작 MONOWEB</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="../../" class="back-pill" aria-label="MONOWEB 홈페이지로 돌아가기">← MONOWEB 돌아가기</a>
+
+  <!-- Reservation modal -->
+  <div class="modal-backdrop" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveTitle" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modalClose" aria-label="진료 예약 창 닫기">✕</button>
+      <div id="formView">
+        <p class="eyebrow">진료 예약</p>
+        <h2 id="reserveTitle">진료 예약하기</h2>
+        <p class="modal-desc">원하시는 진료와 날짜를 남겨주시면 예약 가능한 시간을 안내드립니다.</p>
+        <form id="reserveForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="itemSelect">진료 항목<span class="req">*</span></label>
+              <select id="itemSelect" name="item" required>
+                <option value="피부 정밀 진단 상담 · 10,000원">피부 정밀 진단 상담 · 10,000원</option>
+                <option value="기본 수분·진정 관리 (소노/LED) · 70,000원">기본 수분·진정 관리 (소노/LED) · 70,000원</option>
+                <option value="저자극 필링 관리 (라라필) · 70,000원">저자극 필링 관리 (라라필) · 70,000원</option>
+                <option value="스케일링 + 재생관리 · 100,000원">스케일링 + 재생관리 · 100,000원</option>
+                <option value="LDM 프리미엄 풀관리 (24분) · 120,000원">LDM 프리미엄 풀관리 (24분) · 120,000원</option>
+                <option value="상담 후 결정">상담 후 결정</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="visitType">방문 유형<span class="req">*</span></label>
+              <select id="visitType" name="visitType" required>
+                <option value="첫 방문">첫 방문</option>
+                <option value="재진">재진</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dateInput">희망 날짜<span class="req">*</span></label>
+              <input type="date" id="dateInput" name="date" required />
+            </div>
+            <div class="field full">
+              <label for="timeSelect">희망 시간<span class="req">*</span></label>
+              <select id="timeSelect" name="time" required>
+                <option value="">시간대를 선택해 주세요</option>
+                <option value="오전 (10:00–12:00)">오전 (10:00–12:00)</option>
+                <option value="오후 (13:00–16:00)">오후 (13:00–16:00)</option>
+                <option value="저녁 (16:00–19:00)">저녁 (16:00–19:00)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="nameInput">성함<span class="req">*</span></label>
+              <input type="text" id="nameInput" name="name" placeholder="예: 김서윤" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="phoneInput">연락처<span class="req">*</span></label>
+              <input type="tel" id="phoneInput" name="phone" placeholder="예: 010-0000-0000" inputmode="tel" autocomplete="tel" required />
+            </div>
+            <div class="field full">
+              <label for="messageInput">고민이나 요청 사항</label>
+              <textarea id="messageInput" name="message" placeholder="피부 고민이나 원하시는 사항을 편하게 남겨주세요. (선택)"></textarea>
+            </div>
+          </div>
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary btn-block">예약 신청하기</button>
+            <p class="form-notice">데모 페이지입니다. 실제 예약이나 결제는 진행되지 않습니다.</p>
+          </div>
+        </form>
+      </div>
+      <div class="success" id="successView">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <span class="demo-pill">데모 화면</span>
+        <h3>진료 예약이 접수된 것처럼 보입니다</h3>
+        <p>실제 예약은 진행되지 않았습니다. 아래는 입력하신 내용 요약입니다.</p>
+        <div class="summary-box">
+          <dl>
+            <div><dt>진료 항목</dt><dd id="sumItem">—</dd></div>
+            <div><dt>방문 유형</dt><dd id="sumType">—</dd></div>
+            <div><dt>희망 날짜</dt><dd id="sumDate">—</dd></div>
+            <div><dt>희망 시간</dt><dd id="sumTime">—</dd></div>
+            <div><dt>성함</dt><dd id="sumName">—</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="successClose">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Mobile menu */
+      var toggle = document.getElementById("menuToggle");
+      var mobileNav = document.getElementById("mobileNav");
+      function closeMenu() {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "메뉴 열기");
+        mobileNav.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function openMenu() {
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-label", "메뉴 닫기");
+        mobileNav.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      toggle.addEventListener("click", function () {
+        if (mobileNav.classList.contains("open")) closeMenu(); else openMenu();
+      });
+      mobileNav.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", closeMenu);
+      });
+
+      /* FAQ accordion */
+      var faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach(function (item) {
+        var btn = item.querySelector(".faq-q");
+        btn.addEventListener("click", function () {
+          var isOpen = item.classList.contains("open");
+          faqItems.forEach(function (other) {
+            other.classList.remove("open");
+            other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      /* Reservation modal */
+      var modal = document.getElementById("reserveModal");
+      var modalClose = document.getElementById("modalClose");
+      var successClose = document.getElementById("successClose");
+      var formView = document.getElementById("formView");
+      var successView = document.getElementById("successView");
+      var form = document.getElementById("reserveForm");
+      var itemSelect = document.getElementById("itemSelect");
+      var dateInput = document.getElementById("dateInput");
+      var lastFocused = null;
+
+      function pad(n) { return n < 10 ? "0" + n : "" + n; }
+      var now = new Date();
+      dateInput.min = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+      function openModal() {
+        lastFocused = document.activeElement;
+        formView.style.display = "";
+        successView.classList.remove("show");
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        setTimeout(function () { itemSelect.focus(); }, 40);
+      }
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      }
+
+      document.querySelectorAll(".js-open-modal").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          closeMenu();
+          openModal();
+        });
+      });
+      modalClose.addEventListener("click", closeModal);
+      successClose.addEventListener("click", function () {
+        closeModal();
+        form.reset();
+      });
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (modal.classList.contains("open")) closeModal();
+          else if (mobileNav.classList.contains("open")) closeMenu();
+        }
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        document.getElementById("sumItem").textContent = itemSelect.value;
+        document.getElementById("sumType").textContent = document.getElementById("visitType").value;
+        var d = dateInput.value;
+        document.getElementById("sumDate").textContent = d ? d.replace(/-/g, ". ") + "." : "—";
+        document.getElementById("sumTime").textContent = document.getElementById("timeSelect").value || "—";
+        document.getElementById("sumName").textContent = document.getElementById("nameInput").value.trim() || "—";
+        formView.style.display = "none";
+        successView.classList.add("show");
+        modal.querySelector(".modal").scrollTop = 0;
+      });
+    })();
+  </script>
+</body>
+</html>

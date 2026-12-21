@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>루아 네일 | 성수동 네일 스튜디오 · 1:1 맞춤 아트</title>
+  <meta name="description" content="손끝에 남는, 가장 나다운 무드. 1:1 맞춤 쉐입 케어와 매달 새로워지는 감성 아트를 투명한 가격으로 만나보세요. 서울 성수동 루아 네일." />
+  <meta property="og:title" content="루아 네일 | 성수동 네일 스튜디오" />
+  <meta property="og:description" content="1:1 맞춤 쉐입 케어와 매달 새로워지는 감성 아트. 서울 성수동 루아 네일." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FBF6F3" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236E2B36'/%3E%3Crect x='27' y='12' width='10' height='40' rx='5' fill='%23FBF6F3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/korean-400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/korean-600.css" />
+  <style>
+    :root {
+      --pearl: #FBF6F3;
+      --pearl-deep: #F3E9E4;
+      --white: #FFFDFB;
+      --wine: #6E2B36;
+      --wine-dark: #521E28;
+      --blush: #D9C2C0;
+      --blush-soft: #EBDCD9;
+      --ink: #231A1B;
+      --muted: #76686A;
+      --line: rgba(35, 26, 27, 0.12);
+      --line-strong: rgba(35, 26, 27, 0.26);
+      --serif: "Noto Serif KR", Georgia, "Nanum Myeongjo", serif;
+      --sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --pill: 999px;
+      --shadow: 0 24px 60px -32px rgba(110, 43, 54, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body { margin: 0; font-family: var(--sans); background: var(--pearl); color: var(--ink); line-height: 1.68; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; font-size: 100%; }
+    img { max-width: 100%; display: block; }
+    :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; border-radius: 4px; }
+
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 26px; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 90; background: rgba(251, 246, 243, 0.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
+    .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+    .brand-name { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; letter-spacing: 0.08em; color: var(--wine); }
+    .brand-sub { font-size: 0.68rem; letter-spacing: 0.2em; color: var(--muted); }
+    .nav-desktop { display: flex; align-items: center; gap: 28px; }
+    .nav-desktop a { font-size: 0.93rem; color: var(--ink); opacity: 0.8; transition: opacity 0.2s, color 0.2s; letter-spacing: 0.01em; }
+    .nav-desktop a:hover { opacity: 1; color: var(--wine); }
+    .nav-desktop .nav-cta { background: var(--wine); color: var(--pearl); padding: 11px 22px; border-radius: var(--pill); font-weight: 600; opacity: 1; border: 0; cursor: pointer; transition: background 0.2s; }
+    .nav-desktop .nav-cta:hover { background: var(--wine-dark); }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line-strong); background: transparent; border-radius: 50%; cursor: pointer; align-items: center; justify-content: center; flex-direction: column; gap: 5px; padding: 0; }
+    .menu-toggle span { display: block; width: 18px; height: 1.5px; background: var(--ink); transition: transform 0.25s, opacity 0.2s; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-nav { display: none; position: fixed; left: 0; right: 0; top: 76px; bottom: 0; z-index: 85; background: var(--pearl); padding: 24px 26px 40px; flex-direction: column; border-top: 1px solid var(--line); overflow-y: auto; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-family: var(--serif); font-size: 1.32rem; padding: 17px 2px; border-bottom: 1px solid var(--line); }
+    .mobile-nav .mobile-cta { margin-top: 22px; background: var(--wine); color: var(--pearl); text-align: center; border-radius: var(--pill); font-family: var(--sans); font-size: 1rem; font-weight: 600; border: 0; padding: 15px; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 28px; border-radius: var(--pill); font-weight: 600; font-size: 0.98rem; border: 1px solid transparent; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; text-align: center; }
+    .btn-primary { background: var(--wine); color: var(--pearl); }
+    .btn-primary:hover { background: var(--wine-dark); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--wine); color: var(--wine); }
+    .btn-block { width: 100%; }
+
+    /* Shared */
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; letter-spacing: 0.18em; color: var(--wine); font-weight: 600; margin: 0 0 16px; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--wine); display: inline-block; }
+    .section-pad { padding: 104px 0; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 46px; }
+    .section-head.center { flex-direction: column; align-items: center; text-align: center; }
+    .section-head.center .eyebrow { justify-content: center; }
+    .section-title { font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1.32; margin: 0; letter-spacing: -0.01em; }
+    .section-lead { color: var(--muted); font-size: 0.98rem; margin: 14px 0 0; max-width: 34em; }
+
+    /* Hero */
+    .hero { padding: 64px 0 90px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 64px; align-items: center; }
+    .hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.15rem); line-height: 1.26; margin: 0 0 26px; letter-spacing: -0.01em; }
+    .hero h1 em { font-style: normal; color: var(--wine); }
+    .hero-sub { font-size: 1.06rem; color: var(--muted); max-width: 29em; margin: 0 0 34px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 38px; }
+    .hero-info { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--muted); }
+    .hero-info span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-info span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--wine); flex: none; }
+    .hero-visual { position: relative; }
+    .hero-figure { margin: 0; position: relative; border-radius: 28px 120px 28px 28px; overflow: hidden; box-shadow: var(--shadow); background: var(--blush-soft); }
+    .hero-figure img { width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; }
+    .hero-frame { position: absolute; right: -18px; top: -18px; width: 58%; height: 52%; border: 1px solid rgba(110, 43, 54, 0.45); border-radius: 20px 90px 20px 20px; pointer-events: none; }
+    .hero-tag { position: absolute; left: -18px; bottom: 28px; background: var(--wine); color: var(--pearl); border-radius: 14px; padding: 14px 20px; box-shadow: var(--shadow); max-width: 230px; }
+    .hero-tag strong { display: block; font-family: var(--serif); font-size: 0.98rem; font-weight: 600; line-height: 1.4; margin-bottom: 2px; }
+    .hero-tag span { font-size: 0.76rem; color: rgba(251, 246, 243, 0.78); }
+
+    /* Lookbook */
+    .lookbook { background: var(--pearl-deep); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .filter-btn { border: 1px solid var(--line-strong); background: transparent; padding: 9px 18px; border-radius: var(--pill); font-size: 0.86rem; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; color: var(--ink); }
+    .filter-btn:hover { border-color: var(--wine); color: var(--wine); }
+    .filter-btn.active { background: var(--wine); border-color: var(--wine); color: var(--pearl); font-weight: 600; }
+    .look-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .look-card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s, opacity 0.2s; text-align: left; padding: 0; font: inherit; color: inherit; }
+    .look-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .look-card.hidden { display: none; }
+    .look-art { aspect-ratio: 4 / 3.05; overflow: hidden; background: var(--blush-soft); position: relative; }
+    .look-art svg { width: 100%; height: 100%; display: block; }
+    .look-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+    .look-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.76rem; letter-spacing: 0.1em; color: var(--wine); font-weight: 600; }
+    .look-meta .cat { color: var(--muted); letter-spacing: 0.04em; font-weight: 500; background: var(--blush-soft); padding: 4px 10px; border-radius: var(--pill); font-size: 0.72rem; }
+    .look-card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.28rem; margin: 0 0 8px; }
+    .look-card p { font-size: 0.88rem; color: var(--muted); margin: 0 0 18px; flex: 1; }
+    .look-price { font-size: 0.84rem; color: var(--wine); font-weight: 600; display: flex; align-items: center; justify-content: space-between; border-top: 1px dashed var(--line-strong); padding-top: 14px; }
+    .look-price span.arrow { font-weight: 500; color: var(--muted); }
+
+    /* Pricing */
+    .price-board { background: var(--white); border: 1px solid var(--line); border-radius: 26px; padding: 14px 34px; }
+    .price-item { display: grid; grid-template-columns: 1.15fr 1fr auto; align-items: center; gap: 12px 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .price-item:last-child { border-bottom: 0; }
+    .price-item h3 { font-family: var(--serif); font-weight: 600; font-size: 1.14rem; margin: 0; }
+    .price-item .pd { font-size: 0.88rem; color: var(--muted); }
+    .price-item .amount { font-family: var(--serif); font-weight: 600; font-size: 1.22rem; color: var(--wine); text-align: right; white-space: nowrap; }
+    .price-item .amount small { display: block; font-family: var(--sans); font-weight: 500; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .art-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; grid-column: 1 / -1; margin-top: 4px; }
+    .art-tier { background: var(--pearl); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .art-tier span.tier { font-size: 0.72rem; font-weight: 700; color: var(--wine); letter-spacing: 0.08em; display: block; margin-bottom: 4px; }
+    .art-tier strong { font-family: var(--serif); font-size: 1.06rem; display: block; }
+    .art-tier small { font-size: 0.76rem; color: var(--muted); display: block; margin-top: 2px; line-height: 1.5; }
+    .price-foot { display: flex; justify-content: space-between; gap: 10px 28px; flex-wrap: wrap; font-size: 0.83rem; color: var(--muted); margin-top: 18px; }
+
+    /* Guide */
+    .guide { background: var(--wine); color: var(--pearl); }
+    .guide .eyebrow { color: var(--blush); }
+    .guide .eyebrow::before { background: var(--blush); }
+    .guide .section-lead { color: rgba(251, 246, 243, 0.7); }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .guide-card { background: rgba(251, 246, 243, 0.07); border: 1px solid rgba(251, 246, 243, 0.16); border-radius: 22px; padding: 30px 28px; }
+    .guide-num { font-family: var(--serif); font-size: 0.84rem; letter-spacing: 0.12em; color: var(--blush); display: block; margin-bottom: 18px; }
+    .guide-card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.32rem; margin: 0 0 12px; }
+    .guide-card p { font-size: 0.9rem; color: rgba(251, 246, 243, 0.78); margin: 0 0 14px; }
+    .guide-card ul { list-style: none; padding: 0; margin: 0; font-size: 0.86rem; }
+    .guide-card li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-top: 1px solid rgba(251, 246, 243, 0.14); }
+    .guide-card li span:last-child { font-weight: 600; color: var(--pearl); white-space: nowrap; }
+
+    /* FAQ */
+    .faq-wrap { max-width: 820px; margin: 0 auto; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--white); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: border-color 0.2s; }
+    .faq-item.open { border-color: var(--wine); }
+    .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 24px; background: transparent; border: 0; cursor: pointer; text-align: left; font-weight: 600; font-size: 0.99rem; line-height: 1.5; }
+    .faq-q .q-mark { font-family: var(--serif); color: var(--wine); font-weight: 600; margin-right: 10px; }
+    .faq-icon { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; flex: none; position: relative; transition: background 0.2s, border-color 0.2s; }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; background: var(--wine); transition: transform 0.3s; }
+    .faq-icon::before { width: 11px; height: 1.5px; }
+    .faq-icon::after { width: 1.5px; height: 11px; }
+    .faq-item.open .faq-icon { background: var(--wine); border-color: var(--wine); }
+    .faq-item.open .faq-icon::before, .faq-item.open .faq-icon::after { background: var(--pearl); }
+    .faq-item.open .faq-icon::after { transform: rotate(90deg); }
+    .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+    .faq-a > div { overflow: hidden; }
+    .faq-a p { margin: 0; padding: 0 24px 24px 24px; color: var(--muted); font-size: 0.92rem; line-height: 1.78; }
+
+    /* Visit */
+    .visit { background: var(--pearl-deep); }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .visit-card { background: var(--white); border: 1px solid var(--line); border-radius: 26px; padding: 40px 36px; display: flex; flex-direction: column; }
+    .visit-card h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0 0 28px; }
+    .info-rows { list-style: none; margin: 0 0 30px; padding: 0; }
+    .info-rows li { display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 0.94rem; }
+    .info-rows li:last-child { border-bottom: 1px solid var(--line); }
+    .info-rows .k { width: 84px; flex: none; color: var(--muted); font-size: 0.85rem; }
+    .info-rows .v { font-weight: 500; }
+    .visit-card .btn { margin-top: auto; align-self: flex-start; }
+    .visit-note-card { background: var(--ink); color: var(--pearl); border-radius: 26px; padding: 40px 36px; display: flex; flex-direction: column; }
+    .visit-note-card .eyebrow { color: var(--blush); }
+    .visit-note-card .eyebrow::before { background: var(--blush); }
+    .visit-note-card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; margin: 0 0 20px; line-height: 1.45; }
+    .visit-note-card ul { list-style: none; padding: 0; margin: 0 0 26px; }
+    .visit-note-card li { display: flex; gap: 12px; font-size: 0.9rem; color: rgba(251, 246, 243, 0.82); padding: 10px 0; border-top: 1px solid rgba(251, 246, 243, 0.13); }
+    .visit-note-card li::before { content: "—"; color: var(--blush); flex: none; }
+    .visit-note-sign { margin-top: auto; font-family: var(--serif); font-size: 1.05rem; color: var(--blush); }
+
+    /* Footer */
+    .site-footer { background: var(--ink); color: rgba(251, 246, 243, 0.66); padding: 52px 0 96px; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid rgba(251, 246, 243, 0.13); }
+    .footer-brand-name { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; color: var(--pearl); margin: 0 0 6px; letter-spacing: 0.08em; }
+    .footer-tagline { font-size: 0.86rem; margin: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.87rem; }
+    .footer-links a:hover { color: var(--pearl); }
+    .footer-note { padding-top: 24px; font-size: 0.79rem; display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; line-height: 1.7; }
+    .footer-demo { color: rgba(251, 246, 243, 0.82); font-weight: 500; }
+
+    /* Floating pill */
+    .back-pill { position: fixed; left: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 80; display: inline-flex; align-items: center; gap: 8px; padding: 12px 19px; border-radius: var(--pill); background: var(--wine); color: var(--pearl); font-size: 0.86rem; font-weight: 600; box-shadow: 0 12px 30px -10px rgba(110, 43, 54, 0.6); border: 1px solid rgba(251, 246, 243, 0.16); transition: transform 0.2s, background 0.2s; }
+    .back-pill:hover { transform: translateY(-2px); background: var(--wine-dark); }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(35, 26, 27, 0.55); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--white); border-radius: 26px; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; padding: 36px 34px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.4); position: relative; animation: modal-in 0.25s ease; }
+    .modal.wide { max-width: 620px; }
+    @keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 253, 251, 0.85); cursor: pointer; font-size: 1.1rem; line-height: 1; display: grid; place-items: center; color: var(--muted); z-index: 2; }
+    .modal-close:hover { border-color: var(--wine); color: var(--wine); }
+    .modal .eyebrow { margin-bottom: 8px; }
+    .modal h2 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0 0 8px; }
+    .modal-desc { font-size: 0.9rem; color: var(--muted); margin: 0 0 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 600; }
+    .field label .req { color: var(--wine); margin-left: 3px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; font-size: 0.94rem; transition: border-color 0.2s, box-shadow 0.2s; appearance: none; }
+    .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%2376686A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 0 3px rgba(110, 43, 54, 0.13); }
+    .form-foot { margin-top: 22px; }
+    .form-notice { font-size: 0.78rem; color: var(--muted); text-align: center; margin: 14px 0 0; line-height: 1.55; }
+    .success { display: none; text-align: center; padding: 8px 0 4px; }
+    .success.show { display: block; }
+    .success-icon { width: 62px; height: 62px; border-radius: 50%; background: var(--blush-soft); color: var(--wine); display: grid; place-items: center; margin: 0 auto 20px; font-size: 1.6rem; }
+    .success h3 { font-family: var(--serif); font-weight: 600; font-size: 1.36rem; margin: 0 0 10px; }
+    .success p { font-size: 0.92rem; color: var(--muted); margin: 0 0 20px; }
+    .summary-box { background: var(--pearl); border-radius: 14px; padding: 16px 20px; text-align: left; margin: 0 0 20px; }
+    .summary-box dl { margin: 0; }
+    .summary-box dl div { display: flex; justify-content: space-between; gap: 14px; font-size: 0.88rem; padding: 6px 0; }
+    .summary-box dt { color: var(--muted); }
+    .summary-box dd { margin: 0; font-weight: 600; text-align: right; }
+    .demo-pill { display: inline-block; font-size: 0.76rem; background: var(--blush-soft); color: var(--wine); padding: 6px 12px; border-radius: var(--pill); margin-bottom: 14px; font-weight: 600; }
+    .preview-art { border-radius: 18px; overflow: hidden; margin-bottom: 22px; border: 1px solid var(--line); background: var(--blush-soft); }
+    .preview-art svg { width: 100%; height: auto; display: block; }
+    .preview-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .preview-tags span { font-size: 0.74rem; background: var(--pearl); border: 1px solid var(--line); padding: 5px 10px; border-radius: var(--pill); color: var(--muted); }
+    .preview-desc { font-size: 0.92rem; color: var(--muted); margin: 0 0 18px; }
+    .preview-price { font-family: var(--serif); color: var(--wine); font-weight: 600; font-size: 1.08rem; margin: 0 0 22px; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid { gap: 40px; }
+      .look-grid { gap: 16px; }
+    }
+    @media (max-width: 860px) {
+      .nav-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero { padding: 44px 0 64px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero-visual { max-width: 540px; width: 100%; margin: 0 auto; }
+      .hero-tag { left: 10px; bottom: 16px; }
+      .hero-frame { right: -8px; top: -10px; }
+      .section-pad { padding: 74px 0; }
+      .section-head { margin-bottom: 34px; }
+      .look-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .price-board { padding: 8px 24px; }
+      .price-item { grid-template-columns: 1fr auto; }
+      .price-item .pd { grid-column: 1 / -1; order: 3; }
+      .art-tiers { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .visit-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 18px; }
+      .hero h1 { font-size: 2.35rem; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .hero-tag { left: 8px; right: 8px; max-width: none; bottom: 10px; }
+      .price-board { padding: 4px 18px; }
+      .visit-card, .visit-note-card { padding: 30px 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .modal { padding: 28px 20px 24px; border-radius: 20px; }
+      .faq-q { padding: 18px 16px; font-size: 0.95rem; }
+      .faq-a p { padding: 0 16px 20px 16px; }
+      .site-footer { padding-bottom: 84px; }
+      .back-pill { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 11px 16px; font-size: 0.82rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="루아 네일 처음으로">
+        <span class="brand-name">루아 네일</span>
+        <span class="brand-sub">서울 성수</span>
+      </a>
+      <nav class="nav-desktop" aria-label="주요 메뉴">
+        <a href="#lookbook">룩북</a>
+        <a href="#pricing">가격표</a>
+        <a href="#guide">예약 안내</a>
+        <a href="#faq">FAQ</a>
+        <button type="button" class="nav-cta js-open-modal">예약하기</button>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+    <a href="#lookbook">룩북</a>
+    <a href="#pricing">가격표</a>
+    <a href="#guide">예약 안내</a>
+    <a href="#faq">FAQ</a>
+    <a href="#visit">오시는 길</a>
+    <button type="button" class="mobile-cta js-open-modal">시술 예약 문의</button>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">성수동 네일 스튜디오 · 1:1 예약제</p>
+          <h1>손끝에 남는,<br />가장 <em>나다운</em> 무드</h1>
+          <p class="hero-sub">1:1 맞춤 쉐입 케어와 매달 새로워지는 감성 아트를 투명한 가격으로 만나보세요.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary js-open-modal">시술 예약 문의</button>
+            <a href="#pricing" class="btn btn-ghost">가격표 보기</a>
+          </div>
+          <div class="hero-info">
+            <span>서울 성수동</span>
+            <span>화–일 11:00–21:00</span>
+            <span>월요일 휴무</span>
+            <span>예약금 20,000원</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <figure class="hero-figure">
+            <img src="../assets/nail-hero.webp" width="960" height="960" alt="진주빛 실크 위에 놓인 딥 와인과 밀크 누드 네일이 돋보이는 손" fetchpriority="high" />
+          </figure>
+          <div class="hero-frame" aria-hidden="true"></div>
+          <div class="hero-tag">
+            <strong>매달 새로운 이달의 아트</strong>
+            <span>1:1 쉐입 케어 포함 · 케어 기준 가격</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lookbook -->
+    <section class="section-pad lookbook" id="lookbook">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">룩북</p>
+            <h2 class="section-title">이번 시즌, 손끝의 무드</h2>
+            <p class="section-lead">카드를 눌러 룩을 자세히 살펴보고, 마음에 드는 무드로 바로 예약 문의해 보세요.</p>
+          </div>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="룩북 카테고리">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">전체</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="nude">누드·페일</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="wine">와인·버건디</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="art">포인트 아트</button>
+        </div>
+        <div class="look-grid">
+          <button type="button" class="look-card" data-cat="nude" data-look-title="룩 01 · 밀크 누드 글로시" data-look-cat="누드·페일 · 데일리" data-look-desc="우유빛 누드 컬러에 투명한 글로시 마감을 더한 데일리 룩. 어떤 옷에도 자연스럽게 어울리고 어느 계절에나 편안합니다." data-look-price="손 젤 원컬러 45,000원" data-look-preset="손 젤 원컬러 · 45,000원">
+            <div class="look-art" aria-hidden="true">
+              <svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="bgN1" cx="50%" cy="28%" r="82%"><stop offset="0" stop-color="#FFF9F6"/><stop offset="1" stop-color="#EAD9D5"/></radialGradient>
+                  <linearGradient id="nA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EAE3"/><stop offset="1" stop-color="#D7BFBD"/></linearGradient>
+                  <linearGradient id="nB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE0DA"/><stop offset="1" stop-color="#CBB1AF"/></linearGradient>
+                </defs>
+                <rect width="420" height="320" fill="url(#bgN1)"/>
+                <ellipse cx="210" cy="270" rx="158" ry="22" fill="#6E2B36" opacity=".10"/>
+                <g stroke="#C7A9A7" stroke-width="1">
+                  <rect x="64" y="98" width="52" height="154" rx="26" fill="url(#nA)"/>
+                  <rect x="132" y="76" width="52" height="176" rx="26" fill="url(#nB)"/>
+                  <rect x="200" y="64" width="52" height="188" rx="26" fill="url(#nA)"/>
+                  <rect x="268" y="76" width="52" height="176" rx="26" fill="url(#nB)"/>
+                  <rect x="336" y="98" width="52" height="154" rx="26" fill="url(#nA)"/>
+                </g>
+                <g stroke="#FFFFFF" stroke-linecap="round" fill="none" opacity=".72" stroke-width="6">
+                  <path d="M76 124 q 14 -10 28 0"/>
+                  <path d="M144 102 q 14 -10 28 0"/>
+                  <path d="M212 90 q 14 -10 28 0"/>
+                  <path d="M280 102 q 14 -10 28 0"/>
+                  <path d="M348 124 q 14 -10 28 0"/>
+                </g>
+                <g fill="#FFFDFB" opacity=".5">
+                  <circle cx="96" cy="204" r="3"/><circle cx="164" cy="196" r="2.4"/><circle cx="232" cy="186" r="3"/><circle cx="300" cy="196" r="2.4"/><circle cx="368" cy="204" r="3"/>
+                </g>
+              </svg>
+            </div>
+            <div class="look-body">
+              <div class="look-meta"><span>룩 01 · 데일리</span><span class="cat">누드·페일</span></div>
+              <h3>밀크 누드 글로시</h3>
+              <p>우유빛 누드 컬러에 투명한 글로시 마감을 더한 데일리 룩.</p>
+              <div class="look-price"><span>45,000원</span><span class="arrow">자세히 보기 →</span></div>
+            </div>
+          </button>
+
+          <button type="button" class="look-card" data-cat="wine" data-look-title="룩 02 · 딥 와인 벨벳" data-look-cat="와인·버건디 · 시그니처" data-look-desc="깊은 와인 버건디 컬러로 손끝을 또렷하게 잡아주는 시그니처 룩. 피부 톤을 화사하게 살려 주어 특별한 날에 특히 잘 어울립니다." data-look-price="손 젤 원컬러 45,000원" data-look-preset="손 젤 원컬러 · 45,000원">
+            <div class="look-art" aria-hidden="true">
+              <svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="bgN2" cx="50%" cy="28%" r="82%"><stop offset="0" stop-color="#FBEFEF"/><stop offset="1" stop-color="#E4CFCF"/></radialGradient>
+                  <linearGradient id="wA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E3947"/><stop offset="1" stop-color="#4E1723"/></linearGradient>
+                  <linearGradient id="wB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A2C3A"/><stop offset="1" stop-color="#43121D"/></linearGradient>
+                </defs>
+                <rect width="420" height="320" fill="url(#bgN2)"/>
+                <ellipse cx="210" cy="270" rx="158" ry="22" fill="#521E28" opacity=".16"/>
+                <g stroke="#3F111A" stroke-width="1">
+                  <rect x="64" y="98" width="52" height="154" rx="26" fill="url(#wA)"/>
+                  <rect x="132" y="76" width="52" height="176" rx="26" fill="url(#wB)"/>
+                  <rect x="200" y="64" width="52" height="188" rx="26" fill="url(#wA)"/>
+                  <rect x="268" y="76" width="52" height="176" rx="26" fill="url(#wB)"/>
+                  <rect x="336" y="98" width="52" height="154" rx="26" fill="url(#wA)"/>
+                </g>
+                <g stroke="#E7BFC6" stroke-linecap="round" fill="none" opacity=".55" stroke-width="5">
+                  <path d="M76 124 q 14 -10 28 0"/>
+                  <path d="M144 102 q 14 -10 28 0"/>
+                  <path d="M212 90 q 14 -10 28 0"/>
+                  <path d="M280 102 q 14 -10 28 0"/>
+                  <path d="M348 124 q 14 -10 28 0"/>
+                </g>
+                <path d="M226 206 v42" stroke="#E2B08F" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="226" cy="188" r="3.4" fill="#E2B08F"/>
+              </svg>
+            </div>
+            <div class="look-body">
+              <div class="look-meta"><span>룩 02 · 시그니처</span><span class="cat">와인·버건디</span></div>
+              <h3>딥 와인 벨벳</h3>
+              <p>깊은 와인 버건디 컬러로 손끝을 또렷하게 잡아주는 시그니처 룩.</p>
+              <div class="look-price"><span>45,000원</span><span class="arrow">자세히 보기 →</span></div>
+            </div>
+          </button>
+
+          <button type="button" class="look-card" data-cat="art" data-look-title="룩 03 · 글리터 프렌치" data-look-cat="포인트 아트 · 이달의 아트 1단계" data-look-desc="누드 베이스 위에 반짝이는 글리터 프렌치를 올린 포인트 아트. 손끝을 움직일 때마다 은은하게 빛이 흩어집니다." data-look-price="이달의 아트 1단계 65,000원" data-look-preset="이달의 아트 1단계 · 65,000원">
+            <div class="look-art" aria-hidden="true">
+              <svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="bgN3" cx="50%" cy="28%" r="82%"><stop offset="0" stop-color="#FFF7F1"/><stop offset="1" stop-color="#EBD9D0"/></radialGradient>
+                  <linearGradient id="aA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E4DC"/><stop offset="1" stop-color="#DCC4BF"/></linearGradient>
+                  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D6A8"/><stop offset="1" stop-color="#C79A5B"/></linearGradient>
+                </defs>
+                <rect width="420" height="320" fill="url(#bgN3)"/>
+                <ellipse cx="210" cy="270" rx="158" ry="22" fill="#6E2B36" opacity=".10"/>
+                <g stroke="#C7A9A7" stroke-width="1">
+                  <rect x="64" y="98" width="52" height="154" rx="26" fill="url(#aA)"/>
+                  <rect x="132" y="76" width="52" height="176" rx="26" fill="url(#aA)"/>
+                  <rect x="200" y="64" width="52" height="188" rx="26" fill="url(#aA)"/>
+                  <rect x="268" y="76" width="52" height="176" rx="26" fill="url(#aA)"/>
+                  <rect x="336" y="98" width="52" height="154" rx="26" fill="url(#aA)"/>
+                </g>
+                <g fill="url(#gold)">
+                  <path d="M64 218 q0 -24 26 -26 q26 2 26 26 v8 q0 26 -26 26 q-26 0 -26 -26z"/>
+                  <path d="M132 200 q0 -24 26 -26 q26 2 26 26 v26 q0 26 -26 26 q-26 0 -26 -26z"/>
+                  <path d="M200 190 q0 -24 26 -26 q26 2 26 26 v36 q0 26 -26 26 q-26 0 -26 -26z"/>
+                  <path d="M268 200 q0 -24 26 -26 q26 2 26 26 v26 q0 26 -26 26 q-26 0 -26 -26z"/>
+                  <path d="M336 218 q0 -24 26 -26 q26 2 26 26 v8 q0 26 -26 26 q-26 0 -26 -26z"/>
+                </g>
+                <g stroke="#FFFFFF" stroke-linecap="round" fill="none" opacity=".7" stroke-width="5">
+                  <path d="M76 122 q 14 -9 28 0"/>
+                  <path d="M144 100 q 14 -9 28 0"/>
+                  <path d="M212 88 q 14 -9 28 0"/>
+                  <path d="M280 100 q 14 -9 28 0"/>
+                  <path d="M348 122 q 14 -9 28 0"/>
+                </g>
+                <g fill="#FFFFFF" opacity=".85">
+                  <circle cx="88" cy="236" r="2.6"/><circle cx="152" cy="242" r="2"/><circle cx="226" cy="250" r="2.8"/><circle cx="294" cy="242" r="2"/><circle cx="360" cy="236" r="2.6"/>
+                </g>
+              </svg>
+            </div>
+            <div class="look-body">
+              <div class="look-meta"><span>룩 03 · 이달의 아트</span><span class="cat">포인트 아트</span></div>
+              <h3>글리터 프렌치</h3>
+              <p>누드 베이스 위에 반짝이는 글리터 프렌치를 올린 포인트 아트.</p>
+              <div class="look-price"><span>65,000원~</span><span class="arrow">자세히 보기 →</span></div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section-pad" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">가격표</p>
+            <h2 class="section-title">숨겨진 비용 없는 가격표</h2>
+            <p class="section-lead">케어 포함 기준의 가격입니다. 쉐입과 큐티클 케어, 젤 제거가 모두 포함되어 있습니다.</p>
+          </div>
+        </div>
+        <div class="price-board">
+          <div class="price-item">
+            <h3>손 젤 원컬러</h3>
+            <span class="pd">쉐입·큐티클 케어 + 젤 원컬러, 투명 사진 확인</span>
+            <span class="amount">45,000원</span>
+          </div>
+          <div class="price-item">
+            <h3>그라데이션 / 프렌치</h3>
+            <span class="pd">원하는 그라데이션 톤 또는 프렌치 팁 디자인</span>
+            <span class="amount">55,000원</span>
+          </div>
+          <div class="price-item">
+            <h3>이달의 아트</h3>
+            <span class="pd">매달 새로워지는 시즌 아트 · 3단계 중 선택</span>
+            <span class="amount">65,000원~</span>
+            <div class="art-tiers">
+              <div class="art-tier">
+                <span class="tier">1단계</span>
+                <strong>65,000원</strong>
+                <small>포인트 2~3손가락 아트</small>
+              </div>
+              <div class="art-tier">
+                <span class="tier">2단계</span>
+                <strong>75,000원</strong>
+                <small>응용 아트 5~6손가락</small>
+              </div>
+              <div class="art-tier">
+                <span class="tier">3단계</span>
+                <strong>85,000원</strong>
+                <small>풀아트 · 파츠 포함</small>
+              </div>
+            </div>
+          </div>
+          <div class="price-item">
+            <h3>발 젤 원컬러 <small style="color: var(--muted); font-size: 0.8rem; font-family: var(--sans); font-weight: 500; margin-left: 6px;">패디</small></h3>
+            <span class="pd">발톱 정리와 각질 케어 + 젤 원컬러</span>
+            <span class="amount">55,000원</span>
+          </div>
+          <div class="price-item">
+            <h3>젤 제거</h3>
+            <span class="pd">자샵에서 오신 경우 / 타샵에서 오신 경우</span>
+            <span class="amount">5,000원 <small>자샵 · 타샵 15,000원</small></span>
+          </div>
+        </div>
+        <div class="price-foot">
+          <span>※ 케어 포함 기준 예시 가격입니다. 연장·파츠·특수 아트는 현장에서 추가 비용을 먼저 안내드립니다.</span>
+          <span>※ 모든 시술은 1:1 예약제로 운영합니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide -->
+    <section class="section-pad guide" id="guide">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">예약 안내</p>
+            <h2 class="section-title">예약 전에 알아두세요</h2>
+            <p class="section-lead">편안한 1:1 시술을 위해 예약금과 변경 규정을 투명하게 안내드립니다.</p>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <span class="guide-num">01</span>
+            <h3>예약금 안내</h3>
+            <p>예약 확정을 위해 예약금 20,000원을 안내드립니다. 예약금은 시술 당일 결제 금액에서 그대로 차감됩니다.</p>
+            <ul>
+              <li><span>예약금</span><span>20,000원</span></li>
+              <li><span>차감 방식</span><span>시술비에서 전액 차감</span></li>
+            </ul>
+          </article>
+          <article class="guide-card">
+            <span class="guide-num">02</span>
+            <h3>변경 · 취소</h3>
+            <p>일정이 달라지실 때는 최대한 미리 알려주세요. 다른 분의 시간을 위해 아래 기준으로 운영합니다.</p>
+            <ul>
+              <li><span>시술 1일 전까지</span><span>무료 변경 · 취소</span></li>
+              <li><span>당일 취소 · 노쇼</span><span>예약금 미환불</span></li>
+            </ul>
+          </article>
+          <article class="guide-card">
+            <span class="guide-num">03</span>
+            <h3>젤 제거 안내</h3>
+            <p>새 시술 전 기존 젤 제거가 꼭 필요합니다. 타샵 젤은 손상 없이 제거하기 위해 시간이 조금 더 걸립니다.</p>
+            <ul>
+              <li><span>자샵 젤 제거</span><span>5,000원</span></li>
+              <li><span>타샵 젤 제거</span><span>15,000원 · 20분 추가</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-pad" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head center">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>처음인데 어떤 시술을 받아야 할지 모르겠어요.</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>예약 문의에 원하는 분위기나 사진을 함께 남겨주시면 가장 잘 어울리는 쉐입과 컬러를 추천해 드립니다. 처음이시라면 손상이 적은 손 젤 원컬러부터 시작하시는 것도 좋아요.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>예약금은 어떻게 안내되나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>예약금은 20,000원이며, 시술 당일 결제 금액에서 전액 차감됩니다. 시술 1일 전까지는 무료로 변경·취소가 가능하고, 당일 취소나 노쇼의 경우 예약금은 환불되지 않습니다.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>다른 샵에서 한 젤도 제거할 수 있나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>네. 타샵 젤 제거는 15,000원이며, 손상 없이 제거하기 위해 시술 시간에 약 20분이 추가됩니다. 예약하실 때 타샵 젤 제거도 함께 선택해 주세요.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>시술 시간은 얼마나 걸리나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>손 젤 원컬러는 약 60~70분, 그라데이션·프렌치는 약 80분, 이달의 아트는 단계에 따라 90~120분 정도 걸립니다. 젤 제거가 있으면 15~20분이 추가됩니다.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>당일 예약이나 당일 변경도 가능한가요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>당일 예약은 빈 시간이 있을 때만 가능하며, 1:1 예약제로 운영되어 원하시는 시간을 확인해 드립니다. 이 페이지는 데모이므로 실제 예약은 진행되지 않습니다.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="section-pad visit" id="visit">
+      <div class="container">
+        <div class="visit-grid">
+          <div class="visit-card">
+            <p class="eyebrow">오시는 길</p>
+            <h2>루아 네일</h2>
+            <ul class="info-rows">
+              <li><span class="k">위치</span><span class="v">서울 성수동</span></li>
+              <li><span class="k">운영 시간</span><span class="v">화–일 11:00–21:00</span></li>
+              <li><span class="k">휴무</span><span class="v">월요일 휴무</span></li>
+              <li><span class="k">예약금</span><span class="v">20,000원 (시술비 차감)</span></li>
+              <li><span class="k">운영 방식</span><span class="v">1:1 예약제</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary js-open-modal">시술 예약 문의</button>
+          </div>
+          <div class="visit-note-card">
+            <p class="eyebrow">예약 전 체크</p>
+            <h3>조용하고 온전한<br />한 사람의 시간을 위해</h3>
+            <ul>
+              <li>시술 1일 전까지 무료로 날짜와 시간을 변경할 수 있어요.</li>
+              <li>타샵 젤 제거는 20분이 추가되니 예약 시 미리 알려주세요.</li>
+              <li>디자인 사진이나 원하는 무드를 함께 보내주시면 더 정확하게 안내드려요.</li>
+              <li>정확한 위치와 입금 안내는 예약 확정 시 알려드립니다.</li>
+            </ul>
+            <span class="visit-note-sign">손끝의 무드를, 차분하게.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand-name">루아 네일</p>
+          <p class="footer-tagline">손끝에 남는, 가장 나다운 무드 · 서울 성수동</p>
+        </div>
+        <nav class="footer-links" aria-label="하단 메뉴">
+          <a href="#lookbook">룩북</a>
+          <a href="#pricing">가격표</a>
+          <a href="#guide">예약 안내</a>
+          <a href="#faq">FAQ</a>
+          <a href="#visit">오시는 길</a>
+          <a href="../../">MONOWEB 홈페이지</a>
+        </nav>
+      </div>
+      <div class="footer-note">
+        <span class="footer-demo">MONOWEB 포트폴리오 예시 페이지 · 실제 예약/결제되지 않는 데모입니다</span>
+        <span>© 2026 루아 네일 (가상 브랜드) · 제작 MONOWEB</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="../../" class="back-pill" aria-label="MONOWEB 홈페이지로 돌아가기">← MONOWEB 돌아가기</a>
+
+  <!-- Reservation modal -->
+  <div class="modal-backdrop" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveTitle" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modalClose" aria-label="예약 문의 창 닫기">✕</button>
+      <div id="formView">
+        <p class="eyebrow">예약 문의</p>
+        <h2 id="reserveTitle">시술 예약 문의</h2>
+        <p class="modal-desc">원하시는 시술과 날짜를 남겨주시면 가능한 시간을 안내드립니다.</p>
+        <form id="reserveForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="serviceSelect">시술 선택<span class="req">*</span></label>
+              <select id="serviceSelect" name="service" required>
+                <option value="손 젤 원컬러 · 45,000원">손 젤 원컬러 · 45,000원</option>
+                <option value="그라데이션 / 프렌치 · 55,000원">그라데이션 / 프렌치 · 55,000원</option>
+                <option value="이달의 아트 1단계 · 65,000원">이달의 아트 1단계 · 65,000원</option>
+                <option value="이달의 아트 2단계 · 75,000원">이달의 아트 2단계 · 75,000원</option>
+                <option value="이달의 아트 3단계 · 85,000원">이달의 아트 3단계 · 85,000원</option>
+                <option value="발 젤 원컬러 (패디) · 55,000원">발 젤 원컬러 (패디) · 55,000원</option>
+                <option value="젤 제거 (자샵) · 5,000원">젤 제거 (자샵) · 5,000원</option>
+                <option value="젤 제거 (타샵) · 15,000원">젤 제거 (타샵) · 15,000원</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dateInput">희망 날짜<span class="req">*</span></label>
+              <input type="date" id="dateInput" name="date" required />
+            </div>
+            <div class="field">
+              <label for="timeSelect">희망 시간<span class="req">*</span></label>
+              <select id="timeSelect" name="time" required>
+                <option value="">시간을 선택해 주세요</option>
+                <option value="11:00">11:00</option>
+                <option value="12:30">12:30</option>
+                <option value="14:00">14:00</option>
+                <option value="15:30">15:30</option>
+                <option value="17:00">17:00</option>
+                <option value="18:30">18:30</option>
+                <option value="20:00">20:00</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="nameInput">이름<span class="req">*</span></label>
+              <input type="text" id="nameInput" name="name" placeholder="예: 이하은" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="phoneInput">연락처<span class="req">*</span></label>
+              <input type="tel" id="phoneInput" name="phone" placeholder="예: 010-0000-0000" inputmode="tel" autocomplete="tel" required />
+            </div>
+            <div class="field full">
+              <label for="messageInput">원하는 무드 · 요청 사항</label>
+              <textarea id="messageInput" name="message" placeholder="원하는 컬러나 아트, 타샵 젤 제거 여부 등을 편하게 적어주세요. (선택)"></textarea>
+            </div>
+          </div>
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary btn-block">예약 문의 남기기</button>
+            <p class="form-notice">데모 페이지입니다. 실제 예약이나 결제는 진행되지 않습니다.</p>
+          </div>
+        </form>
+      </div>
+      <div class="success" id="successView">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <span class="demo-pill">데모 화면</span>
+        <h3>예약 문의가 접수된 것처럼 보입니다</h3>
+        <p>실제 예약은 진행되지 않았습니다. 아래는 입력하신 내용 요약입니다.</p>
+        <div class="summary-box">
+          <dl>
+            <div><dt>시술</dt><dd id="sumService">—</dd></div>
+            <div><dt>희망 날짜</dt><dd id="sumDate">—</dd></div>
+            <div><dt>희망 시간</dt><dd id="sumTime">—</dd></div>
+            <div><dt>이름</dt><dd id="sumName">—</dd></div>
+            <div><dt>예약금</dt><dd>20,000원 (데모)</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="successClose">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Look preview modal -->
+  <div class="modal-backdrop" id="lookModal" role="dialog" aria-modal="true" aria-labelledby="lookTitle" aria-hidden="true">
+    <div class="modal wide">
+      <button type="button" class="modal-close" id="lookClose" aria-label="룩 미리보기 창 닫기">✕</button>
+      <div class="preview-art" id="previewArt"></div>
+      <div class="preview-tags">
+        <span id="previewCat">—</span>
+      </div>
+      <h2 id="lookTitle">—</h2>
+      <p class="preview-desc" id="previewDesc">—</p>
+      <p class="preview-price" id="previewPrice">—</p>
+      <button type="button" class="btn btn-primary btn-block" id="lookReserveBtn">이 룩으로 예약 문의하기</button>
+      <p class="form-notice">데모 페이지입니다. 실제 예약이나 결제는 진행되지 않습니다.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Mobile menu */
+      var toggle = document.getElementById("menuToggle");
+      var mobileNav = document.getElementById("mobileNav");
+      function closeMenu() {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "메뉴 열기");
+        mobileNav.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function openMenu() {
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-label", "메뉴 닫기");
+        mobileNav.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      toggle.addEventListener("click", function () {
+        if (mobileNav.classList.contains("open")) closeMenu(); else openMenu();
+      });
+      mobileNav.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", closeMenu);
+      });
+
+      /* FAQ accordion */
+      var faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach(function (item) {
+        var btn = item.querySelector(".faq-q");
+        btn.addEventListener("click", function () {
+          var isOpen = item.classList.contains("open");
+          faqItems.forEach(function (other) {
+            other.classList.remove("open");
+            other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      /* Lookbook filter */
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      var lookCards = document.querySelectorAll(".look-card");
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          var filter = btn.getAttribute("data-filter");
+          lookCards.forEach(function (card) {
+            var show = filter === "all" || card.getAttribute("data-cat") === filter;
+            card.classList.toggle("hidden", !show);
+          });
+        });
+      });
+
+      /* Look preview modal */
+      var lookModal = document.getElementById("lookModal");
+      var lookClose = document.getElementById("lookClose");
+      var previewArt = document.getElementById("previewArt");
+      var lookReserveBtn = document.getElementById("lookReserveBtn");
+      var pendingPreset = null;
+      var pendingLookTitle = null;
+
+      function openLook(card) {
+        var svg = card.querySelector(".look-art svg");
+        previewArt.innerHTML = "";
+        if (svg) previewArt.appendChild(svg.cloneNode(true));
+        document.getElementById("previewCat").textContent = card.getAttribute("data-look-cat") || "";
+        document.getElementById("lookTitle").textContent = card.getAttribute("data-look-title") || "";
+        document.getElementById("previewDesc").textContent = card.getAttribute("data-look-desc") || "";
+        document.getElementById("previewPrice").textContent = card.getAttribute("data-look-price") || "";
+        pendingPreset = card.getAttribute("data-look-preset");
+        pendingLookTitle = card.getAttribute("data-look-title");
+        lookModal.classList.add("open");
+        lookModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+      function closeLook() {
+        lookModal.classList.remove("open");
+        lookModal.setAttribute("aria-hidden", "true");
+        if (!modal.classList.contains("open")) document.body.style.overflow = "";
+      }
+      lookCards.forEach(function (card) {
+        card.addEventListener("click", function () { openLook(card); });
+      });
+      lookClose.addEventListener("click", closeLook);
+      lookModal.addEventListener("click", function (e) {
+        if (e.target === lookModal) closeLook();
+      });
+      lookReserveBtn.addEventListener("click", function () {
+        closeLook();
+        openModal(pendingPreset, pendingLookTitle);
+      });
+
+      /* Reservation modal */
+      var modal = document.getElementById("reserveModal");
+      var modalClose = document.getElementById("modalClose");
+      var successClose = document.getElementById("successClose");
+      var formView = document.getElementById("formView");
+      var successView = document.getElementById("successView");
+      var form = document.getElementById("reserveForm");
+      var serviceSelect = document.getElementById("serviceSelect");
+      var dateInput = document.getElementById("dateInput");
+      var messageInput = document.getElementById("messageInput");
+      var lastFocused = null;
+
+      function pad(n) { return n < 10 ? "0" + n : "" + n; }
+      var now = new Date();
+      dateInput.min = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+      function openModal(presetService, lookTitle) {
+        lastFocused = document.activeElement;
+        if (presetService) {
+          for (var i = 0; i < serviceSelect.options.length; i++) {
+            if (serviceSelect.options[i].value === presetService) {
+              serviceSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        if (lookTitle) {
+          messageInput.value = lookTitle + " 룩으로 예약 문의드립니다.";
+        }
+        formView.style.display = "";
+        successView.classList.remove("show");
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        setTimeout(function () { serviceSelect.focus(); }, 40);
+      }
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        if (!lookModal.classList.contains("open")) document.body.style.overflow = "";
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      }
+
+      document.querySelectorAll(".js-open-modal").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          closeMenu();
+          openModal(null, null);
+        });
+      });
+      modalClose.addEventListener("click", closeModal);
+      successClose.addEventListener("click", function () {
+        closeModal();
+        form.reset();
+      });
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (modal.classList.contains("open")) closeModal();
+          else if (lookModal.classList.contains("open")) closeLook();
+          else if (mobileNav.classList.contains("open")) closeMenu();
+        }
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        document.getElementById("sumService").textContent = serviceSelect.value;
+        var d = dateInput.value;
+        document.getElementById("sumDate").textContent = d ? d.replace(/-/g, ". ") + "." : "—";
+        document.getElementById("sumTime").textContent = document.getElementById("timeSelect").value || "—";
+        document.getElementById("sumName").textContent = document.getElementById("nameInput").value.trim() || "—";
+        formView.style.display = "none";
+        successView.classList.add("show");
+        modal.querySelector(".modal").scrollTop = 0;
+      });
+    })();
+  </script>
+</body>
+</html>
