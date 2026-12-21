@@ -310,6 +310,59 @@
     .concept-features { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
     .concept-features li { font-size: 12.5px; padding: 5px 10px; border-radius: 8px; background: var(--bg-linen); border: 1px solid var(--line-dark); }
 
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .portfolio-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .portfolio-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .portfolio-card:hover, .portfolio-card:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(30, 26, 23, 0.14);
+      border-color: rgba(160, 98, 68, 0.55);
+      outline: none;
+    }
+    .portfolio-thumb { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-sand); }
+    .portfolio-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .portfolio-card:hover .portfolio-thumb img { transform: scale(1.04); }
+    .portfolio-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(27, 24, 22, 0.78);
+      color: var(--ink-light);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .portfolio-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .portfolio-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .portfolio-title { margin: 0; font-family: var(--font-serif-kr); font-size: 20px; font-weight: 600; }
+    .portfolio-go { font-size: 12.5px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+    .portfolio-desc { margin: 0; font-size: 14px; color: var(--ink-muted); word-break: keep-all; }
+    .portfolio-note {
+      margin: 18px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .portfolio-note strong { color: var(--ink-dark); }
+
     .process-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .process-step {
       background: var(--bg-paper);
@@ -413,6 +466,7 @@
       .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 48px; }
       .section { padding: 84px 0; }
       .concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
       .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .package-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
       .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
@@ -424,6 +478,7 @@
     <div class="container topbar-inner">
       <a href="#top" class="wordmark">MONOWEB</a>
       <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#portfolio">포트폴리오 예시</a>
         <a href="#concepts">업종별 구성</a>
         <a href="#process">진행 방식</a>
         <a href="#packages">오픈 특별가</a>
@@ -443,7 +498,7 @@
           </p>
           <div class="hero-actions">
             <a href="#contact" class="btn-primary">프로젝트 문의하기</a>
-            <a href="#concepts" class="btn-ghost">업종별 구성 보기</a>
+            <a href="#portfolio" class="btn-ghost">예시 페이지 4종 보기</a>
           </div>
           <div class="hero-points">
             <div class="point-item"><strong>맞춤 기획</strong><span>업종별 전환 동선</span></div>
@@ -482,6 +537,63 @@
     <div class="event-strip">
       <span>오픈 기념 첫 고객 5팀 한정 이벤트</span><span>·</span><span>포트폴리오 공개 및 후기 동의 시 특별가 적용</span>
     </div>
+
+    <section id="portfolio" class="section section-sand">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">PORTFOLIO · 예시 페이지</span>
+          <h2 class="section-title">업종별 예시 페이지 4종</h2>
+          <p class="section-desc">공방, 피부 클리닉, 네일샵, 향 브랜드를 실제 홈페이지로 만든 예시입니다. 카드를 누르면 새 창에서 만든 페이지를 바로 체험해 볼 수 있습니다.</p>
+        </div>
+        <div class="portfolio-grid">
+          <a class="portfolio-card" href="./samples/workshop/" target="_blank" rel="noopener">
+            <div class="portfolio-thumb">
+              <img src="./samples/assets/workshop-hero.webp" alt="오후의 흙 공방 홈페이지 예시 화면" width="960" height="720" loading="lazy" />
+              <span class="portfolio-badge">가상 브랜드 · 도예 공방</span>
+            </div>
+            <div class="portfolio-body">
+              <div class="portfolio-title-row"><h3 class="portfolio-title">오후의 흙 공방</h3><span class="portfolio-go">페이지 보기 →</span></div>
+              <p class="portfolio-desc">마포 망원동 도예 공방 · 클래스 시간표와 가격표, 예약 문의까지 한 흐름으로 담은 원페이지.</p>
+              <ul class="concept-features"><li>클래스 예약</li><li>가격표</li><li>후기</li><li>FAQ</li></ul>
+            </div>
+          </a>
+          <a class="portfolio-card" href="./samples/clinic/" target="_blank" rel="noopener">
+            <div class="portfolio-thumb">
+              <img src="./samples/assets/clinic-hero.webp" alt="솔빛 의원 홈페이지 예시 화면" width="960" height="720" loading="lazy" />
+              <span class="portfolio-badge">가상 브랜드 · 피부 클리닉</span>
+            </div>
+            <div class="portfolio-body">
+              <div class="portfolio-title-row"><h3 class="portfolio-title">솔빛 의원</h3><span class="portfolio-go">페이지 보기 →</span></div>
+              <p class="portfolio-desc">서초 피부클리닉 · 의료진 소개와 투명한 비용표, 진료 예약까지 차분하게 정리한 페이지.</p>
+              <ul class="concept-features"><li>투명 비용표</li><li>의료진 소개</li><li>진료 예약</li><li>FAQ</li></ul>
+            </div>
+          </a>
+          <a class="portfolio-card" href="./samples/nail/" target="_blank" rel="noopener">
+            <div class="portfolio-thumb">
+              <img src="./samples/assets/nail-hero.webp" alt="루아 네일 홈페이지 예시 화면" width="960" height="720" loading="lazy" />
+              <span class="portfolio-badge">가상 브랜드 · 네일·뷰티</span>
+            </div>
+            <div class="portfolio-body">
+              <div class="portfolio-title-row"><h3 class="portfolio-title">루아 네일</h3><span class="portfolio-go">페이지 보기 →</span></div>
+              <p class="portfolio-desc">성수동 네일 스튜디오 · 룩북 필터로 무드를 고르고 시술 가격표와 예약 문의로 이어지는 페이지.</p>
+              <ul class="concept-features"><li>룩북 필터</li><li>시술 예약</li><li>가격표</li><li>FAQ</li></ul>
+            </div>
+          </a>
+          <a class="portfolio-card" href="./samples/brand/" target="_blank" rel="noopener">
+            <div class="portfolio-thumb">
+              <img src="./samples/assets/brand-hero.webp" alt="모르 오브젝트 홈페이지 예시 화면" width="960" height="720" loading="lazy" />
+              <span class="portfolio-badge">가상 브랜드 · 향·리빙</span>
+            </div>
+            <div class="portfolio-body">
+              <div class="portfolio-title-row"><h3 class="portfolio-title">모르 오브젝트</h3><span class="portfolio-go">페이지 보기 →</span></div>
+              <p class="portfolio-desc">미니멀 향 오브제 브랜드 · 제품 소개와 장바구니, 무료배송 금액 계산까지 작동하는 브랜드 페이지.</p>
+              <ul class="concept-features"><li>장바구니</li><li>무료배송 계산</li><li>제품 소개</li><li>FAQ</li></ul>
+            </div>
+          </a>
+        </div>
+        <p class="portfolio-note">※ 위 4개 페이지는 포트폴리오 예시로 제작한 <strong>가상 브랜드 예시 페이지</strong>입니다. 상호·가격·후기 등은 모두 예시이며 실제 고객 사례가 아닙니다.</p>
+      </div>
+    </section>
 
     <section id="concepts" class="section">
       <div class="container">
