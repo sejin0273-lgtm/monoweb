@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MONOWEB | 시크하고 따뜻한 맞춤 홈페이지 제작</title>
+  <meta name="description" content="소상공인, 병원, 네일, 자체 브랜드, 스타트업을 위한 맞춤 홈페이지 제작 스튜디오 MONOWEB. 오픈 기념 첫 고객 5팀 한정 특별가 진행 중." />
+  <meta property="og:title" content="MONOWEB | 시크하고 따뜻한 맞춤 홈페이지 제작" />
+  <meta property="og:description" content="소상공인·병원·네일·브랜드·스타트업 맞춤 웹사이트. 첫 고객 5팀 한정 오픈 특별가(12만~39만 원)." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/korean-600.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/korean-400.css" />
+  <style>
+    :root {
+      --bg-linen: #F4EFE7;
+      --bg-paper: #FAF7F2;
+      --bg-sand: #EAE2D6;
+      --bg-espresso: #1B1816;
+      --bg-espresso-2: #24201D;
+      --ink-dark: #1E1A17;
+      --ink-muted: #655C53;
+      --ink-light: #F5F0E8;
+      --ink-light-muted: #B8AEA3;
+      --accent: #A06244;
+      --accent-hover: #8B5237;
+      --accent-soft: #EBDCCF;
+      --line-dark: rgba(30, 26, 23, 0.12);
+      --line-light: rgba(245, 240, 232, 0.15);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --font-display: Georgia, "Noto Serif KR", serif;
+      --font-serif-kr: "Noto Serif KR", Georgia, serif;
+      --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-linen);
+      color: var(--ink-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(27, 24, 22, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.16em;
+      font-weight: 600;
+      color: var(--ink-light);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--ink-light-muted);
+    }
+    .nav-links a:hover { color: var(--ink-light); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .nav-cta:active { transform: scale(0.97); background: var(--accent-hover); }
+
+    .hero {
+      background:
+        radial-gradient(ellipse 80% 60% at 80% 25%, rgba(160, 98, 68, 0.22), transparent 65%),
+        radial-gradient(ellipse 60% 50% at 15% 90%, rgba(235, 220, 207, 0.07), transparent 60%),
+        var(--bg-espresso);
+      color: var(--ink-light);
+      padding: 52px 0 60px;
+      border-bottom: 1px solid var(--line-light);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-title {
+      font-family: var(--font-serif-kr);
+      font-weight: 600;
+      font-size: clamp(32px, 8vw, 52px);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      word-break: keep-all;
+    }
+    .hero-title em { font-style: normal; color: #D7A88D; }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--ink-light-muted);
+      margin: 0 0 28px;
+      max-width: 480px;
+      word-break: keep-all;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: var(--radius-pill);
+      background: var(--ink-light);
+      color: var(--bg-espresso);
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); opacity: 0.9; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-light);
+      color: var(--ink-light);
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line-light);
+    }
+    .point-item strong { display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .point-item span { font-size: 12.5px; color: var(--ink-light-muted); }
+
+    .browser-frame {
+      background: var(--bg-espresso-2);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(245, 240, 232, 0.22); }
+    .dot.accent { background: var(--accent); }
+    .browser-url { margin-left: 8px; font-size: 11.5px; color: var(--ink-light-muted); }
+    .preview-canvas {
+      padding: 20px;
+      background: linear-gradient(155deg, #F6F1EA 0%, #E7DDD0 100%);
+      color: var(--ink-dark);
+    }
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(30, 26, 23, 0.14);
+      padding-bottom: 10px;
+    }
+    .preview-logo { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.14em; font-weight: 600; }
+    .preview-tag { font-size: 12px; color: var(--ink-muted); }
+    .preview-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; }
+    .preview-card-main {
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 156px;
+    }
+    .preview-card-main p { margin: 0; font-family: var(--font-serif-kr); font-size: 17px; line-height: 1.4; }
+    .preview-mini-line { height: 1px; background: rgba(245, 240, 232, 0.2); margin: 12px 0; }
+    .preview-card-side { display: flex; flex-direction: column; gap: 10px; }
+    .swatch-box { flex: 1; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 12px; font-weight: 600; }
+    .swatch-warm { background: #A06244; color: #FFF9F5; }
+    .swatch-soft { background: #FAF7F2; color: var(--ink-dark); border: 1px solid rgba(30, 26, 23, 0.1); }
+
+    .event-strip {
+      background: var(--accent);
+      color: #FFF9F5;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .event-strip span { display: inline-block; margin: 0 6px; }
+
+    .section { padding: 64px 0; }
+    .section-sand {
+      background: var(--bg-sand);
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .section-head { margin-bottom: 28px; max-width: 620px; }
+    .section-title {
+      font-family: var(--font-serif-kr);
+      font-size: clamp(25px, 5.5vw, 34px);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      word-break: keep-all;
+    }
+    .section-desc { margin: 0; font-size: 15.5px; color: var(--ink-muted); word-break: keep-all; }
+
+    .filter-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 22px;
+      scrollbar-width: none;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-dark);
+      background: var(--bg-paper);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      border-color: var(--bg-espresso);
+    }
+
+    .concept-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .concept-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-card.hidden { display: none; }
+    .concept-thumb { height: 156px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .thumb-clinic { background: linear-gradient(145deg, #2B2A28 0%, #443E37 100%); color: #F4EFE7; }
+    .thumb-nail { background: linear-gradient(145deg, #E8D5C8 0%, #CFA993 100%); color: #2A1E17; }
+    .thumb-local { background: linear-gradient(145deg, #DFD5C5 0%, #C6B6A0 100%); color: #231D17; }
+    .thumb-startup { background: linear-gradient(145deg, #1E1C1A 0%, #6D4532 100%); color: #F7F2EB; }
+    .thumb-label { display: inline-block; align-self: flex-start; font-size: 11px; padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.16); }
+    .thumb-nail .thumb-label, .thumb-local .thumb-label { background: rgba(30, 26, 23, 0.08); }
+    .thumb-quote { font-family: var(--font-serif-kr); font-size: 20px; line-height: 1.3; margin: 0; }
+    .concept-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .concept-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .concept-title { font-size: 18px; font-weight: 700; margin: 0; }
+    .concept-cat { font-size: 13px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+    .concept-desc { margin: 0; font-size: 14.5px; color: var(--ink-muted); word-break: keep-all; }
+    .concept-features { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+    .concept-features li { font-size: 12.5px; padding: 5px 10px; border-radius: 8px; background: var(--bg-linen); border: 1px solid var(--line-dark); }
+
+    .process-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .process-step {
+      background: var(--bg-paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+    }
+    .step-num { font-size: 15px; font-weight: 700; color: var(--accent); padding-top: 2px; }
+    .process-step h3 { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+    .process-step p { margin: 0; font-size: 14.5px; color: var(--ink-muted); word-break: keep-all; }
+
+    .package-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .package-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .package-card.featured { background: var(--bg-espresso); color: var(--ink-light); border-color: var(--bg-espresso); }
+    .package-card h3 { margin: 0; font-family: var(--font-serif-kr); font-size: 22px; font-weight: 600; }
+    .package-sub { margin: -8px 0 0; font-size: 14px; color: var(--ink-muted); }
+    .package-card.featured .package-sub { color: var(--ink-light-muted); }
+    .package-price { padding-top: 10px; border-top: 1px solid var(--line-dark); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .price-now { font-size: 24px; font-weight: 700; color: var(--accent); }
+    .price-was { font-size: 14px; color: var(--ink-muted); text-decoration: line-through; }
+    .package-card.featured .package-price { border-top-color: var(--line-light); }
+    .package-card.featured .price-now { color: #E6B598; }
+    .package-card.featured .price-was { color: var(--ink-light-muted); }
+    .package-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; }
+    .package-list li { display: flex; gap: 8px; }
+    .package-list li::before { content: "—"; color: var(--accent); font-weight: 700; }
+    .package-card.featured .package-list li::before { color: #E6B598; }
+    .package-cta {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-dark);
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .package-card.featured .package-cta { background: var(--ink-light); color: var(--bg-espresso); border-color: var(--ink-light); }
+
+    .event-note {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-sand);
+      border: 1px solid var(--line-dark);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .event-note strong { color: var(--ink-dark); }
+
+    .contact-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .contact-box h3 { font-family: var(--font-serif-kr); font-size: 24px; margin: 0 0 10px; }
+    .contact-box p { margin: 0 auto 22px; max-width: 520px; font-size: 15px; color: var(--ink-muted); word-break: keep-all; }
+    .dm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 28px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .footer {
+      background: var(--bg-espresso);
+      color: var(--ink-light);
+      padding: 36px 0 calc(36px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line-light);
+    }
+    .footer-inner { display: flex; flex-direction: column; gap: 8px; }
+    .footer-brand { font-family: var(--font-display); font-size: 18px; letter-spacing: 0.16em; }
+    .footer-note { margin: 0; font-size: 13px; color: var(--ink-light-muted); }
+
+    @media (min-width: 760px) {
+      .container { padding: 0 32px; }
+      .nav-links { display: flex; }
+      .hero { padding: 76px 0 84px; }
+      .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 48px; }
+      .section { padding: 84px 0; }
+      .concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .package-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="wordmark">MONOWEB</a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#concepts">업종별 구성</a>
+        <a href="#process">진행 방식</a>
+        <a href="#packages">오픈 특별가</a>
+      </nav>
+      <a href="#contact" class="nav-cta">DM 문의하기</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">시크한 첫인상,<br /><em>따뜻하게 머무는</em> 웹.</h1>
+          <p class="hero-desc">
+            소상공인부터 병원, 네일, 자체 브랜드, 스타트업까지.
+            방문객이 머무르고 자연스럽게 문의하게 만드는 홈페이지를 맞춤 설계합니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">프로젝트 문의하기</a>
+            <a href="#concepts" class="btn-ghost">업종별 구성 보기</a>
+          </div>
+          <div class="hero-points">
+            <div class="point-item"><strong>맞춤 기획</strong><span>업종별 전환 동선</span></div>
+            <div class="point-item"><strong>모바일 중심</strong><span>한눈에 읽히는 화면</span></div>
+            <div class="point-item"><strong>오픈 후 관리</strong><span>수정·운영까지 함께</span></div>
+          </div>
+        </div>
+        <div class="browser-frame" aria-hidden="true">
+          <div class="browser-bar">
+            <span class="dot accent"></span><span class="dot"></span><span class="dot"></span>
+            <span class="browser-url">monoweb</span>
+          </div>
+          <div class="preview-canvas">
+            <div class="preview-top">
+              <span class="preview-logo">MONOWEB</span>
+              <span class="preview-tag">Editorial · Warm</span>
+            </div>
+            <div class="preview-grid">
+              <div class="preview-card-main">
+                <p>말을 아껴도<br />신뢰가 남는<br />브랜드 첫 화면</p>
+                <div>
+                  <div class="preview-mini-line"></div>
+                  <span style="font-size:11.5px; color:#D7A88D;">Brand · Clinic · Beauty</span>
+                </div>
+              </div>
+              <div class="preview-card-side">
+                <div class="swatch-box swatch-warm"><span>Warm Terracotta</span><span style="font-weight:400; opacity:0.88;">온기 있는 포인트</span></div>
+                <div class="swatch-box swatch-soft"><span>Linen Ivory</span><span style="font-weight:400; color:#655C53;">편안한 여백과 가독성</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="event-strip">
+      <span>오픈 기념 첫 고객 5팀 한정 이벤트</span><span>·</span><span>포트폴리오 공개 및 후기 동의 시 특별가 적용</span>
+    </div>
+
+    <section id="concepts" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">업종마다 다른 결로, 같은 완성도로</h2>
+          <p class="section-desc">병원, 뷰티, 소상공인, 초기 브랜드까지 각 고객의 방문 동선에 맞춰 설계합니다.</p>
+        </div>
+        <div class="filter-strip" role="tablist" aria-label="업종 필터">
+          <button type="button" class="filter-btn active" data-filter="all">전체 보기</button>
+          <button type="button" class="filter-btn" data-filter="clinic">병원·클리닉</button>
+          <button type="button" class="filter-btn" data-filter="nail">네일·뷰티</button>
+          <button type="button" class="filter-btn" data-filter="local">소상공인</button>
+          <button type="button" class="filter-btn" data-filter="startup">브랜드·스타트업</button>
+        </div>
+        <div class="concept-grid">
+          <article class="concept-card" data-category="clinic">
+            <div class="concept-thumb thumb-clinic"><span class="thumb-label">구성 예시 · Clinic</span><p class="thumb-quote">차분한 신뢰로<br />예약까지 이어지게</p></div>
+            <div class="concept-body">
+              <div class="concept-title-row"><h3 class="concept-title">병원 · 의원 · 클리닉</h3><span class="concept-cat">신뢰 중심</span></div>
+              <p class="concept-desc">진료 과목, 의료진 소개, 오시는 길과 예약 안내를 복잡하지 않게 정리해 첫 방문 불안을 줄입니다.</p>
+              <ul class="concept-features"><li>진료 안내</li><li>의료진 프로필</li><li>간편 예약 연결</li></ul>
+            </div>
+          </article>
+          <article class="concept-card" data-category="nail">
+            <div class="concept-thumb thumb-nail"><span class="thumb-label">구성 예시 · Beauty</span><p class="thumb-quote">감도가 바로 보이는<br />룩북형 매장 페이지</p></div>
+            <div class="concept-body">
+              <div class="concept-title-row"><h3 class="concept-title">네일 · 헤어 · 뷰티샵</h3><span class="concept-cat">무드 중심</span></div>
+              <p class="concept-desc">디자인 갤러리와 시술 가격표, 인스타그램·예약 버튼을 모바일 한 손 동선에 맞춰 배치합니다.</p>
+              <ul class="concept-features"><li>아트워크 갤러리</li><li>시술 가격표</li><li>DM·예약 연동</li></ul>
+            </div>
+          </article>
+          <article class="concept-card" data-category="local">
+            <div class="concept-thumb thumb-local"><span class="thumb-label">구성 예시 · Local</span><p class="thumb-quote">동네에서도 눈에 띄는<br />우리 가게 얼굴</p></div>
+            <div class="concept-body">
+              <div class="concept-title-row"><h3 class="concept-title">소상공인 · 카페 · 공방</h3><span class="concept-cat">친근한 전환</span></div>
+              <p class="concept-desc">가게 이야기, 대표 메뉴·서비스, 영업시간과 위치, 문의 동선을 군더더기 없이 담습니다.</p>
+              <ul class="concept-features"><li>메뉴·서비스 소개</li><li>위치·영업시간</li><li>문의 바로가기</li></ul>
+            </div>
+          </article>
+          <article class="concept-card" data-category="startup">
+            <div class="concept-thumb thumb-startup"><span class="thumb-label">구성 예시 · Brand</span><p class="thumb-quote">서비스의 가치를<br />명확하게 설득하는 랜딩</p></div>
+            <div class="concept-body">
+              <div class="concept-title-row"><h3 class="concept-title">자체 브랜드 · 스타트업</h3><span class="concept-cat">전환·설득</span></div>
+              <p class="concept-desc">브랜드 스토리부터 핵심 기능, FAQ, 도입 문의·사전 신청까지 한 흐름으로 읽히는 페이지를 만듭니다.</p>
+              <ul class="concept-features"><li>브랜드 스토리</li><li>서비스 구조도</li><li>도입 문의 동선</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section section-sand">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">진행 과정은 단순하고 투명하게</h2>
+          <p class="section-desc">웹을 잘 모르셔도 편하게 맡기실 수 있도록, 단계마다 눈으로 확인하며 함께 결정합니다.</p>
+        </div>
+        <div class="process-list">
+          <div class="process-step"><span class="step-num">01</span><div><h3>방향 진단 &amp; 상담</h3><p>업종, 주요 고객층, 원하시는 분위기와 참고 레퍼런스를 간단히 정리합니다.</p></div></div>
+          <div class="process-step"><span class="step-num">02</span><div><h3>문구 · 시안 설계</h3><p>방문객이 읽고 문의하기까지의 흐름과 색감·레이아웃 시안을 먼저 보여드립니다.</p></div></div>
+          <div class="process-step"><span class="step-num">03</span><div><h3>제작 &amp; 모바일 최적화</h3><p>휴대폰과 PC 어디서 열어도 깨지지 않고 자연스럽게 보이도록 마무리합니다.</p></div></div>
+          <div class="process-step"><span class="step-num">04</span><div><h3>오픈 &amp; 사후 관리</h3><p>공개 후 링크·문의 작동 여부를 점검하고, 수정 요청도 이어서 챙깁니다.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">첫 고객 5팀 한정, 오픈 특별가</h2>
+          <p class="section-desc">포트폴리오 공개와 후기 1건 작성에 동의해 주시는 첫 5팀께 특별가로 제작해 드립니다.</p>
+        </div>
+        <div class="package-grid">
+          <div class="package-card">
+            <h3>원페이지 랜딩</h3>
+            <p class="package-sub">핵심 소개와 문의·예약 전환에 집중</p>
+            <div class="package-price"><span class="price-now">19만 원</span><span class="price-was">정상가 49만 원</span></div>
+            <ul class="package-list">
+              <li>한 스크롤 흐름의 맞춤 기획</li>
+              <li>모바일·PC 반응형 구성</li>
+              <li>인스타 DM·예약 버튼 연결</li>
+              <li>수정 2회 포함</li>
+            </ul>
+            <a href="#contact" class="package-cta">이 구성으로 문의하기</a>
+          </div>
+          <div class="package-card featured">
+            <h3>브랜드 홈페이지</h3>
+            <p class="package-sub">브랜드 신뢰도와 차별화가 필요한 분</p>
+            <div class="package-price"><span class="price-now">39만 원</span><span class="price-was">정상가 99만 원</span></div>
+            <ul class="package-list">
+              <li>서비스·스토리·포트폴리오 섹션</li>
+              <li>업종 맞춤 색감·타이포 디자인</li>
+              <li>문의 동선 &amp; 기본 SEO 정리</li>
+              <li>수정 2회 포함</li>
+            </ul>
+            <a href="#contact" class="package-cta">이 구성으로 문의하기</a>
+          </div>
+          <div class="package-card">
+            <h3>리뉴얼 · 점검</h3>
+            <p class="package-sub">기존 사이트 개선과 깔끔한 보정</p>
+            <div class="package-price"><span class="price-now">12만 원</span><span class="price-was">정상가 29만 원</span></div>
+            <ul class="package-list">
+              <li>기존 링크·오탈자·동선 점검</li>
+              <li>모바일 가독성 &amp; 디자인 보정</li>
+              <li>문구·가격·이미지 업데이트</li>
+              <li>수정 2회 포함</li>
+            </ul>
+            <a href="#contact" class="package-cta">이 구성으로 문의하기</a>
+          </div>
+        </div>
+        <div class="event-note">
+          <strong>첫 고객 이벤트 안내</strong> · 선착순 5팀 한정 · 포트폴리오 공개 및 후기 1건 작성 동의 조건 · 수정 2회 포함(추가 수정 별도) · 도메인, 호스팅, 유료 이미지/폰트 비용은 별도입니다.
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-sand">
+      <div class="container">
+        <div class="contact-box">
+          <h3>인스타그램 DM으로 편하게 문의해 주세요</h3>
+          <p>
+            업종(소상공인·병원·네일·브랜드·스타트업), 신규 제작/리뉴얼 여부, 참고하고 싶은 분위기만 간단히 보내 주시면
+            가장 잘 맞는 구성을 바로 제안드립니다.
+          </p>
+          <a href="#contact" class="dm-btn" id="dmBtn">인스타그램 DM 문의 (계정 연결 예정)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">MONOWEB</span>
+      <p class="footer-note">© 2026 MONOWEB · 시크하고 따뜻한 맞춤 홈페이지 제작</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll(".filter-btn");
+      var cards = document.querySelectorAll(".concept-card");
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var v = btn.getAttribute("data-filter");
+          btns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          cards.forEach(function (c) {
+            c.classList.toggle("hidden", v !== "all" && c.getAttribute("data-category") !== v);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
