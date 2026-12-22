@@ -432,6 +432,10 @@
             </div>
           </div>
         </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="colorNote">기타 원하는 색상 메모 (선택)</label>
+          <input type="text" id="colorNote" placeholder="예: 버건디 포인트, 파스텔 하늘색, 검정은 피하고 싶어요">
+        </div>
       </section>
 
       <!-- Step 4 -->
@@ -557,6 +561,7 @@
     colBg: '#f6f2eb',
     colAccent: '#b85c38',
     colInk: '#241f1a',
+    colorNote: '',
     features: ['예약·문의 버튼', '가격표·메뉴판', '자주 묻는 질문(FAQ)', '오시는 길·약도'],
     contact: '',
     targetDate: '2주 이내',
@@ -691,6 +696,7 @@
     $('hexBg').textContent = (state.colBg || '').toLowerCase();
     $('hexAccent').textContent = (state.colAccent || '').toLowerCase();
     $('hexInk').textContent = (state.colInk || '').toLowerCase();
+    $('colorNote').value = state.colorNote || '';
     $('contact').value = state.contact || '';
     $('targetDate').value = state.targetDate || '상담 후 결정';
     $('memo').value = state.memo || '';
@@ -707,6 +713,7 @@
       '• 메인 문구: ' + (state.headline || '상담 후 함께 정하기'),
       '• 원하는 분위기: ' + (state.moods.length ? state.moods.join(', ') : '미선택'),
       '• 색상 팔레트: ' + palLabel + ' (배경 ' + state.colBg + ' / 포인트 ' + state.colAccent + ' / 글자 ' + state.colInk + ')',
+      state.colorNote && state.colorNote.trim() ? '• 기타 색상 메모: ' + state.colorNote.trim() : null,
       '• 이미지 느낌: ' + (state.imageNote || '미입력'),
       '• 참고 주소: ' + (state.refUrl || '없음'),
       '• 필수 기능: ' + (state.features.length ? state.features.join(', ') : '기본 구성'),
@@ -714,7 +721,7 @@
       '• 연락처/ID: ' + (state.contact || '미입력')
     ];
     if (state.memo && state.memo.trim()) lines.push('• 추가 메모: ' + state.memo.trim());
-    return lines.join('\n');
+    return lines.filter(Boolean).join('\n');
   }
 
   function renderPreview() {
@@ -834,7 +841,7 @@
   function bindInputs() {
     const map = [
       ['brandName', 'brandName'], ['industry', 'industry'], ['headline', 'headline'],
-      ['refUrl', 'refUrl'], ['imageNote', 'imageNote'], ['contact', 'contact'],
+      ['refUrl', 'refUrl'], ['imageNote', 'imageNote'], ['colorNote', 'colorNote'], ['contact', 'contact'],
       ['targetDate', 'targetDate'], ['memo', 'memo']
     ];
     map.forEach(([id, key]) => {
@@ -899,6 +906,7 @@
         colBg: state.colBg,
         colAccent: state.colAccent,
         colInk: state.colInk,
+        colorNote: state.colorNote || '',
         features: state.features.slice(),
         contact: state.contact || '',
         targetDate: state.targetDate || '상담 후 결정',
