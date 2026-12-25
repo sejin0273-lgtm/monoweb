@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111112" media="(prefers-color-scheme: dark)">
+<title>태비 셀렉트 · 일머리 전자책 &amp; 데일리 뷰티·패션·테크 큐레이션</title>
+<meta name="description" content="사수가 말해주지 않는 일의 순서 『일머리는 훔치는 겁니다』(PDF 217쪽 · 19,000원)와 스킨케어·데일리룩·디지털·테크 셀렉트 6선을 한 곳에 모은 태비 셀렉트.">
+<link rel="canonical" href="https://sejin0273-lgtm.github.io/monoweb/select/">
+
+<!-- Open Graph / 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="태비 셀렉트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="태비 셀렉트 · 일머리 전자책 &amp; 데일리 셀렉트 6선">
+<meta property="og:description" content="직접 만든 전자책 『일머리는 훔치는 겁니다』 19,000원 · 닥터지 장벽 크림, 아누아 캡슐 세럼, 스파오 파스텔 푸퍼, 에어팟 프로 3, 갤럭시 S26 256GB까지 한 곳에.">
+<meta property="og:url" content="https://sejin0273-lgtm.github.io/monoweb/select/">
+<meta property="og:image" content="https://sejin0273-lgtm.github.io/monoweb/select/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="태비 셀렉트 — 일머리 전자책과 데일리 셀렉트 6선">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="태비 셀렉트 · 일머리 전자책 &amp; 데일리 셀렉트 6선">
+<meta name="twitter:description" content="직접 만든 전자책 19,000원 · 스킨케어·데일리룩·디지털·테크 셀렉트 6선.">
+<meta name="twitter:image" content="https://sejin0273-lgtm.github.io/monoweb/select/assets/og.png">
+
+<link rel="icon" href="assets/mascot.webp" type="image/webp">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- 웹폰트: Pretendard(한글 본문, jsDelivr) + Bodoni Moda·JetBrains Mono(라틴 숫자·코드, 자체 호스팅) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="preload" href="assets/bodoni-moda-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/jetbrains-mono-600.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:700;font-display:swap;src:url("assets/bodoni-moda-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:600;font-display:swap;src:url("assets/jetbrains-mono-600.woff2") format("woff2");unicode-range:U+0000-00FF;}
+/* ─────────────────────────────────────────────────────────────────────────
+   태비 셀렉트 · 공개 스토어프런트 (성수동 편집샵 트레이 + 룩북 카탈로그)
+   바탕: 알라바스터 #F4F1EC / 트레이 스톤 #ECEAE4 / 카드 #FFFFFF
+   잉크: #111112 · 헤어라인 rgba(17,17,18,.12)
+   포인트: 태비 오렌지 #FF6B1A 는 CTA·강조에만, 올리브 #1F4A38 은 카테고리 라벨에만
+   다크: 옵시디언 #111112 / 카드 #1A1A1C / 잉크 #F4F3EE
+   ───────────────────────────────────────────────────────────────────────── */
+[hidden]{display:none !important;}
+*,*::before,*::after{box-sizing:border-box;}
+:root{
+  color-scheme:light dark;
+  --ground:#F4F1EC;
+  --ground-2:#EAE6DE;
+  --card:#FFFFFF;
+  --tile:#ECEAE4;
+  --ink:#111112;
+  --ink-2:#4B4B50;
+  --ink-3:#6B6B71;
+  --line:rgba(17,17,18,.12);
+  --line-strong:rgba(17,17,18,.28);
+  --olive:#1F4A38;
+  --olive-ink:#1F4A38;
+  --olive-soft:rgba(31,74,56,.09);
+  --accent:#FF6B1A;
+  --accent-ink:#B93B08;
+  --accent-soft:rgba(255,107,26,.13);
+  --on-accent:#111112;
+  --strip-bg:#111113;
+  --strip-fg:#F4F3EE;
+  --strip-mute:rgba(244,243,238,.72);
+  --strip-soft:#FF9A6E;
+  --focus:#FF6B1A;
+  --shadow:0 12px 26px rgba(17,17,18,.10);
+  --maxw:1120px;
+  --font-read:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-serif:"Bodoni Moda",Pretendard,Georgia,"Times New Roman",serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#111112;
+    --ground-2:#17171A;
+    --card:#1A1A1C;
+    --tile:#222225;
+    --ink:#F4F3EE;
+    --ink-2:#B9B8B1;
+    --ink-3:#96958F;
+    --line:rgba(244,243,238,.14);
+    --line-strong:rgba(244,243,238,.32);
+    --olive:#8FC2AA;
+    --olive-ink:#9CCBB4;
+    --olive-soft:rgba(143,194,170,.12);
+    --accent:#FF7A45;
+    --accent-ink:#FF9C73;
+    --accent-soft:rgba(255,122,69,.16);
+    --on-accent:#111113;
+    --strip-bg:#1C1C1F;
+    --strip-fg:#F4F3EE;
+    --strip-mute:rgba(244,243,238,.72);
+    --strip-soft:#FF9A6E;
+    --focus:#FF7A45;
+    --shadow:0 12px 26px rgba(0,0,0,.5);
+  }
+}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--font-read);
+  font-size:15px;
+  line-height:1.5;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:clip;
+  -webkit-tap-highlight-color:transparent;
+}
+img{display:block;max-width:100%;height:auto;-webkit-user-drag:none;}
+a{color:inherit;}
+button{font-family:inherit;color:inherit;}
+::selection{background:var(--accent);color:var(--on-accent);}
+.glyph{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* ── 머리글 ─────────────────────────────────────────────── */
+.hero{padding:26px 16px 0;}
+.hero-in{max-width:var(--maxw);margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.avatar{
+  width:74px;height:74px;border-radius:50%;overflow:hidden;position:relative;flex:none;
+  background:#FF8F1F;border:1px solid var(--line-strong);box-shadow:0 10px 22px rgba(17,17,18,.12);
+}
+.avatar img{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:cover;object-position:center;transform:translate(-50%,-50%) scale(1.14);pointer-events:none;}
+.hero h1{margin:12px 0 0;font-size:clamp(28px,7.6vw,36px);font-weight:800;line-height:1.1;letter-spacing:-.035em;}
+.hero h1 .dot{color:var(--accent);}
+.tagline{margin:7px 0 0;font-size:13px;font-weight:500;line-height:1.45;color:var(--ink-2);letter-spacing:-.015em;word-break:keep-all;}
+.hero-links{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.ig-pill{
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+  font-size:13px;font-weight:700;text-decoration:none;letter-spacing:-.01em;transition:border-color .15s;
+}
+.ig-pill:hover{border-color:var(--ink);}
+.ig-pill:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.ig-pill .glyph{width:17px;height:17px;}
+.ig-pill .ext{font-size:11.5px;font-weight:600;color:var(--ink-2);}
+
+/* ── 본문 틀 ─────────────────────────────────────────────── */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px;}
+
+/* ── 대표 전자책 카드 (직접 만든 상품 · 제휴 아님) ───────── */
+.ebook{
+  margin-top:20px;padding:16px;border-radius:16px;
+  background:var(--strip-bg);color:var(--strip-fg);border:1px solid transparent;
+  display:grid;grid-template-columns:100px minmax(0,1fr);grid-template-areas:"cover head" "buy buy";
+  gap:14px 16px;align-items:start;box-shadow:0 16px 36px rgba(17,17,18,.18);
+}
+@media (prefers-color-scheme: dark){
+  .ebook{border-color:var(--line);box-shadow:none;}
+}
+.ebook-cover{grid-area:cover;border-radius:6px;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.42);}
+.ebook-cover img{width:100%;height:auto;}
+.ebook-head{grid-area:head;min-width:0;}
+.ebook-badge{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 8px;}
+.badge-own{
+  display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:5px;
+  background:var(--accent);color:#111112;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+}
+.badge-note{font-size:12px;font-weight:600;color:var(--strip-soft);white-space:nowrap;letter-spacing:-.01em;}
+.ebook h2{margin:0;font-size:clamp(19px,5.3vw,30px);font-weight:800;line-height:1.24;letter-spacing:-.03em;word-break:keep-all;}
+.ebook-hook{margin:6px 0 0;font-size:13px;font-weight:500;color:var(--strip-fg);opacity:.92;word-break:keep-all;letter-spacing:-.015em;}
+.ebook-meta{margin:6px 0 0;font-size:11.5px;font-weight:500;line-height:1.55;color:var(--strip-mute);word-break:keep-all;}
+.ebook-buy{grid-area:buy;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:2px;}
+.ebook-price{display:flex;align-items:baseline;gap:8px;margin:0;white-space:nowrap;}
+.ebook-price strong{font-family:var(--font-serif);font-size:27px;font-weight:700;letter-spacing:-.01em;line-height:1;}
+.ebook-price span{font-size:11.5px;font-weight:600;color:var(--strip-mute);}
+.ebook-cta{
+  flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:0 18px;border-radius:10px;background:var(--accent);color:#111112;
+  font-size:15px;font-weight:800;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;
+  transition:background .15s,transform .1s;
+}
+.ebook-cta:hover{background:#FF8340;}
+.ebook-cta:active{transform:translateY(1px);}
+.ebook-cta:focus-visible{outline:2px solid #FFB48C;outline-offset:2px;}
+.ebook-cta .arr{font-family:var(--font-serif);font-size:17px;line-height:1;}
+@media (min-width:760px){
+  .ebook{grid-template-columns:170px minmax(0,1fr);grid-template-areas:"cover head" "cover buy";gap:14px 28px;padding:26px 28px;align-items:center;}
+  .ebook-buy{margin-top:6px;gap:12px 18px;}
+  .ebook-cta{flex:0 1 auto;padding:0 26px;min-height:52px;}
+  .ebook-price strong{font-size:34px;}
+  .ebook-price span{font-size:12.5px;}
+}
+
+/* ── 검색·카테고리 툴바 ─────────────────────────────────── */
+.catalog{padding-top:6px;}
+.toolbar{
+  position:sticky;top:0;z-index:30;margin:0 -16px;padding:10px 16px 10px;
+  background:var(--ground);
+  background:color-mix(in srgb,var(--ground) 90%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 1px 0 var(--line);
+}
+.search{
+  position:relative;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;
+  border:1px solid var(--line-strong);border-radius:12px;background:var(--card);
+  transition:border-color .15s,box-shadow .15s;
+}
+.search .glyph{width:19px;height:19px;color:var(--ink-3);}
+.search input{
+  flex:1;min-width:0;height:46px;border:0;outline:0;background:transparent;color:var(--ink);
+  font:500 15px/1.4 var(--font-read);letter-spacing:-.01em;padding:0;
+  -webkit-appearance:none;appearance:none;
+}
+.search input::placeholder{color:var(--ink-3);opacity:1;}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none;}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.search-clear{
+  width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;padding:0;border:0;border-radius:10px;
+  background:transparent;color:var(--ink-2);cursor:pointer;
+}
+.search-clear:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.tabs{
+  display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;padding-bottom:1px;
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+  font-size:13.5px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;cursor:pointer;
+  touch-action:manipulation;transition:background .15s,border-color .15s,color .15s;
+}
+.tab .n{font-family:var(--font-mono);font-size:11.5px;font-weight:600;opacity:.75;}
+.tab .glyph{width:15px;height:15px;}
+.tab:hover{border-color:var(--ink);}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground);}
+.tab:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+/* ── 셀렉트 선반 ────────────────────────────────────────── */
+.shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 2px 10px;}
+.shelf-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.03em;}
+.shelf-count{font-size:12.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;}
+.disclosure{
+  display:flex;gap:9px;align-items:flex-start;margin:0 0 12px;padding:11px 12px;
+  border:1px solid var(--line);border-radius:10px;background:var(--olive-soft);color:var(--ink);
+}
+.disclosure .glyph{width:17px;height:17px;margin-top:2px;color:var(--olive-ink);}
+.disclosure p{margin:0;font-size:12px;line-height:1.6;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;}
+.disclosure strong{font-weight:700;color:var(--ink);}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+@media (min-width:720px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+}
+
+.card{
+  position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  transition:border-color .15s,box-shadow .15s,transform .15s;
+}
+@media (hover:hover){
+  .card:hover{border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow);}
+}
+.card:has(.hit:focus-visible){outline:2px solid var(--focus);outline-offset:2px;}
+.card[hidden]{display:none !important;}
+
+.tile{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--tile);}
+.tile.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.tile.icon img{position:relative;z-index:1;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 8px 9px rgba(17,17,18,.18));}
+@media (min-width:720px){
+  .tile.icon img{width:126px;height:126px;}
+}
+.code{
+  position:absolute;left:8px;bottom:8px;z-index:2;font-family:var(--font-mono);font-size:10px;font-weight:600;
+  letter-spacing:.02em;color:var(--ink-2);line-height:1.4;
+}
+.img-note{
+  position:absolute;right:8px;bottom:8px;z-index:2;font-size:10px;font-weight:500;line-height:1.4;
+  color:var(--ink-2);padding:1px 5px;border-radius:4px;background:color-mix(in srgb,var(--card) 80%, transparent);
+}
+.tile.photo .code{padding:1px 5px;border-radius:4px;background:color-mix(in srgb,var(--card) 80%, transparent);}
+
+.wish{
+  position:absolute;top:4px;right:4px;z-index:3;width:44px;height:44px;padding:0;display:grid;place-items:center;
+  border:0;border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer;
+  touch-action:manipulation;-webkit-appearance:none;appearance:none;transition:transform .1s;
+}
+.wish .heart{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28));}
+.wish[aria-pressed="true"]{color:var(--accent);}
+.wish[aria-pressed="true"] .heart{fill:currentColor;}
+.wish:active{transform:scale(.92);}
+.wish:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+
+.card .body{display:flex;flex-direction:column;flex:1;min-width:0;padding:11px 11px 12px;}
+.card .cat{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;margin:0 0 5px;font-size:11px;font-weight:700;color:var(--olive-ink);letter-spacing:-.01em;}
+.card .cat i{font-style:normal;font-size:10px;font-weight:600;line-height:1.5;color:var(--ink-2);border:1px solid var(--line);border-radius:4px;padding:0 4px;}
+.card .name{margin:0;font-size:14.5px;font-weight:800;line-height:1.34;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;}
+@media (max-width:400px){
+  .card .name{font-size:13.5px;}
+  .card .body{padding:10px 9px 11px;}
+}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:8px 0 0;}
+.price strong{font-family:var(--font-serif);font-size:19px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;line-height:1.15;}
+.price.approx strong{font-family:var(--font-read);font-size:15px;font-weight:800;letter-spacing:-.02em;}
+.drop{font-size:10.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:4px;padding:2px 5px;white-space:nowrap;line-height:1.3;}
+.price-note{margin:4px 0 0;font-size:10.5px;font-weight:500;color:var(--ink-3);}
+.why{margin:7px 0 0;font-size:12px;line-height:1.58;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;flex:1;}
+.cta{margin:10px 0 0;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--accent-ink);letter-spacing:-.015em;}
+.cta .arr{font-family:var(--font-serif);font-size:14px;line-height:1;}
+@media (min-width:720px){
+  .card .body{padding:14px 16px 16px;}
+  .card .cat{font-size:11.5px;}
+  .card .name{font-size:16.5px;}
+  .price strong{font-size:22px;}
+  .price.approx strong{font-size:16px;}
+  .price-note{font-size:11px;}
+  .why{font-size:12.5px;}
+  .cta{font-size:13.5px;}
+}
+@media (max-width:359px){
+  .grid{grid-template-columns:minmax(0,1fr);}
+  .tile{aspect-ratio:4/3;}
+  .tile.icon img{width:112px;height:112px;}
+}
+
+.hit{position:absolute;inset:0;z-index:2;border-radius:12px;}
+.hit:focus-visible{outline:none;}
+
+/* ── 빈 결과 ────────────────────────────────────────────── */
+.empty{margin:4px 0 0;padding:36px 16px;border:1px dashed var(--line-strong);border-radius:12px;background:var(--card);text-align:center;}
+.empty h3{margin:0 0 6px;font-size:16px;font-weight:800;letter-spacing:-.02em;}
+.empty p{margin:0 0 14px;font-size:13px;line-height:1.6;color:var(--ink-2);word-break:keep-all;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:700;
+  letter-spacing:-.015em;cursor:pointer;touch-action:manipulation;
+}
+.btn:hover{border-color:var(--ink);}
+.btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+/* ── 푸터 ───────────────────────────────────────────────── */
+.foot{margin-top:40px;border-top:1px solid var(--line);background:var(--ground-2);}
+.foot-in{max-width:var(--maxw);margin:0 auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:7px;}
+.foot-brand{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em;}
+.foot-brand .dot{color:var(--accent);}
+.foot-ig{
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:2px 0 4px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--card);font-size:12.5px;font-weight:700;text-decoration:none;
+}
+.foot-ig:hover{border-color:var(--ink);}
+.foot-ig:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.foot-ig .glyph{width:16px;height:16px;}
+.foot-note{margin:0;font-size:11.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all;letter-spacing:-.005em;}
+.foot-copy{margin:10px 0 0;font-size:11px;color:var(--ink-2);letter-spacing:.01em;}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.4h.01"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M17.2 6.9h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></symbol>
+    <symbol id="i-heart-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.2s-7.3-4.4-7.3-10.1A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.3 2.6c0 5.7-7.3 10.1-7.3 10.1Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="avatar"><img src="assets/mascot.webp" alt="태비 셀렉트 고양이 마스코트" width="256" height="256"></span>
+    <h1>태비 셀렉트<span class="dot">.</span></h1>
+    <p class="tagline">일머리 전자책 · 데일리 뷰티·패션·테크 큐레이션</p>
+    <nav class="hero-links" aria-label="채널 링크">
+      <a class="ig-pill" href="https://www.instagram.com/ilme.orinote/" target="_blank" rel="noopener noreferrer">
+        <svg class="glyph" aria-hidden="true"><use href="#i-ig"></use></svg>
+        <span>인스타그램 <strong>@ilme.orinote</strong></span>
+        <span class="ext" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 대표 전자책 : 직접 만든 상품 (제휴 아님) -->
+  <section class="ebook" aria-labelledby="ebookTitle">
+    <div class="ebook-cover">
+      <img src="assets/ebook-cover.webp" alt="일머리는 훔치는 겁니다 전자책 표지 — 사수가 말해주지 않는 일의 순서, 태비 지음" width="640" height="908" fetchpriority="high">
+    </div>
+    <div class="ebook-head">
+      <p class="ebook-badge"><span class="badge-own">직접 만든 전자책</span><span class="badge-note">그로블 즉시 열람</span></p>
+      <h2 id="ebookTitle">『일머리는 훔치는 겁니다』</h2>
+      <p class="ebook-hook">사수가 말해주지 않는 일의 순서 · PDF 217쪽</p>
+      <p class="ebook-meta">10장 + 부록 6개 · 질문 60개 · 90일 실천 계획 · 엑셀 실전 14제</p>
+    </div>
+    <div class="ebook-buy">
+      <p class="ebook-price"><strong>19,000원</strong><span>그로블 판매중</span></p>
+      <a class="ebook-cta" href="https://www.groble.im/products/pcAn39" target="_blank" rel="noopener noreferrer">
+        <span>그로블에서 바로 보기</span><span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 셀렉트 6선 -->
+  <section class="catalog" id="catalog" aria-labelledby="catalogTitle">
+    <div class="toolbar">
+      <label class="search">
+        <svg class="glyph" aria-hidden="true"><use href="#i-search"></use></svg>
+        <span class="sr">상품 검색</span>
+        <input id="q" type="search" placeholder="세럼, 크림, 재킷, 이어폰… 찾는 아이템" autocomplete="off" enterkeyhint="search" aria-label="상품 검색">
+        <button class="search-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>
+          <svg class="glyph" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </label>
+      <div class="tabs" id="tabs" role="group" aria-label="카테고리 필터"></div>
+    </div>
+
+    <div class="shelf-head">
+      <h2 id="catalogTitle">오늘의 셀렉트</h2>
+      <span class="shelf-count" id="resultCount" aria-live="polite">전체 6개</span>
+    </div>
+
+    <!-- 공정위 문구 : 상품 그리드 바로 위, 항상 표시 -->
+    <div class="disclosure" role="note" aria-label="제휴 링크 안내">
+      <svg class="glyph" aria-hidden="true"><use href="#i-info"></use></svg>
+      <p>이 페이지는 네이버 쇼핑 커넥트 활동의 일환으로, 제휴 링크를 통한 판매 발생 시 <strong>일정액의 수수료를 제공받습니다.</strong> 구매 가격에는 영향을 주지 않으며, 가격·재고·배송 정보는 판매처 실제 페이지 기준입니다.</p>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- TS-01 -->
+      <article class="card" data-id="sk-cream" data-cat="스킨케어"
+        data-q="닥터지 배리어.D 인텐스 크림 100mL×2 스킨케어 크림 보습 장벽 무향 듀오 drg dr.g barrier.d">
+        <div class="tile photo">
+          <img src="assets/drg-barrier.webp" alt="닥터지 배리어.D 인텐스 크림 100mL 두 개입 공식 제품 이미지" width="680" height="680" loading="lazy" decoding="async">
+          <span class="code">TS-01</span>
+          <span class="img-note">공식 제품 이미지</span>
+          <button class="wish" type="button" data-wish="sk-cream" aria-pressed="false" aria-label="찜하기: 닥터지 배리어.D 인텐스 크림 100mL×2">
+            <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.3-4.4-7.3-10.1A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.3 2.6c0 5.7-7.3 10.1-7.3 10.1Z"/></svg>
+          </button>
+        </div>
+        <div class="body">
+          <p class="cat">스킨케어<i>네이버 제휴</i></p>
+          <h3 class="name">닥터지 배리어.D 인텐스 크림 100mL×2</h3>
+          <p class="price"><strong>32,000원</strong><span class="drop">57%↓ 참고</span></p>
+          <p class="price-note">가격·재고는 판매처 확인</p>
+          <p class="why">무향 고보습 장벽 크림 100mL 듀오. 닥터지 공식 스토어 무료배송(평점 4.91 · 리뷰 9,562건 · 2026-12-26 확인, 최근 1주 261명 구매).</p>
+          <p class="cta"><span>보러가기</span><span class="arr" aria-hidden="true">↗</span></p>
+        </div>
+        <a class="hit" href="https://naver.me/GntBl1Jt" target="_blank" rel="noopener sponsored" aria-label="닥터지 배리어.D 인텐스 크림 100mL×2 — 네이버쇼핑에서 보기 (새 창)"></a>
+      </article>
+
+      <!-- TS-02 -->
+      <article class="card" data-id="drg-red-blemish" data-cat="스킨케어"
+        data-q="닥터지 레드 블레미쉬 수딩 크림 EX 70mL×2 스킨케어 크림 진정 수분 튜브 젤 drg red blemish">
+        <div class="tile icon">
+          <img src="assets/sample-bottles.png" alt="수딩 크림 참고 이미지" width="117" height="117" loading="lazy" decoding="async">
+          <span class="code">TS-02</span>
+          <span class="img-note">참고 이미지</span>
+          <button class="wish" type="button" data-wish="drg-red-blemish" aria-pressed="false" aria-label="찜하기: 닥터지 레드 블레미쉬 수딩 크림 EX 70mL×2">
+            <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.3-4.4-7.3-10.1A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.3 2.6c0 5.7-7.3 10.1-7.3 10.1Z"/></svg>
+          </button>
+        </div>
+        <div class="body">
+          <p class="cat">스킨케어<i>네이버 제휴</i></p>
+          <h3 class="name">닥터지 레드 블레미쉬 수딩 크림 EX 70mL×2</h3>
+          <p class="price"><strong>38,400원</strong><span class="drop">49%↓ 참고</span></p>
+          <p class="price-note">가격·재고는 판매처 확인</p>
+          <p class="why">산뜻한 젤 타입 튜브형 진정 수분 크림 듀오. 닥터지 공식 스토어(평점 4.92 · 리뷰 3,542건 · 2026-12-25 확인, 최근 1주 445명 구매).</p>
+          <p class="cta"><span>보러가기</span><span class="arr" aria-hidden="true">↗</span></p>
+        </div>
+        <a class="hit" href="https://naver.me/G8fFLTpb" target="_blank" rel="noopener sponsored" aria-label="닥터지 레드 블레미쉬 수딩 크림 EX 70mL×2 — 네이버쇼핑에서 보기 (새 창)"></a>
+      </article>
+
+      <!-- TS-03 -->
+      <article class="card" data-id="sk-toner-serum" data-cat="스킨케어"
+        data-q="아누아 PDRN 히알루론산 캡슐 세럼 1+1 스킨케어 세럼 수분 보습 앰플 anua">
+        <div class="tile icon">
+          <img src="assets/pump-bottle.png" alt="캡슐 세럼 참고 이미지" width="117" height="117" loading="lazy" decoding="async">
+          <span class="code">TS-03</span>
+          <span class="img-note">참고 이미지</span>
+          <button class="wish" type="button" data-wish="sk-toner-serum" aria-pressed="false" aria-label="찜하기: 아누아 PDRN 히알루론산 캡슐 세럼 1+1">
+            <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.3-4.4-7.3-10.1A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.3 2.6c0 5.7-7.3 10.1-7.3 10.1Z"/></svg>
+          </button>
+        </div>
+        <div class="body">
+          <p class="cat">스킨케어<i>네이버 제휴</i></p>
+          <h3 class="name">아누아 PDRN 히알루론산 캡슐 세럼 1+1</h3>
+          <p class="price approx"><strong>약 2~4만 원대</strong></p>
+          <p class="price-note">가격·재고는 판매처 확인</p>
+          <p class="why">30mL 2개 구성의 수분·보습 세럼. 아누아 공식 스토어(평점 4.8 · 리뷰 10,869건 · 2026-12-25 확인).</p>
+          <p class="cta"><span>보러가기</span><span class="arr" aria-hidden="true">↗</span></p>
+        </div>
+        <a class="hit" href="https://naver.me/GO6lAE2i" target="_blank" rel="noopener sponsored" aria-label="아누아 PDRN 히알루론산 캡슐 세럼 1+1 — 네이버쇼핑에서 보기 (새 창)"></a>
+      </article>
+
+      <!-- TS-04 -->
+      <article class="card" data-id="fw-jacket" data-cat="데일리룩"
+        data-q="스파오 파스텔 푸퍼 SPJPG4TG11 데일리룩 패딩 자켓 점퍼 숏푸퍼 겨울 spao">
+        <div class="tile icon">
+          <img src="assets/denim-jacket.png" alt="파스텔 푸퍼 참고 이미지" width="117" height="117" loading="lazy" decoding="async">
+          <span class="code">TS-04</span>
+          <span class="img-note">참고 이미지</span>
+          <button class="wish" type="button" data-wish="fw-jacket" aria-pressed="false" aria-label="찜하기: 스파오 파스텔 푸퍼 (SPJPG4TG11)">
+            <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.3-4.4-7.3-10.1A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.3 2.6c0 5.7-7.3 10.1-7.3 10.1Z"/></svg>
+          </button>
+        </div>
+        <div class="body">
+          <p class="cat">데일리룩<i>네이버 제휴</i></p>
+          <h3 class="name">스파오 파스텔 푸퍼 (SPJPG4TG11)</h3>
+          <p class="price approx"><strong>약 5~7만 원대</strong></p>
+          <p class="price-note">가격·재고는 판매처 확인</p>
+          <p class="why">가볍고 폭신한 파스텔 숏푸퍼. SPAO 공식 스토어 N배송(평점 4.84 · 리뷰 4,200건 · 2026-12-25 확인).</p>
+          <p class="cta"><span>보러가기</span><span class="arr" aria-hidden="true">↗</span></p>
+        </div>
+        <a class="hit" href="https://naver.me/F3E4tXFK" target="_blank" rel="noopener sponsored" aria-label="스파오 파스텔 푸퍼 (SPJPG4TG11) — 네이버쇼핑에서 보기 (새 창)"></a>
+      </article>
+
+      <!-- TS-05 -->
+      <article class="card" data-id="apple-airpods-pro3" data-cat="디지털·테크"
+        data-q="애플 에어팟 프로 3 MFHP4KH/A 디지털·테크 이어폰 무선 노이즈캔슬링 블루투스 apple airpods pro">
+        <div class="tile icon">
+          <img src="assets/earbuds.png" alt="에어팟 프로 3 참고 이미지" width="117" height="117" loading="lazy" decoding="async">
+          <span class="code">TS-05</span>
+          <span class="img-note">참고 이미지</span>
+          <button class="wish" type="button" data-wish="apple-airpods-pro3" aria-pressed="false" aria-label="찜하기: 애플 에어팟 프로 3 (MFHP4KH/A)">
+            <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.3-4.4-7.3-10.1A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.3 2.6c0 5.7-7.3 10.1-7.3 10.1Z"/></svg>
+          </button>
+        </div>
+        <div class="body">
+          <p class="cat">디지털·테크<i>네이버 제휴</i></p>
+          <h3 class="name">애플 에어팟 프로 3 (MFHP4KH/A)</h3>
+          <p class="price"><strong>341,820원</strong><span class="drop">7%↓ 참고</span></p>
+          <p class="price-note">가격·재고는 판매처 확인</p>
+          <p class="why">애플 공식 브랜드스토어 무료배송. 평점 4.92 · 리뷰 18,004건의 베스트셀러 노캔 무선 이어폰(2026-12-25 확인).</p>
+          <p class="cta"><span>보러가기</span><span class="arr" aria-hidden="true">↗</span></p>
+        </div>
+        <a class="hit" href="https://naver.me/5nhtYBqW" target="_blank" rel="noopener sponsored" aria-label="애플 에어팟 프로 3 (MFHP4KH/A) — 네이버쇼핑에서 보기 (새 창)"></a>
+      </article>
+
+      <!-- TS-06 -->
+      <article class="card" data-id="samsung-s26-256" data-cat="디지털·테크"
+        data-q="삼성 갤럭시 S26 256GB 자급제 디지털·테크 스마트폰 휴대폰 sm-s942n samsung galaxy">
+        <div class="tile icon">
+          <img src="assets/smartphone.png" alt="갤럭시 S26 참고 이미지" width="117" height="117" loading="lazy" decoding="async">
+          <span class="code">TS-06</span>
+          <span class="img-note">참고 이미지</span>
+          <button class="wish" type="button" data-wish="samsung-s26-256" aria-pressed="false" aria-label="찜하기: 삼성 갤럭시 S26 256GB 자급제">
+            <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.3-4.4-7.3-10.1A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.3 2.6c0 5.7-7.3 10.1-7.3 10.1Z"/></svg>
+          </button>
+        </div>
+        <div class="body">
+          <p class="cat">디지털·테크<i>네이버 제휴</i></p>
+          <h3 class="name">삼성 갤럭시 S26 256GB 자급제</h3>
+          <p class="price"><strong>1,369,980원</strong><span class="drop">2%↓ 참고</span></p>
+          <p class="price-note">가격·재고는 판매처 확인</p>
+          <p class="why">삼성전자 공식파트너 쇼마젠시 무료배송. 평점 4.94 · 리뷰 12,033건(SM-S942N · 2026-12-25 확인).</p>
+          <p class="cta"><span>보러가기</span><span class="arr" aria-hidden="true">↗</span></p>
+        </div>
+        <a class="hit" href="https://naver.me/Gowdkg28" target="_blank" rel="noopener sponsored" aria-label="삼성 갤럭시 S26 256GB 자급제 — 네이버쇼핑에서 보기 (새 창)"></a>
+      </article>
+
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <h3 id="emptyTitle">찾는 아이템이 없어요</h3>
+      <p id="emptySub">다른 검색어로 찾아보거나 전체 셀렉트를 둘러보세요.</p>
+      <button type="button" class="btn" id="emptyReset">전체 셀렉트 보기</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-brand">태비 셀렉트<span class="dot">.</span> · @ilme.orinote</p>
+    <a class="foot-ig" href="https://www.instagram.com/ilme.orinote/" target="_blank" rel="noopener noreferrer">
+      <svg class="glyph" aria-hidden="true"><use href="#i-ig"></use></svg>
+      <span>인스타그램 @ilme.orinote</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+    <p class="foot-note">가격·할인율·배송 정보는 기재일 확인 기준이며 수시로 변동될 수 있습니다.</p>
+    <p class="foot-note">제휴 링크를 통한 구매 시 일정액의 수수료를 받을 수 있으며, 구매 가격에는 영향을 주지 않습니다.</p>
+    <p class="foot-copy">© 2026 태비 셀렉트. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var WISH_KEY = 'tabi-select-web-wish-v1';
+  var TAB_WISH = '찜한 상품';
+  var TABS = [
+    { id: '전체', label: '전체' },
+    { id: '스킨케어', label: '스킨케어' },
+    { id: '데일리룩', label: '데일리룩' },
+    { id: '디지털·테크', label: '디지털·테크' },
+    { id: TAB_WISH, label: '찜한 상품', heart: true }
+  ];
+
+  var grid = document.getElementById('grid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var tabsEl = document.getElementById('tabs');
+  var qInput = document.getElementById('q');
+  var qClear = document.getElementById('qClear');
+  var emptyBox = document.getElementById('empty');
+  var emptyTitle = document.getElementById('emptyTitle');
+  var emptySub = document.getElementById('emptySub');
+  var emptyReset = document.getElementById('emptyReset');
+  var resultCount = document.getElementById('resultCount');
+
+  var state = { tab: '전체', q: '' };
+  var wish = loadWish();
+  var tabBtns = {};
+
+  function loadWish() {
+    try {
+      var raw = localStorage.getItem(WISH_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (id) { return typeof id === 'string'; });
+    } catch (e) { return []; }
+  }
+  function saveWish() {
+    try { localStorage.setItem(WISH_KEY, JSON.stringify(wish)); } catch (e) {}
+  }
+  function hasWish(id) { return wish.indexOf(id) !== -1; }
+
+  function countFor(tabId) {
+    if (tabId === '전체') return cards.length;
+    if (tabId === TAB_WISH) return cards.filter(function (c) { return hasWish(c.getAttribute('data-id')); }).length;
+    return cards.filter(function (c) { return c.getAttribute('data-cat') === tabId; }).length;
+  }
+
+  function buildTabs() {
+    var frag = document.createDocumentFragment();
+    TABS.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab';
+      b.setAttribute('data-tab', t.id);
+      b.setAttribute('aria-pressed', t.id === state.tab ? 'true' : 'false');
+      if (t.heart) {
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'glyph');
+        svg.setAttribute('aria-hidden', 'true');
+        var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', '#i-heart-sm');
+        svg.appendChild(use);
+        b.appendChild(svg);
+      }
+      var lbl = document.createElement('span');
+      lbl.textContent = t.label;
+      b.appendChild(lbl);
+      var n = document.createElement('span');
+      n.className = 'n';
+      n.setAttribute('data-count', t.id);
+      b.appendChild(n);
+      b.addEventListener('click', function () { state.tab = t.id; syncTabs(); render(); });
+      tabBtns[t.id] = b;
+      frag.appendChild(b);
+    });
+    tabsEl.appendChild(frag);
+  }
+
+  function syncTabs() {
+    Object.keys(tabBtns).forEach(function (id) {
+      tabBtns[id].setAttribute('aria-pressed', id === state.tab ? 'true' : 'false');
+    });
+    TABS.forEach(function (t) {
+      var n = tabsEl.querySelector('[data-count="' + t.id + '"]');
+      if (n) n.textContent = countFor(t.id);
+    });
+  }
+
+  function tokens() {
+    return state.q.toLowerCase().split(/\s+/).filter(function (x) { return x.length > 0; });
+  }
+
+  function matches(card, tk) {
+    var id = card.getAttribute('data-id');
+    var cat = card.getAttribute('data-cat');
+    if (state.tab === TAB_WISH) {
+      if (!hasWish(id)) return false;
+    } else if (state.tab !== '전체' && cat !== state.tab) {
+      return false;
+    }
+    if (tk.length === 0) return true;
+    var hay = ((card.getAttribute('data-q') || '') + ' ' + (card.textContent || '')).toLowerCase();
+    for (var i = 0; i < tk.length; i++) {
+      if (hay.indexOf(tk[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function render() {
+    var tk = tokens();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = matches(card, tk);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+
+    var label = state.tab === '전체' ? '전체' : state.tab;
+    if (state.q) label = '“' + state.q + '” · ' + label;
+    resultCount.textContent = label + ' ' + shown + '개';
+
+    if (shown === 0) {
+      emptyBox.hidden = false;
+      if (state.tab === TAB_WISH && !state.q && wish.length === 0) {
+        emptyTitle.textContent = '아직 찜한 상품이 없어요';
+        emptySub.textContent = '마음에 드는 상품 카드의 ♥를 눌러 담아 보세요. 이 브라우저에만 저장돼요.';
+      } else if (state.tab === TAB_WISH && !state.q) {
+        emptyTitle.textContent = '찜한 상품이 없어요';
+        emptySub.textContent = '전체 셀렉트에서 마음에 드는 상품을 찾아 ♥를 눌러 보세요.';
+      } else {
+        emptyTitle.textContent = '찾는 아이템이 없어요';
+        emptySub.textContent = '다른 검색어로 찾아보거나 전체 셀렉트를 둘러보세요.';
+      }
+    } else {
+      emptyBox.hidden = true;
+    }
+    syncTabs();
+  }
+
+  function syncWishButtons() {
+    var btns = document.querySelectorAll('.wish');
+    Array.prototype.forEach.call(btns, function (b) {
+      var id = b.getAttribute('data-wish');
+      var on = hasWish(id);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var name = b.getAttribute('aria-label').replace(/^찜하기: |^찜 해제: /, '');
+      b.setAttribute('aria-label', (on ? '찜 해제: ' : '찜하기: ') + name);
+    });
+  }
+
+  grid.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.wish') : null;
+    if (!btn) return;
+    ev.preventDefault();
+    var id = btn.getAttribute('data-wish');
+    var idx = wish.indexOf(id);
+    if (idx === -1) wish.push(id); else wish.splice(idx, 1);
+    saveWish();
+    syncWishButtons();
+    render();
+  });
+
+  qInput.addEventListener('input', function () {
+    state.q = qInput.value.trim();
+    qClear.hidden = qInput.value.length === 0;
+    render();
+  });
+  qInput.addEventListener('search', function () {
+    state.q = qInput.value.trim();
+    qClear.hidden = qInput.value.length === 0;
+    render();
+  });
+  qClear.addEventListener('click', function () {
+    qInput.value = '';
+    state.q = '';
+    qClear.hidden = true;
+    qInput.focus();
+    render();
+  });
+  emptyReset.addEventListener('click', function () {
+    state.tab = '전체';
+    state.q = '';
+    qInput.value = '';
+    qClear.hidden = true;
+    render();
+  });
+
+  buildTabs();
+  syncWishButtons();
+  render();
+})();
+</script>
+</body>
+</html>
