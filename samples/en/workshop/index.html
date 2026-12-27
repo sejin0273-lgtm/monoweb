@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Afternoon Clay | Pottery Studio Classes in Mangwon-dong, Seoul</title>
+  <meta name="description" content="Shaped by hand, a slower afternoon. Small-group pottery classes for first-timers and returning makers at Afternoon Clay, a little studio in Mangwon-dong, Mapo-gu, Seoul." />
+  <meta property="og:title" content="Afternoon Clay | Pottery Studio Classes in Mangwon-dong, Seoul" />
+  <meta property="og:description" content="Small-group pottery classes, paced at your own rhythm — from a one-day wheel session to the mini moon jar and a 4-week course. Concept demo site by MONOWEB." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sejin0273-lgtm.github.io/monoweb/samples/en/workshop/" />
+  <meta property="og:image" content="https://sejin0273-lgtm.github.io/monoweb/samples/assets/workshop-hero.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sejin0273-lgtm.github.io/monoweb/samples/assets/workshop-hero.webp" />
+  <meta name="theme-color" content="#F8F4EE" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23A65A3E'/%3E%3Cpath d='M16 42c0-11 7-20 16-20s16 9 16 20c0 4-7 6-16 6s-16-2-16-6z' fill='%23F8F4EE'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --linen: #F8F4EE;
+      --linen-deep: #EFE7DC;
+      --paper: #FFFDF9;
+      --clay: #A65A3E;
+      --clay-dark: #8A4630;
+      --clay-soft: #EAD9CB;
+      --umber: #2A211B;
+      --umber-soft: #3A2E26;
+      --muted: #6E6055;
+      --line: rgba(42, 33, 27, 0.14);
+      --line-strong: rgba(42, 33, 27, 0.28);
+      --serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --pill: 999px;
+      --shadow-soft: 0 18px 50px -24px rgba(42, 33, 27, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--linen);
+      color: var(--umber);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: normal;
+      overflow-wrap: break-word;
+      overflow-x: hidden;
+      font-variant-numeric: lining-nums;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; font-size: 100%; }
+    img { max-width: 100%; display: block; }
+    :focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; border-radius: 4px; }
+
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(248, 244, 238, 0.9);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+    .brand-name { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; letter-spacing: 0.02em; line-height: 1; }
+    .brand-sub { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .nav-desktop { display: flex; align-items: center; gap: 28px; }
+    .nav-desktop a { font-size: 0.92rem; color: var(--umber); opacity: 0.82; transition: opacity 0.2s, color 0.2s; position: relative; }
+    .nav-desktop a:hover { opacity: 1; color: var(--clay); }
+    .nav-desktop .nav-cta {
+      background: var(--clay); color: #FFFDF9; padding: 11px 20px; border-radius: var(--pill); border: 0; cursor: pointer;
+      font-weight: 600; font-size: 0.92rem; opacity: 1; transition: background 0.2s, transform 0.2s;
+    }
+    .nav-desktop .nav-cta:hover { background: var(--clay-dark); color: #FFFDF9; transform: translateY(-1px); }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; flex: none; border: 1px solid var(--line-strong); background: transparent;
+      border-radius: 12px; cursor: pointer; align-items: center; justify-content: center; flex-direction: column; gap: 5px; padding: 0;
+    }
+    .menu-toggle span { display: block; width: 18px; height: 1.5px; background: var(--umber); transition: transform 0.25s, opacity 0.2s; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-nav {
+      display: none; position: fixed; left: 0; right: 0; top: 72px; bottom: 0; z-index: 85;
+      background: var(--linen); padding: 28px 24px 40px; flex-direction: column; gap: 6px;
+      border-top: 1px solid var(--line); overflow-y: auto;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-family: var(--serif); font-weight: 600; font-size: 1.55rem; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+    .mobile-nav .mobile-cta { margin-top: 22px; background: var(--clay); color: #FFFDF9; text-align: center; border-radius: var(--pill); font-family: var(--sans); font-size: 1rem; font-weight: 600; border: 0; padding: 15px; cursor: pointer; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 15px 28px; border-radius: var(--pill); font-weight: 600; font-size: 0.98rem;
+      border: 1px solid transparent; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+      text-align: center;
+    }
+    .btn-primary { background: var(--clay); color: #FFFDF9; }
+    .btn-primary:hover { background: var(--clay-dark); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--umber); }
+    .btn-ghost:hover { border-color: var(--umber); background: rgba(42, 33, 27, 0.04); }
+    .btn-block { width: 100%; }
+
+    /* Hero */
+    .hero { padding: 64px 0 96px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 64px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay); font-weight: 600; margin: 0 0 22px; }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--clay); display: inline-block; flex: none; }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 600; font-size: clamp(2.9rem, 5.6vw, 4.7rem);
+      line-height: 1.06; margin: 0 0 24px; letter-spacing: -0.005em;
+    }
+    .hero h1 em { font-style: normal; color: var(--clay); }
+    .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 30em; margin: 0 0 36px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 38px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.88rem; color: var(--muted); padding-top: 22px; border-top: 1px solid var(--line); }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-meta svg { width: 15px; height: 15px; flex: none; color: var(--clay); }
+    .hero-visual { position: relative; }
+    .hero-figure { margin: 0; position: relative; border-radius: 240px 240px 24px 24px; overflow: hidden; box-shadow: var(--shadow-soft); background: var(--clay-soft); }
+    .hero-figure img { width: 100%; height: auto; aspect-ratio: 1 / 1.08; object-fit: cover; }
+    .hero-figure::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(255, 253, 249, 0.35); pointer-events: none; }
+    .hero-badge {
+      position: absolute; left: -18px; bottom: 34px; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 16px; padding: 14px 18px; box-shadow: var(--shadow-soft); display: flex; align-items: center; gap: 12px; max-width: 270px;
+    }
+    .hero-badge-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--clay-soft); color: var(--clay); display: grid; place-items: center; flex: none; }
+    .hero-badge strong { display: block; font-family: var(--serif); font-size: 1.16rem; line-height: 1.15; }
+    .hero-badge span { font-size: 0.78rem; color: var(--muted); }
+    .hero-stamp {
+      position: absolute; top: 26px; right: -10px; width: 92px; height: 92px; border-radius: 50%;
+      background: var(--umber); color: var(--linen); display: grid; place-items: center; text-align: center;
+      font-family: var(--serif); font-weight: 600; font-size: 0.82rem; line-height: 1.12; letter-spacing: 0.06em; padding: 8px;
+      box-shadow: 0 10px 24px -10px rgba(42, 33, 27, 0.5);
+    }
+
+    /* Sections */
+    section { position: relative; }
+    .section-pad { padding: 100px 0; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+    .section-head .eyebrow { margin-bottom: 14px; }
+    .section-title { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 3.8vw, 3.1rem); line-height: 1.12; margin: 0; letter-spacing: -0.005em; }
+    .section-lead { color: var(--muted); max-width: 34em; margin: 14px 0 0; font-size: 1rem; }
+
+    /* Classes */
+    .classes { background: var(--linen-deep); }
+    .class-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .class-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px 24px 24px;
+      display: flex; flex-direction: column; position: relative; transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .class-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+    .class-card.featured { border-color: var(--clay); box-shadow: 0 16px 40px -26px rgba(166, 90, 62, 0.6); }
+    .class-tag { display: inline-flex; align-self: flex-start; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; padding: 6px 11px; border-radius: var(--pill); background: var(--clay-soft); color: var(--clay-dark); margin-bottom: 18px; }
+    .class-card.featured .class-tag { background: var(--clay); color: #FFFDF9; }
+    .class-card h3 { font-family: var(--serif); font-size: 1.44rem; font-weight: 600; line-height: 1.16; margin: 0 0 8px; }
+    .class-time { font-size: 0.82rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+    .class-time svg { width: 14px; height: 14px; }
+    .class-desc { font-size: 0.9rem; color: var(--muted); margin: 0 0 24px; flex: 1; }
+    .class-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; padding-top: 18px; border-top: 1px dashed var(--line-strong); margin-bottom: 18px; }
+    .class-price strong { font-family: var(--serif); font-size: 1.8rem; color: var(--clay); font-weight: 600; letter-spacing: -0.01em; line-height: 1; }
+    .class-price small { font-size: 0.74rem; color: var(--muted); }
+    .class-note { text-align: center; font-size: 0.86rem; color: var(--muted); margin: 26px 0 0; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: start; }
+    .about-copy p { color: var(--muted); margin: 0 0 18px; font-size: 1rem; }
+    .about-copy p:first-of-type { font-size: 1.2rem; color: var(--umber); font-family: var(--serif); line-height: 1.5; }
+    .pull-quote { margin: 30px 0 0; padding: 22px 26px; border-left: 2px solid var(--clay); background: var(--paper); border-radius: 0 16px 16px 0; font-family: var(--serif); font-size: 1.22rem; line-height: 1.42; }
+    .pull-quote cite { display: block; margin-top: 10px; font-style: normal; font-family: var(--sans); font-size: 0.82rem; color: var(--muted); }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .metric { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 26px 22px; }
+    .metric strong { display: block; font-family: var(--serif); font-size: clamp(2rem, 3.2vw, 2.6rem); color: var(--clay); line-height: 1; margin-bottom: 8px; font-weight: 600; }
+    .metric span { font-size: 0.84rem; color: var(--muted); }
+
+    /* Process */
+    .process { margin-top: 84px; padding-top: 64px; border-top: 1px solid var(--line); }
+    .process-title { font-family: var(--serif); font-size: clamp(1.7rem, 2.8vw, 2.2rem); line-height: 1.15; margin: 0 0 36px; font-weight: 600; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+    .step { position: relative; padding: 24px 20px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-md); }
+    .step-num { font-family: var(--serif); font-size: 1rem; font-weight: 600; color: var(--clay); letter-spacing: 0.1em; margin-bottom: 12px; display: block; }
+    .step h4 { font-family: var(--serif); font-size: 1.32rem; margin: 0 0 6px; font-weight: 600; line-height: 1.15; }
+    .step p { font-size: 0.86rem; color: var(--muted); margin: 0; }
+    .step:not(:last-child)::after {
+      content: "→"; position: absolute; top: 50%; right: -16px; transform: translateY(-50%);
+      color: var(--clay); font-size: 0.95rem; width: 14px; text-align: center;
+    }
+
+    /* Reviews */
+    .reviews { background: var(--umber); color: var(--linen); }
+    .reviews .eyebrow { color: #D7A588; }
+    .reviews .eyebrow::before { background: #D7A588; }
+    .reviews .section-lead { color: rgba(248, 244, 238, 0.68); }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review-card { background: var(--umber-soft); border: 1px solid rgba(248, 244, 238, 0.12); border-radius: var(--radius-lg); padding: 30px 26px; display: flex; flex-direction: column; }
+    .stars { color: #E2B08F; letter-spacing: 0.18em; font-size: 0.86rem; margin-bottom: 16px; }
+    .review-card p { font-family: var(--serif); font-size: 1.2rem; line-height: 1.46; margin: 0 0 26px; flex: 1; color: rgba(248, 244, 238, 0.93); }
+    .review-who { font-size: 0.84rem; color: rgba(248, 244, 238, 0.62); border-top: 1px solid rgba(248, 244, 238, 0.12); padding-top: 16px; }
+    .review-who strong { color: var(--linen); font-weight: 600; margin-right: 6px; }
+
+    /* FAQ */
+    .faq-wrap { max-width: 820px; margin: 0 auto; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; transition: border-color 0.2s; }
+    .faq-item.open { border-color: var(--clay); }
+    .faq-q {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding: 22px 24px; background: transparent; border: 0; cursor: pointer; text-align: left;
+      font-weight: 600; font-size: 1rem; line-height: 1.45;
+    }
+    .faq-q .q-mark { color: var(--clay); font-family: var(--serif); font-weight: 600; margin-right: 8px; }
+    .faq-icon { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; flex: none; transition: transform 0.3s, background 0.2s, border-color 0.2s; position: relative; }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; background: var(--clay); transition: transform 0.3s; }
+    .faq-icon::before { width: 11px; height: 1.5px; }
+    .faq-icon::after { width: 1.5px; height: 11px; }
+    .faq-item.open .faq-icon { background: var(--clay); border-color: var(--clay); }
+    .faq-item.open .faq-icon::before, .faq-item.open .faq-icon::after { background: #FFFDF9; }
+    .faq-item.open .faq-icon::after { transform: rotate(90deg); }
+    .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+    .faq-a > div { overflow: hidden; }
+    .faq-a p { margin: 0; padding: 0 24px 24px 24px; color: var(--muted); font-size: 0.94rem; line-height: 1.7; }
+
+    /* Visit */
+    .visit { background: var(--linen-deep); }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+    .visit-card { background: var(--umber); color: var(--linen); border-radius: var(--radius-lg); padding: 40px 36px; display: flex; flex-direction: column; }
+    .visit-card .eyebrow { color: #D7A588; margin-bottom: 16px; }
+    .visit-card .eyebrow::before { background: #D7A588; }
+    .visit-card h2 { font-family: var(--serif); font-size: clamp(2rem, 3.2vw, 2.6rem); line-height: 1.08; margin: 0 0 8px; font-weight: 600; }
+    .visit-card .visit-sub { color: rgba(248, 244, 238, 0.66); font-size: 0.92rem; margin: 0 0 28px; }
+    .info-rows { list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-direction: column; }
+    .info-rows li { display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid rgba(248, 244, 238, 0.14); font-size: 0.93rem; }
+    .info-rows li:last-child { border-bottom: 1px solid rgba(248, 244, 238, 0.14); }
+    .info-rows .k { width: 108px; flex: none; color: rgba(248, 244, 238, 0.55); font-size: 0.8rem; letter-spacing: 0.04em; }
+    .info-rows .v { color: rgba(248, 244, 238, 0.94); }
+    .visit-card .btn-primary { margin-top: auto; align-self: flex-start; }
+    .map-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column; }
+    .map-illustration { flex: 1; border-radius: 16px; overflow: hidden; background: #EDE4D8; min-height: 280px; position: relative; }
+    .map-illustration svg { width: 100%; height: 100%; display: block; position: absolute; inset: 0; }
+    .map-caption { display: flex; justify-content: space-between; gap: 12px; font-size: 0.82rem; color: var(--muted); padding-top: 16px; flex-wrap: wrap; }
+
+    /* Footer */
+    .site-footer { background: var(--umber); color: rgba(248, 244, 238, 0.72); padding: 56px 0 104px; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; padding-bottom: 32px; border-bottom: 1px solid rgba(248, 244, 238, 0.14); }
+    .footer-brand-name { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; color: var(--linen); margin: 0 0 4px; letter-spacing: 0.02em; }
+    .footer-tagline { font-size: 0.86rem; margin: 0; color: rgba(248, 244, 238, 0.6); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.86rem; }
+    .footer-links a:hover { color: var(--linen); }
+    .footer-note { padding-top: 26px; font-size: 0.8rem; line-height: 1.7; color: rgba(248, 244, 238, 0.55); display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+    .footer-demo { color: rgba(248, 244, 238, 0.8); }
+
+    /* Floating badge: back to MONOWEB + KR/EN switch */
+    .floating-badge {
+      position: fixed; left: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 80;
+      display: inline-flex; align-items: center; padding: 4px; border-radius: var(--pill);
+      background: var(--umber); color: var(--linen);
+      box-shadow: 0 12px 30px -10px rgba(42, 33, 27, 0.55); border: 1px solid rgba(248, 244, 238, 0.16);
+      font-weight: 600; font-size: 0.84rem; line-height: 1; white-space: nowrap;
+    }
+    .floating-badge a, .floating-badge .badge-active {
+      display: inline-flex; align-items: center; min-height: 38px; color: var(--linen);
+      transition: color 0.2s, background 0.2s;
+    }
+    .floating-badge .badge-back { padding: 0 11px 0 14px; letter-spacing: 0.01em; }
+    .floating-badge .badge-back:hover { color: #E9C2A8; }
+    .floating-badge .badge-sep { width: 1px; height: 18px; background: rgba(248, 244, 238, 0.24); flex: none; }
+    .floating-badge .badge-lang { padding: 0 10px; font-size: 0.74rem; letter-spacing: 0.08em; color: rgba(248, 244, 238, 0.62); }
+    .floating-badge a.badge-lang:hover { color: var(--linen); }
+    .floating-badge .badge-active { background: var(--clay); color: #FFFDF9; border-radius: var(--pill); padding: 0 12px; font-size: 0.74rem; letter-spacing: 0.08em; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200; background: rgba(42, 33, 27, 0.55);
+      -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--paper); border-radius: var(--radius-lg); width: 100%; max-width: 540px;
+      max-height: 92vh; overflow-y: auto; padding: 34px 32px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.4);
+      position: relative; animation: modal-in 0.25s ease;
+    }
+    @keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 1.15rem; line-height: 1;
+      display: grid; place-items: center; color: var(--muted);
+    }
+    .modal-close:hover { border-color: var(--umber); color: var(--umber); }
+    .modal .eyebrow { margin-bottom: 10px; }
+    .modal h2 { font-family: var(--serif); font-size: 1.95rem; line-height: 1.1; margin: 0 0 6px; font-weight: 600; }
+    .modal-desc { font-size: 0.9rem; color: var(--muted); margin: 0 0 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: var(--umber); }
+    .field label .req { color: var(--clay); margin-left: 3px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px;
+      background: #fff; font-size: 0.94rem; transition: border-color 0.2s, box-shadow 0.2s; appearance: none;
+    }
+    .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%236E6055' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--clay); box-shadow: 0 0 0 3px rgba(166, 90, 62, 0.14); }
+    .field-err { display: none; font-size: 0.78rem; line-height: 1.4; color: #B3402A; margin: 0; }
+    .field.invalid .field-err { display: block; }
+    .field.invalid input, .field.invalid select { border-color: #B3402A; }
+    .field.invalid input:focus, .field.invalid select:focus { box-shadow: 0 0 0 3px rgba(179, 64, 42, 0.14); }
+    .form-foot { margin-top: 22px; }
+    .form-notice { font-size: 0.78rem; color: var(--muted); text-align: center; margin: 14px 0 0; line-height: 1.55; }
+    .success { display: none; text-align: center; padding: 12px 0 4px; }
+    .success.show { display: block; }
+    .success-icon { width: 62px; height: 62px; border-radius: 50%; background: var(--clay-soft); color: var(--clay); display: grid; place-items: center; margin: 0 auto 20px; font-size: 1.6rem; }
+    .success h3 { font-family: var(--serif); font-size: 1.65rem; line-height: 1.1; margin: 0 0 10px; font-weight: 600; }
+    .success p { font-size: 0.92rem; color: var(--muted); margin: 0 0 20px; }
+    .summary-box { background: var(--linen); border-radius: 14px; padding: 18px 20px; text-align: left; margin: 0 0 20px; }
+    .summary-box div { display: flex; justify-content: space-between; gap: 14px; font-size: 0.88rem; padding: 6px 0; }
+    .summary-box dt { color: var(--muted); }
+    .summary-box dd { margin: 0; font-weight: 600; text-align: right; }
+    .summary-box dl { margin: 0; }
+    .demo-pill { display: inline-block; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--clay-soft); color: var(--clay-dark); padding: 6px 12px; border-radius: var(--pill); margin-bottom: 14px; font-weight: 700; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .class-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .hero-grid { gap: 40px; }
+      .about-grid { gap: 40px; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step:nth-child(2)::after { display: none; }
+    }
+    @media (max-width: 860px) {
+      .nav-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero { padding: 40px 0 68px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { max-width: 520px; width: 100%; margin: 0 auto; }
+      .hero-figure { border-radius: 200px 200px 22px 22px; }
+      .hero-badge { left: 10px; bottom: 16px; }
+      .hero-stamp { right: 4px; top: 14px; width: 80px; height: 80px; font-size: 0.76rem; }
+      .section-pad { padding: 72px 0; }
+      .section-head { margin-bottom: 34px; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .process { margin-top: 56px; padding-top: 44px; }
+      .review-grid { grid-template-columns: 1fr; }
+      .visit-grid { grid-template-columns: 1fr; }
+      .map-illustration { min-height: 220px; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 18px; }
+      .eyebrow { font-size: 0.72rem; letter-spacing: 0.1em; }
+      .class-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .step::after { display: none !important; }
+      .hero h1 { font-size: 2.65rem; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .hero-stamp { display: none; }
+      .hero-badge { left: 8px; right: 8px; max-width: none; bottom: 12px; padding: 12px 14px; }
+      .hero-figure img { aspect-ratio: 1 / 1.04; }
+      .metrics { gap: 12px; }
+      .metric { padding: 20px 16px; }
+      .visit-card { padding: 30px 24px; }
+      .info-rows .k { width: 92px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .modal { padding: 28px 20px 24px; border-radius: 20px; }
+      .faq-q { padding: 18px 16px; font-size: 0.95rem; }
+      .faq-a p { padding: 0 16px 20px 16px; }
+      .site-footer { padding-bottom: 92px; }
+      .floating-badge { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); font-size: 0.8rem; }
+      .floating-badge a, .floating-badge .badge-active { min-height: 36px; }
+      .floating-badge .badge-back { padding: 0 9px 0 12px; }
+    }
+    @media (max-width: 400px) {
+      .brand-sub { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Afternoon Clay — back to top">
+        <span class="brand-name">Afternoon Clay</span>
+        <span class="brand-sub">Pottery Studio</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main menu">
+        <a href="#classes">Classes</a>
+        <a href="#about">Our Studio</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#visit">Visit</a>
+        <button type="button" class="nav-cta js-open-modal">Book a Class</button>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile menu">
+    <a href="#classes">Classes</a>
+    <a href="#about">Our Studio</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#visit">Visit</a>
+    <button type="button" class="mobile-cta js-open-modal">Book a Class</button>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Mangwon-dong, Seoul · Pottery Studio</p>
+          <h1>Shaped by hand,<br /><em>a slower afternoon</em></h1>
+          <p class="hero-sub">Never touched clay before? You are exactly who we made this for. Small-group pottery classes, paced so you can take your time.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary js-open-modal">Book a Class</button>
+            <a href="#classes" class="btn btn-ghost">Explore Classes</a>
+          </div>
+          <div class="hero-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              Mangwon-dong, Mapo-gu, Seoul
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+              Tue–Sun 11:00–19:00 · Closed Mondays
+            </span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <figure class="hero-figure">
+            <img src="../../assets/workshop-hero.webp" width="960" height="960" alt="Hands shaping clay on a pottery wheel in an afternoon-lit studio" fetchpriority="high" />
+          </figure>
+          <div class="hero-badge">
+            <span class="hero-badge-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-3 3.4-4.5 6-4.5 8.6a4.5 4.5 0 009 0C16.5 9 15 6.4 12 3z"/><path d="M5 20h14"/></svg>
+            </span>
+            <div>
+              <strong>Four seats, no more</strong>
+              <span>Quiet, small-group sessions</span>
+            </div>
+          </div>
+          <div class="hero-stamp" aria-hidden="true">Ready in<br />~4 weeks</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classes -->
+    <section class="section-pad classes" id="classes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Classes</p>
+            <h2 class="section-title">An afternoon spent with clay</h2>
+            <p class="section-lead">Every class fee includes materials and firing. No experience needed — most people who walk through the door are touching clay for the very first time.</p>
+          </div>
+        </div>
+        <div class="class-grid">
+          <article class="class-card">
+            <span class="class-tag">One-day</span>
+            <h3>One-Day Wheel Throwing</h3>
+            <span class="class-time">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+              90 min
+            </span>
+            <p class="class-desc">Feel the wheel turn under your hands as you throw two pieces of your own — a cup or a small bowl.</p>
+            <div class="class-price">
+              <strong>$45</strong>
+              <small>Materials &amp; firing included</small>
+            </div>
+            <button type="button" class="btn btn-ghost btn-block js-open-modal" data-class="One-Day Wheel Throwing (90 min) · $45">Book This Class</button>
+          </article>
+
+          <article class="class-card">
+            <span class="class-tag">One-day</span>
+            <h3>One-Day Handbuilding</h3>
+            <span class="class-time">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+              120 min
+            </span>
+            <p class="class-desc">No wheel required — build a plate, a mug or a little planter by hand, at whatever pace suits you.</p>
+            <div class="class-price">
+              <strong>$55</strong>
+              <small>Materials &amp; firing included</small>
+            </div>
+            <button type="button" class="btn btn-ghost btn-block js-open-modal" data-class="One-Day Handbuilding (120 min) · $55">Book This Class</button>
+          </article>
+
+          <article class="class-card featured">
+            <span class="class-tag">Most loved</span>
+            <h3>Mini Moon Jar Class</h3>
+            <span class="class-time">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+              150 min
+            </span>
+            <p class="class-desc">Throw a round moon jar (dal-hangari) on the wheel, then finish it in a soft white glaze.</p>
+            <div class="class-price">
+              <strong>$70</strong>
+              <small>Materials &amp; firing included</small>
+            </div>
+            <button type="button" class="btn btn-primary btn-block js-open-modal" data-class="Mini Moon Jar Class (150 min) · $70">Book This Class</button>
+          </article>
+
+          <article class="class-card">
+            <span class="class-tag">Four weeks</span>
+            <h3>4-Week Course</h3>
+            <span class="class-time">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+              Weekly · 2 hrs
+            </span>
+            <p class="class-desc">Learn wheel throwing and handbuilding side by side, and finish a tableware set of your own over four unhurried weeks.</p>
+            <div class="class-price">
+              <strong>$190</strong>
+              <small>Materials &amp; firing included</small>
+            </div>
+            <button type="button" class="btn btn-ghost btn-block js-open-modal" data-class="4-Week Course (weekly, 2 hrs) · $190">Book This Class</button>
+          </article>
+        </div>
+        <p class="class-note">※ Prices shown are sample rates for this concept demo and include all materials and firing.</p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section-pad" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="eyebrow">Our Studio</p>
+            <h2 class="section-title" style="margin-bottom: 26px;">A studio where nobody is in a hurry</h2>
+            <p>Afternoon Clay is a small workshop tucked down a quiet lane in Mangwon-dong, where the sun lingers over the bench for most of the day. With only four seats at each session, we shape the pace of making and drying around your own rhythm.</p>
+            <p>New to the wheel? That is quite all right. We begin with something as simple as evening out the pressure in your hands, then follow the clay together — through drying, the kiln, and the glaze that finishes it.</p>
+            <p>The pieces you take home are meant to be used every day. Here, a bowl that collapses is simply a bowl you throw again.</p>
+            <blockquote class="pull-quote">
+              “Our job isn't to make the perfect bowl. It's to make an afternoon you'll still remember months later.”
+              <cite>— Studio owner, Afternoon Clay</cite>
+            </blockquote>
+          </div>
+          <div>
+            <div class="metrics" aria-label="Studio at a glance (demo figures)">
+              <div class="metric">
+                <strong>4</strong>
+                <span>Seats per class, at most</span>
+              </div>
+              <div class="metric">
+                <strong>1,500+</strong>
+                <span>Makers welcomed so far</span>
+              </div>
+              <div class="metric">
+                <strong>74%</strong>
+                <span>Guests who come back</span>
+              </div>
+              <div class="metric">
+                <strong>4.9</strong>
+                <span>Average guest rating</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="process">
+          <h3 class="process-title">From booking to pickup — four easy steps</h3>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">01</span>
+              <h4>Book</h4>
+              <p>Pick the class and date that suit you and send a booking inquiry. We'll reply with the times still open.</p>
+            </div>
+            <div class="step">
+              <span class="step-num">02</span>
+              <h4>Make</h4>
+              <p>Get your hands in the clay in the studio. Your teacher sits right beside you, guiding every fingertip.</p>
+            </div>
+            <div class="step">
+              <span class="step-num">03</span>
+              <h4>Kiln fire</h4>
+              <p>Each piece is bisque-fired, glazed by hand and carefully fired in the kiln. Good things take a little time.</p>
+            </div>
+            <div class="step">
+              <span class="step-num">04</span>
+              <h4>Collect</h4>
+              <p>Come by the studio about four weeks later to pick up your work. We'll wrap it up nicely for you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section-pad reviews" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Kind Words</p>
+            <h2 class="section-title">What guests say after class</h2>
+            <p class="section-lead">Sample reviews written for this portfolio demo.</p>
+          </div>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+            <p>“It was my first time at a wheel, and the teacher guided every movement of my hands until my nerves settled. I've been drinking my morning coffee from that mug ever since.”</p>
+            <div class="review-who"><strong>Jiyun Kim</strong> One-Day Wheel Throwing</div>
+          </article>
+          <article class="review-card">
+            <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+            <p>“With only four people in the room, it was quiet and easy to concentrate. The moon jar is harder than it looks, but the piece I brought home feels truly mine.”</p>
+            <div class="review-who"><strong>Seoyeon Park</strong> Mini Moon Jar Class</div>
+          </article>
+          <article class="review-card">
+            <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+            <p>“I took the four-week course and gave my parents the bowls I'd made. Coming in every week became the calmest part of my week.”</p>
+            <div class="review-who"><strong>Dohyun Lee</strong> 4-Week Course</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-pad" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head" style="justify-content: center; text-align: center;">
+          <div>
+            <p class="eyebrow" style="justify-content: center;">FAQ</p>
+            <h2 class="section-title">Frequently asked questions</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>I've never touched clay before. Is that okay?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>Yes — most people who come to our one-day classes are complete beginners. Your teacher sits beside you and walks you through everything, from getting the moisture of the clay right to steadying the pressure in your hands. We recommend comfortable clothes and short sleeves.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>When can I pick up my finished piece?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>After your session, each piece goes through a bisque firing, glazing and a final kiln firing. You can collect it about four weeks later, and we'll let you know at the number you leave once it's ready.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>Are materials and firing charged separately?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>No. Materials and firing are both included in the price shown. Only if you'd like a larger piece or a different glaze will we quote anything extra, and only in the studio.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>How many people are in each class?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>Four at most. We keep groups small so each session stays quiet and attentive, so we recommend booking weekend slots in advance.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span><span class="q-mark">Q</span>Can I change or cancel a booking?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>You can move your date or time free of charge up to three days before your class. After that, or for a same-day cancellation, we'll carry your booking over to one future session. This page is a demo, so no real booking is placed.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="section-pad visit" id="visit">
+      <div class="container">
+        <div class="visit-grid">
+          <div class="visit-card">
+            <p class="eyebrow">Visit</p>
+            <h2>Afternoon Clay</h2>
+            <p class="visit-sub">Mangwon-dong, Mapo-gu, Seoul · Down a quiet lane near Mangwon Market</p>
+            <ul class="info-rows">
+              <li><span class="k">Location</span><span class="v">Mangwon-dong, Mapo-gu, Seoul</span></li>
+              <li><span class="k">Hours</span><span class="v">Tue–Sun 11:00–19:00</span></li>
+              <li><span class="k">Closed</span><span class="v">Mondays</span></li>
+              <li><span class="k">Pickup</span><span class="v">About 4 weeks after class</span></li>
+              <li><span class="k">Class size</span><span class="v">Up to 4 guests</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary js-open-modal">Book a Class</button>
+          </div>
+          <div class="map-card">
+            <div class="map-illustration" role="img" aria-label="A simple illustrated map of the streets around the studio in Mangwon-dong">
+              <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <rect width="600" height="420" fill="#EDE4D8"/>
+                <path d="M0 310 C140 290 220 330 360 300 S520 250 600 270 L600 420 L0 420 Z" fill="#DCE4D3"/>
+                <path d="M-20 150 L620 90" stroke="#FFFDF9" stroke-width="26"/>
+                <path d="M-20 150 L620 90" stroke="#D9CBB8" stroke-width="1.5" stroke-dasharray="10 10"/>
+                <path d="M170 -20 L250 440" stroke="#FFFDF9" stroke-width="20"/>
+                <path d="M410 -20 L380 440" stroke="#FFFDF9" stroke-width="16"/>
+                <path d="M-20 250 L620 210" stroke="#FFFDF9" stroke-width="16"/>
+                <rect x="40" y="180" width="86" height="52" rx="4" fill="#E2D5C2"/>
+                <rect x="292" y="150" width="76" height="44" rx="4" fill="#E2D5C2"/>
+                <rect x="440" y="130" width="92" height="60" rx="4" fill="#E2D5C2"/>
+                <rect x="60" y="330" width="80" height="44" rx="4" fill="#E2D5C2"/>
+                <rect x="430" y="320" width="98" height="50" rx="4" fill="#E2D5C2"/>
+                <circle cx="320" cy="252" r="46" fill="#A65A3E" opacity="0.14"/>
+                <circle cx="320" cy="252" r="26" fill="#A65A3E" opacity="0.22"/>
+                <path d="M320 226c-9 0-16 7-16 16 0 12 16 27 16 27s16-15 16-27c0-9-7-16-16-16z" fill="#A65A3E"/>
+                <circle cx="320" cy="242" r="5.5" fill="#F8F4EE"/>
+                <text x="344" y="238" font-family="Cormorant Garamond, Georgia, serif" font-size="20" font-weight="600" fill="#2A211B">Afternoon Clay</text>
+                <text x="344" y="258" font-family="DM Sans, sans-serif" font-size="12" fill="#6E6055">Mangwon-dong studio</text>
+                <text x="36" y="56" font-family="DM Sans, sans-serif" font-size="12" fill="#8A7B6E">Toward Mangwon Market</text>
+                <text x="564" y="400" text-anchor="end" font-family="DM Sans, sans-serif" font-size="12" fill="#8A7B6E">Toward Hangang Park</text>
+              </svg>
+            </div>
+            <div class="map-caption">
+              <span>Exact directions are shared once your booking is confirmed.</span>
+              <span>Best reached on foot or by bike</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand-name">Afternoon Clay</p>
+          <p class="footer-tagline">Shaped by hand, a slower afternoon · Mangwon-dong, Seoul</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer menu">
+          <a href="#classes">Classes</a>
+          <a href="#about">Our Studio</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+          <a href="#visit">Visit</a>
+          <a href="../../../">MONOWEB Home</a>
+        </nav>
+      </div>
+      <div class="footer-note">
+        <span class="footer-demo">MONOWEB portfolio concept demo · No real bookings or payments are processed</span>
+        <span>© 2026 Afternoon Clay (fictional brand) · Concept demo by MONOWEB</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="floating-badge" aria-label="MONOWEB home and language">
+    <a class="badge-back" href="../../../" aria-label="Back to MONOWEB home page">← MONOWEB</a>
+    <span class="badge-sep" aria-hidden="true"></span>
+    <a class="badge-lang" href="../../workshop/" aria-label="View this page in Korean" hreflang="ko">KR</a>
+    <span class="badge-active" aria-current="page">EN</span>
+  </nav>
+
+  <!-- Reservation modal -->
+  <div class="modal-backdrop" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveTitle" aria-hidden="true">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close booking form">✕</button>
+      <div id="formView">
+        <p class="eyebrow">Booking Inquiry</p>
+        <h2 id="reserveTitle">Reserve a seat</h2>
+        <p class="modal-desc">Leave the class and date you have in mind and we'll reply with the times still open.</p>
+        <form id="reserveForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="classSelect">Class<span class="req">*</span></label>
+              <select id="classSelect" name="class" required>
+                <option value="One-Day Wheel Throwing (90 min) · $45">One-Day Wheel Throwing (90 min) · $45</option>
+                <option value="One-Day Handbuilding (120 min) · $55">One-Day Handbuilding (120 min) · $55</option>
+                <option value="Mini Moon Jar Class (150 min) · $70">Mini Moon Jar Class (150 min) · $70</option>
+                <option value="4-Week Course (weekly, 2 hrs) · $190">4-Week Course (weekly, 2 hrs) · $190</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dateInput">Preferred date<span class="req">*</span></label>
+              <input type="date" id="dateInput" name="date" aria-describedby="dateErr" required />
+              <p class="field-err" id="dateErr" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="timeSelect">Preferred time<span class="req">*</span></label>
+              <select id="timeSelect" name="time" aria-describedby="timeErr" required>
+                <option value="">Choose a time</option>
+                <option value="11:00">11:00</option>
+                <option value="14:00">14:00</option>
+                <option value="17:00">17:00</option>
+              </select>
+              <p class="field-err" id="timeErr" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="nameInput">Name<span class="req">*</span></label>
+              <input type="text" id="nameInput" name="name" placeholder="e.g. Jiyun Kim" autocomplete="name" aria-describedby="nameErr" required />
+              <p class="field-err" id="nameErr" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="phoneInput">Phone<span class="req">*</span></label>
+              <input type="tel" id="phoneInput" name="phone" placeholder="e.g. 010-0000-0000" inputmode="tel" autocomplete="tel" aria-describedby="phoneErr" required />
+              <p class="field-err" id="phoneErr" role="alert"></p>
+            </div>
+            <div class="field full">
+              <label for="messageInput">Anything we should know?</label>
+              <textarea id="messageInput" name="message" placeholder="First visit, a gift, a question — feel free to leave a note. (Optional)"></textarea>
+            </div>
+          </div>
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary btn-block">Send Booking Inquiry</button>
+            <p class="form-notice">This is a demo page. No real booking or payment is processed.</p>
+          </div>
+        </form>
+      </div>
+      <div class="success" id="successView">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <span class="demo-pill">Demo screen</span>
+        <h3>Your request looks good to send</h3>
+        <p>Nothing was actually booked — this is a concept demo. Here is a summary of what you entered.</p>
+        <div class="summary-box">
+          <dl>
+            <div><dt>Class</dt><dd id="sumClass">—</dd></div>
+            <div><dt>Preferred date</dt><dd id="sumDate">—</dd></div>
+            <div><dt>Preferred time</dt><dd id="sumTime">—</dd></div>
+            <div><dt>Name</dt><dd id="sumName">—</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="successClose">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Mobile menu */
+      var toggle = document.getElementById("menuToggle");
+      var mobileNav = document.getElementById("mobileNav");
+      function closeMenu() {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+        mobileNav.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function openMenu() {
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-label", "Close menu");
+        mobileNav.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      toggle.addEventListener("click", function () {
+        if (mobileNav.classList.contains("open")) closeMenu(); else openMenu();
+      });
+      mobileNav.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", closeMenu);
+      });
+
+      /* FAQ accordion */
+      var faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach(function (item) {
+        var btn = item.querySelector(".faq-q");
+        btn.addEventListener("click", function () {
+          var isOpen = item.classList.contains("open");
+          faqItems.forEach(function (other) {
+            other.classList.remove("open");
+            other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      /* Reservation modal */
+      var modal = document.getElementById("reserveModal");
+      var modalClose = document.getElementById("modalClose");
+      var successClose = document.getElementById("successClose");
+      var formView = document.getElementById("formView");
+      var successView = document.getElementById("successView");
+      var form = document.getElementById("reserveForm");
+      var classSelect = document.getElementById("classSelect");
+      var dateInput = document.getElementById("dateInput");
+      var timeSelect = document.getElementById("timeSelect");
+      var nameInput = document.getElementById("nameInput");
+      var phoneInput = document.getElementById("phoneInput");
+      var lastFocused = null;
+
+      function pad(n) { return n < 10 ? "0" + n : "" + n; }
+      var now = new Date();
+      var todayValue = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+      dateInput.min = todayValue;
+
+      function setError(input, errId, msg) {
+        var field = input.closest(".field");
+        var err = document.getElementById(errId);
+        if (msg) {
+          field.classList.add("invalid");
+          input.setAttribute("aria-invalid", "true");
+          err.textContent = msg;
+        } else {
+          field.classList.remove("invalid");
+          input.removeAttribute("aria-invalid");
+          err.textContent = "";
+        }
+      }
+
+      function validateDate() {
+        if (!dateInput.value) { setError(dateInput, "dateErr", "Please choose a date."); return false; }
+        if (dateInput.value < todayValue) { setError(dateInput, "dateErr", "Please choose today or a later date."); return false; }
+        setError(dateInput, "dateErr", "");
+        return true;
+      }
+      function validateTime() {
+        if (!timeSelect.value) { setError(timeSelect, "timeErr", "Please choose a time."); return false; }
+        setError(timeSelect, "timeErr", "");
+        return true;
+      }
+      function validateName() {
+        if (!nameInput.value.trim()) { setError(nameInput, "nameErr", "Please enter your name."); return false; }
+        setError(nameInput, "nameErr", "");
+        return true;
+      }
+      function validatePhone() {
+        var raw = phoneInput.value.trim();
+        if (!raw) { setError(phoneInput, "phoneErr", "Please enter a phone number."); return false; }
+        var digits = raw.replace(/[^0-9]/g, "");
+        if (digits.length < 7) { setError(phoneInput, "phoneErr", "Please enter a valid phone number."); return false; }
+        setError(phoneInput, "phoneErr", "");
+        return true;
+      }
+
+      dateInput.addEventListener("input", function () { if (dateInput.closest(".field").classList.contains("invalid")) validateDate(); });
+      dateInput.addEventListener("change", function () { if (dateInput.closest(".field").classList.contains("invalid")) validateDate(); });
+      timeSelect.addEventListener("change", function () { if (timeSelect.closest(".field").classList.contains("invalid")) validateTime(); });
+      nameInput.addEventListener("input", function () { if (nameInput.closest(".field").classList.contains("invalid")) validateName(); });
+      phoneInput.addEventListener("input", function () { if (phoneInput.closest(".field").classList.contains("invalid")) validatePhone(); });
+
+      function openModal(presetClass) {
+        lastFocused = document.activeElement;
+        if (presetClass) {
+          for (var i = 0; i < classSelect.options.length; i++) {
+            if (classSelect.options[i].value === presetClass) {
+              classSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        formView.style.display = "";
+        successView.classList.remove("show");
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        setTimeout(function () { classSelect.focus(); }, 40);
+      }
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      }
+
+      document.querySelectorAll(".js-open-modal").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          closeMenu();
+          openModal(btn.getAttribute("data-class"));
+        });
+      });
+      modalClose.addEventListener("click", closeModal);
+      successClose.addEventListener("click", function () {
+        closeModal();
+        form.reset();
+      });
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (modal.classList.contains("open")) closeModal();
+          else if (mobileNav.classList.contains("open")) closeMenu();
+        }
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var okDate = validateDate();
+        var okTime = validateTime();
+        var okName = validateName();
+        var okPhone = validatePhone();
+        if (!(okDate && okTime && okName && okPhone)) {
+          var firstInvalid = form.querySelector(".field.invalid input, .field.invalid select");
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+        document.getElementById("sumClass").textContent = classSelect.value;
+        var d = dateInput.value;
+        var dateText = "—";
+        if (d) {
+          var dateObj = new Date(d + "T00:00:00");
+          dateText = isNaN(dateObj.getTime()) ? d : dateObj.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+        }
+        document.getElementById("sumDate").textContent = dateText;
+        document.getElementById("sumTime").textContent = timeSelect.value || "—";
+        document.getElementById("sumName").textContent = nameInput.value.trim() || "—";
+        formView.style.display = "none";
+        successView.classList.add("show");
+        modal.querySelector(".modal").scrollTop = 0;
+      });
+    })();
+  </script>
+</body>
+</html>
