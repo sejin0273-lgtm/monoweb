@@ -1408,6 +1408,7 @@ input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.65; cursor: p
 .footer-brand { font-family: 'Hahmlet', Georgia, serif; font-size: 15px; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 8px; }
 .footer-line { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
 .footer-line a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.footer-line a, .txt-link { padding: 4px 2px; margin: -4px -2px; }
 .footer-line a:hover, .footer-line a:focus-visible { color: var(--text); }
 .footer-contact { white-space: nowrap; }
 .txt-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(203, 187, 162, 0.55); }
